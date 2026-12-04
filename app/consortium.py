@@ -69,7 +69,7 @@ def index():
                            code=code, tender=tender), (400 if errors else 200)
 
 
-def render_detail(consortium_id, invite_email="", invite_error=None):
+def render_detail(consortium_id, invite_email="", invite_error=None, invite_terms=None):
     factory = auth.store()
     data = consortia.detail(factory, g.current_user["id"], consortium_id)
     if data is None:
@@ -90,7 +90,8 @@ def render_detail(consortium_id, invite_email="", invite_error=None):
     return render_template("consortium/detail.html", c=data, result=result, totals=totals, form_values=form_values,
                            form_errors=form_errors, code=code, tender=tender, from_bases=from_bases,
                            capabilities=consortia.CAPABILITIES, invite_email=invite_email,
-                           invite_error=invite_error, max_partners=consortia.MAX_PARTNERS), status
+                           invite_error=invite_error, max_partners=consortia.MAX_PARTNERS,
+                           term_roles=consortia.TERM_ROLES, invite_terms=invite_terms or {}), status
 
 
 @bp.get("/consorcio/<int:consortium_id>")
@@ -104,11 +105,16 @@ def detail(consortium_id):
 @bp.post("/consorcio/<int:consortium_id>/invitar")
 def invite(consortium_id):
     email = request.form.get("email", "")
+    terms, terms_error = consortia.parse_terms(request.form)
     try:
+        if terms_error:
+            return render_detail(consortium_id, invite_email=email.strip()[:254], invite_error=terms_error,
+                                 invite_terms=request.form)
         try:
-            invited = consortia.invite(auth.store(), g.current_user["id"], consortium_id, email)
+            invited = consortia.invite(auth.store(), g.current_user["id"], consortium_id, email, terms)
         except consortia.ConsortiumError as error:
-            return render_detail(consortium_id, invite_email=email.strip()[:254], invite_error=str(error))
+            return render_detail(consortium_id, invite_email=email.strip()[:254], invite_error=str(error),
+                                 invite_terms=request.form)
         if not invited:
             abort(404)
     except SQLAlchemyError:

@@ -51,11 +51,14 @@ def count_documents(factory):
 
 def test_upload_view_download_edit_delete_roundtrip(owner, account_factory):
     original = pdf_bytes(label="Constancia sintética de prueba")
-    response = upload(owner, original, filename="Constancia de experiencia.pdf", document_type="experiencia")
+    # 04/12/2026: la experiencia ya no se sube aquí, sino en Mi experiencia junto a cada contrato
+    assert upload(owner, original, filename="Constancia.pdf", document_type="experiencia").status_code == 400
+    response = upload(owner, original, filename="Ficha RUC.pdf", document_type="ficha_ruc")
     assert response.status_code == 302 and response.location == "/documentos"
     listing = owner.get("/documentos")
-    assert listing.status_code == 200 and "Constancia de experiencia.pdf" in listing.text
-    assert "Experiencia" in listing.text and "2027" in listing.text
+    assert listing.status_code == 200 and "Ficha RUC.pdf" in listing.text
+    assert "Ficha RUC" in listing.text and "2027" in listing.text
+    assert 'value="experiencia"' not in listing.text and "Mi experiencia" in listing.text
     assert listing.headers["Cache-Control"] == "no-store"
     assert "Documentos de mi empresa" in owner.get("/perfil").text
     with account_factory() as db:

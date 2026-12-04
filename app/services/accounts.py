@@ -61,6 +61,12 @@ class CompanyProfile(AccountBase):
     similar_amount_bienes: Mapped[Decimal | None] = mapped_column(Numeric(16, 2), nullable=True)
     similar_amount_servicios: Mapped[Decimal | None] = mapped_column(Numeric(16, 2), nullable=True)
     similar_amount_obras: Mapped[Decimal | None] = mapped_column(Numeric(16, 2), nullable=True)
+    # Taller S14 (04/12/2026): el RUC es obligatorio para postular, salvo para empresas extranjeras no
+    # domiciliadas en el Perú (pedido del experto). Esta marca es la única forma de guardar sin RUC.
+    foreign_non_domiciled: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    # Taller S14: palabras clave de lo que vende o presta («videovigilancia, call center»). Junto con los
+    # contratos de Mi experiencia, deciden qué convocatorias se le muestran; el rubro queda como referencia.
+    search_keywords: Mapped[str | None] = mapped_column(String(500), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
 
 
@@ -74,7 +80,8 @@ RNP_REGISTERS = {"bienes": "Proveedor de bienes", "servicios": "Proveedor de ser
                  "ejecutor_obras": "Ejecutor de obras", "consultor_obras": "Consultor de obras"}
 PROFILE_EXTRA_COLUMNS = {"supplier_type": "VARCHAR(20)", "categories": "VARCHAR(40)", "rnp_registers": "VARCHAR(80)",
                          "is_mype": "BOOLEAN", "similar_amount_bienes": "NUMERIC(16, 2)",
-                         "similar_amount_servicios": "NUMERIC(16, 2)", "similar_amount_obras": "NUMERIC(16, 2)"}
+                         "similar_amount_servicios": "NUMERIC(16, 2)", "similar_amount_obras": "NUMERIC(16, 2)",
+                         "foreign_non_domiciled": "BOOLEAN", "search_keywords": "VARCHAR(500)"}
 # Campo del monto por objeto (opcional) en Mi empresa
 SIMILAR_BY_CATEGORY = {"bienes": "similar_amount_bienes", "servicios": "similar_amount_servicios",
                        "obras": "similar_amount_obras"}
@@ -173,7 +180,7 @@ def valid_ruc(value):
 
 def initialize_schema(engine, *, password_management=False, ruc_lookup_enabled=False):
     """Migración aditiva e idempotente de cuentas existentes en SQLite o PostgreSQL."""
-    from services import company_documents, staff  # noqa: F401  (registra sus tablas en AccountBase)
+    from services import company_documents, consortia, experience, staff  # noqa: F401  (registra sus tablas en AccountBase)
 
     optional = set()
     if not password_management:
@@ -193,6 +200,11 @@ def initialize_schema(engine, *, password_management=False, ruc_lookup_enabled=F
         for name, kind in company_documents.STAFF_COLUMNS.items():
             if name not in document_columns:
                 connection.exec_driver_sql(f"ALTER TABLE documentos_empresa ADD COLUMN {name} {kind}")
+        # Condiciones de las invitaciones a consorcios (Taller S14, 04/12/2026)
+        member_columns = {column["name"] for column in inspect(connection).get_columns("consorcio_integrantes")}
+        for name, kind in consortia.MEMBER_COLUMNS.items():
+            if name not in member_columns:
+                connection.exec_driver_sql(f"ALTER TABLE consorcio_integrantes ADD COLUMN {name} {kind}")
         columns = {column["name"] for column in inspect(connection).get_columns("empresas")}
         if "ruc" not in columns:
             optional = " IF NOT EXISTS" if engine.dialect.name == "postgresql" else ""
@@ -378,6 +390,8 @@ def get_profile(factory, user_id):
             values["categories"] = split_choices(profile.categories, CATEGORY_LABELS)
             values["rnp_registers"] = split_choices(profile.rnp_registers, RNP_REGISTERS)
             values["is_mype"] = bool(profile.is_mype)
+            values["foreign_non_domiciled"] = bool(profile.foreign_non_domiciled)
+            values["search_keywords"] = profile.search_keywords or ""
             for field in SIMILAR_BY_CATEGORY.values():
                 values[field] = getattr(profile, field)
         return values
@@ -506,6 +520,10 @@ def save_profile(factory, user_id, values, *, ruc_lookup_enabled=False, ruc_deta
                 profile.rnp_registers = " ".join(split_choices(" ".join(values["rnp_registers"]), RNP_REGISTERS)) or None
             if "is_mype" in values:
                 profile.is_mype = bool(values["is_mype"])
+            if "foreign_non_domiciled" in values:
+                profile.foreign_non_domiciled = bool(values["foreign_non_domiciled"])
+            if "search_keywords" in values:
+                profile.search_keywords = values["search_keywords"] or None
             for field in SIMILAR_BY_CATEGORY.values():
                 if field in values:
                     setattr(profile, field, values[field])

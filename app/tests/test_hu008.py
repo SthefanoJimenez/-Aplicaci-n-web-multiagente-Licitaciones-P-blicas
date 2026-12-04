@@ -178,15 +178,22 @@ def test_two_companies_cannot_read_or_overwrite_each_other(account_client, accou
         assert first.monthly_sales == Decimal("15000.50") and second.monthly_sales == Decimal("42")
 
 
-def test_ruc_is_optional_and_validated(account_client, account_factory):
-    """HU-014: el RUC ya no es obligatorio; si se escribe, se valida y se guarda."""
+def test_ruc_is_required_unless_foreign_non_domiciled(account_client, account_factory):
+    """Taller S14 (04/12/2026): el RUC es obligatorio para personas naturales y jurídicas; solo una empresa
+    extranjera no domiciliada puede guardar sin él. Si se escribe, se valida y se guarda."""
     register(account_client)
     assert account_client.post("/perfil", data=PROFILE | {"ruc": "123"}).status_code == 400
-    assert account_client.post("/perfil", data=PROFILE | {"ruc": ""}).status_code == 302
-    assert accounts.get_profile(account_factory, 1)["ruc"] == ""
+    response = account_client.post("/perfil", data=PROFILE | {"ruc": ""})
+    assert response.status_code == 400 and 'data-error-field="ruc"' in response.text
+    assert account_client.post("/perfil", data=PROFILE | {"ruc": "", "supplier_type": "persona_natural"}).status_code == 400
+    assert account_client.post("/perfil", data=PROFILE | {"ruc": "", "foreign_non_domiciled": "1"}).status_code == 302
+    saved = accounts.get_profile(account_factory, 1)
+    assert saved["ruc"] == "" and saved["foreign_non_domiciled"] is True
     assert account_client.post("/perfil", data=PROFILE).status_code == 302
-    assert accounts.get_profile(account_factory, 1)["ruc"] == "20123456789"
-    assert 'name="ruc"' in account_client.get("/perfil").text
+    saved = accounts.get_profile(account_factory, 1)
+    assert saved["ruc"] == "20123456789" and saved["foreign_non_domiciled"] is False
+    page = account_client.get("/perfil").text
+    assert 'name="ruc"' in page and 'name="foreign_non_domiciled"' in page
 
 
 def test_one_ruc_cannot_be_saved_by_two_companies(account_client, account_factory):

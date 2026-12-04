@@ -62,7 +62,7 @@
     </div>
     <div class="profile-grid">
       <div>
-        {{ input('ruc', 'RUC de la empresa (opcional)', values, errors, required=false, minimum=11, maximum=11,
+        {{ input('ruc', 'RUC', values, errors, required=false, minimum=11, maximum=11,
                  hint=('Escriba 11 dígitos para consultar mediante ' ~ ruc_source ~ '.') if ruc_endpoint
                       else 'Solo se valida el formato de 11 dígitos. No es una consulta ni una verificación de SUNAT.',
                  ruc_endpoint=ruc_endpoint) }}
@@ -70,6 +70,8 @@
         <input type="hidden" name="ruc_lookup_proof" value="{{ ruc_proof }}">
         <p class="hint" id="ruc-lookup-feedback" role="status" data-source="{{ ruc_source }}">{% if ruc_detail %}Estado informado: {{ ruc_detail.status }} · Domicilio: {{ ruc_detail.condition }}.{% endif %}</p>
         {% endif %}
+        <label class="hint" style="display:block;" data-foreign-non-domiciled><input type="checkbox" name="foreign_non_domiciled" value="1" {% if values.get('foreign_non_domiciled') %}checked{% endif %}> Soy una empresa extranjera no domiciliada en el Perú y no tengo RUC</label>
+        <p class="hint">El RUC es obligatorio para postular, tanto para personas naturales como jurídicas.</p>
       </div>
       {{ input('company_name', 'Razón social de la empresa', values, errors, autocomplete='organization', minimum=2,
                hint=('Obtenida mediante ' ~ ruc_source ~ '. Cambie el RUC para editar este campo.') if ruc_detail
@@ -77,9 +79,11 @@
                readonly=ruc_detail) }}
       {{ input('business_activity', 'Giro o actividad principal', values, errors, hint='Por ejemplo: venta de materiales de construcción.', maximum=300) }}
       {{ input('rubros', 'Rubros que ofrece', values, errors, hint='Use nombres (acero A-36) o códigos de familia de 4 dígitos (3011). Separe varios con comas, sin puntos.', maximum=500) }}
+      {{ input('search_keywords', 'Palabras clave de lo que vende o presta (recomendado)', values, errors, required=false, maximum=500,
+               hint='Lo más específico posible, separado por comas: videovigilancia, cámaras de seguridad, call center. Con estas palabras y su experiencia se eligen las convocatorias que le mostramos; el rubro solo sirve de referencia.') }}
       {{ input('monthly_sales', 'Ventas mensuales (S/)', values, errors, hint='Hasta 14 cifras enteras y 2 decimales, sin separadores de miles. Si aún no tiene ventas, escriba 0.', maximum=17) }}
       {{ input('experience_years', 'Años completos de experiencia', values, errors, hint='Declare sus años completos de experiencia (de 0 a 200). Este dato general no reemplaza la experiencia exigida en cada convocatoria.', maximum=3) }}
-      {{ input('similar_contracts_amount', 'Monto facturado en contratos similares (S/)', values, errors, hint='Total acumulado: hasta 14 cifras enteras y 2 decimales. Si no tiene contratos similares, escriba 0.', maximum=17) }}
+      {{ input('similar_contracts_amount', 'Monto facturado en contratos similares (S/)', values, errors, hint='Total acumulado: hasta 14 cifras enteras y 2 decimales. Si no tiene contratos similares, escriba 0. Si registra sus contratos en Mi experiencia, el semáforo usa en cada convocatoria solo los montos de los contratos parecidos.', maximum=17) }}
     </div>
     <fieldset class="field">
       <legend class="label">De ese total, ¿cuánto es de cada objeto? (opcional)</legend>
@@ -104,6 +108,7 @@
     <div class="actions">
       <button class="button button-primary" type="submit">Guardar perfil</button>
       <a class="button button-secondary" href="{{ url_for('evaluate_company_product') }}">Evaluar mi producto</a>
+      <a class="button button-secondary" href="{{ url_for('experience.index') }}">Mi experiencia (contratos)</a>
       <a class="button button-secondary" href="{{ url_for('company_documents.index') }}">Documentos de mi empresa</a>
       <a class="button button-secondary" href="{{ url_for('staff.index') }}">Personal clave y fichas técnicas</a>
       <a class="button button-secondary" href="{{ url_for('consortium.index') }}">Consorcios</a>

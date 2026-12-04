@@ -1,4 +1,3 @@
-
 import re
 from dataclasses import dataclass, field
 from typing import List, Optional
@@ -31,6 +30,10 @@ UNAVAILABLE = {
                    "El archivo no tiene texto que se pueda extraer o viene en un formato que no se abre."),
     "error": ("No pudimos descargar o leer las bases en la última actualización.",
               "Se volverá a intentar en la próxima actualización diaria."),
+    # 04/12/2026: la convocatoria no publica bases todavía (antes se mostraba «No pudimos leer las bases»)
+    "sin_bases": ("La entidad todavía no publica las bases de esta convocatoria.",
+                  "Cuando las publique en el SEACE, la lectura diaria las analizará y aquí verá sus requisitos de "
+                  "calificación. Mientras tanto, el semáforo usa lo que ya se sabe de la convocatoria y de su empresa."),
 }
 
 
@@ -143,13 +146,44 @@ def merge_chunks(chunks):
     return blocks
 
 
-def for_tender(session, tender_id, status):
-    """Requisitos de una convocatoria a partir de sus fragmentos guardados (la base vectorial)."""
+def for_tender(session, tender_id, status, has_bases=True):
+    """Requisitos de una convocatoria a partir de sus fragmentos guardados (la base vectorial).
+
+    has_bases: si la convocatoria publica bases; sin ellas el estado es «sin_bases» y no «no_legible».
+    """
     chunks = list(session.execute(
         select(db.RequirementChunk.page, db.RequirementChunk.text, db.RequirementChunk.source,
                db.RequirementChunk.file_name)
         .where(db.RequirementChunk.tender_id == tender_id).order_by(db.RequirementChunk.chunk_index)))
+    return from_chunks(chunks, status, has_bases)
+
+
+def for_tenders(session, tenders_status, with_bases=None):
+    """Lo mismo que for_tender para varias convocatorias con una sola consulta (04/12/2026).
+
+    tenders_status: {tender_id: requirements_status}; with_bases: ids de las que publican bases (None: todas).
+    Devuelve {tender_id: Requirements}. El asistente pedía
+    los fragmentos de cada convocatoria por separado: con Neon, unas 60 idas y vueltas por pregunta.
+    """
+    grouped = {tender_id: [] for tender_id in tenders_status}
+    if grouped:
+        rows = session.execute(
+            select(db.RequirementChunk.tender_id, db.RequirementChunk.page, db.RequirementChunk.text,
+                   db.RequirementChunk.source, db.RequirementChunk.file_name)
+            .where(db.RequirementChunk.tender_id.in_(list(grouped)))
+            .order_by(db.RequirementChunk.tender_id, db.RequirementChunk.chunk_index))
+        for row in rows:
+            grouped[row.tender_id].append(row)
+    return {tender_id: from_chunks(chunks, tenders_status[tender_id],
+                                   with_bases is None or tender_id in with_bases)
+            for tender_id, chunks in grouped.items()}
+
+
+def from_chunks(chunks, status, has_bases=True):
+    """Requirements a partir de los fragmentos ya leídos (con page, text, source y file_name), en orden."""
     status = status or "pendiente"
+    if not chunks and not has_bases:
+        status = "sin_bases"
     if status == "extraido" and chunks:
         blocks = merge_chunks([(c.page, c.text) for c in chunks])
         pages = sorted({b.page for b in blocks if b.page})

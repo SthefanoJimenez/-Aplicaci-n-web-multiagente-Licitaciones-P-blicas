@@ -25,6 +25,8 @@
     <li class="document-card">
       <div class="document-heading"><h3>{{ inv.name }}</h3><span class="document-state document-state-future">Pendiente</span></div>
       <p class="hint">Invitación de {{ inv.leader }}, líder del consorcio.</p>
+      {% set t = inv.terms %}
+      <p class="hint" data-invitation-terms>Condiciones que propone: participación de su empresa {{ ('%g'|format(t.share|float) ~ ' %') if t.share is not none else 'por acordar' }} · operador tributario (factura y cobra): {{ 'su empresa' if t.tax_operator == 'invitada' else t.tax_operator_label|lower }} · representante común: {{ 'su empresa' if t.common_representative == 'invitada' else t.common_representative_label|lower }}{% if t.notes %} · {{ t.notes }}{% endif %}.</p>
       <div class="actions document-actions">
         <form method="post" action="{{ url_for('consortium.respond', member_id=inv.id, action='aceptar') }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

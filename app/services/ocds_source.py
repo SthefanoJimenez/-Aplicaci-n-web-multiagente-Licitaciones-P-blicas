@@ -403,12 +403,25 @@ def in_categories(row, categories=None):
 # Procedimientos a los que un proveedor no puede postular por su cuenta (entrevista con el experto, 11/11/2026):
 # la contratación directa se ejecuta antes (p. ej. por emergencia) y solo se regulariza en el SEACE, y la
 # comparación de precios es por invitación de la entidad a un grupo de proveedores.
-NOT_POSTULABLE = ("contratacion directa", "comparacion de precios")
+# Taller S14 (04/12/2026), pedido del experto: tampoco se muestran los convenios (son entre entidades
+# públicas), la contratación internacional, los contratos estandarizados, el régimen especial ni los
+# contratos o acuerdos marco.
+NOT_POSTULABLE = ("contratacion directa", "comparacion de precios", "convenio", "contratacion internacional",
+                  "estandarizad", "regimen especial", "contrato marco", "acuerdo marco")
+# Taller S14: las «adjudicaciones» (simplificada, selectiva, abreviada, para contrato marco…) son
+# procedimientos de leyes anteriores; con la Ley N.° 32069 se convoca por licitación o concurso público
+# (también en su versión abreviada) y por subasta inversa electrónica.
+NOT_POSTULABLE_PREFIXES = ("adjudicacion",)
 
 
 def is_postulable(method):
-    """False si el procedimiento es una contratación directa o una comparación de precios."""
+    """False si el proveedor no puede postular por su cuenta a ese tipo de procedimiento.
+
+    Ver NOT_POSTULABLE y NOT_POSTULABLE_PREFIXES. Sin dato del procedimiento se considera postulable.
+    """
     text = normalize(method or "")
+    if text.startswith(NOT_POSTULABLE_PREFIXES):
+        return False
     return not any(kind in text for kind in NOT_POSTULABLE)
 
 

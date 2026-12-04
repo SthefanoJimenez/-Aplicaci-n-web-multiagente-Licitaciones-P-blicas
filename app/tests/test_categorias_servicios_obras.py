@@ -175,7 +175,7 @@ def test_sin_sesion_no_se_ofrece_el_filtro_de_mi_empresa(account_client, listing
 def test_el_perfil_guarda_tipo_de_proveedor_categorias_y_registros_del_rnp(account_client, account_factory):
     uid = signed_in(account_client, account_factory)
     response = account_client.post("/perfil", data={
-        "company_name": "Constructora de prueba", "business_activity": "Obras", "rubros": "7214",
+        "company_name": "Constructora de prueba", "ruc": "20512345678", "business_activity": "Obras", "rubros": "7214",
         "monthly_sales": "1000", "experience_years": "4", "similar_contracts_amount": "0",
         "specialized_staff": "Residente", "supplier_type": "persona_natural",
         "categories": ["servicios", "obras", "inventada"], "rnp_registers": ["consultor_obras", "otro"]})

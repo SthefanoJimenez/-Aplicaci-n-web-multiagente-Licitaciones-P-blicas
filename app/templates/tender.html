@@ -12,8 +12,8 @@
   <p><strong>No pudimos consultar la convocatoria en este momento:</strong> la base de datos no respondió. Recargue la página en unos segundos.</p>
 </div>
 {% else %}
-<h1 class="page-title">{{ tender.title or tender.description or "Convocatoria sin título" }}</h1>
-<p class="page-lead">{{ tender.entity or "Entidad no informada" }}</p>
+<h1 class="page-title">{{ tender|tender_object }}</h1>
+<p class="page-lead">{{ tender.entity or "Entidad no informada" }}{% if tender|tender_nomenclature %} · <span data-tender-nomenclature>{{ tender|tender_nomenclature }}</span>{% endif %}</p>
 
 {% if tender.state != "vigente" %}
 <div class="notice notice-warning" role="status" style="margin-top:16px;">

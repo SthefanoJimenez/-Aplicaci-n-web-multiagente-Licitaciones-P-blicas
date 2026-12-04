@@ -186,7 +186,8 @@ def test_fuera_de_sus_rubros_es_amarillo_y_la_experiencia_no_sale_verde_sola():
     tender = dict(with_facts(WORKS), rubros=["7214"])
     result = eligibility.evaluate(tender, PROFILE, [], {}, TODAY, members=[], scope=scope())
     rubro = next(c for c in result["checks"] if c["key"] == "rubro")
-    assert rubro["status"] == "pending" and rubro["reason"].startswith("Es del rubro 7214 y en Mi empresa declara 1510.")
+    assert rubro["status"] == "pending" and rubro["reason"].startswith(
+        "Es del rubro 7214 (Construcción de obras civiles) y en Mi empresa declara 1510 (Combustibles).")
     assert "consorcio" in rubro["reason"] and "Ej.:" not in rubro["reason"]
     status, reason = label_status(result, "Facturación en obras")
     assert status == "pending" and "no es de sus rubros" in reason
@@ -221,7 +222,7 @@ def test_mi_empresa_guarda_el_monto_de_cada_objeto(account_client, account_facto
     from services import accounts
     from test_categorias_servicios_obras import signed_in
     uid = signed_in(account_client, account_factory)
-    form = {"company_name": "Constructora de prueba", "business_activity": "Obras", "rubros": "7214",
+    form = {"company_name": "Constructora de prueba", "ruc": "20512345678", "business_activity": "Obras", "rubros": "7214",
             "monthly_sales": "1000", "experience_years": "4", "similar_contracts_amount": "1000000",
             "specialized_staff": "Residente", "similar_amount_obras": "950000", "similar_amount_bienes": ""}
     account_client.post("/perfil", data=form)

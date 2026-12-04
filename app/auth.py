@@ -334,13 +334,23 @@ def change_password():
 def validate_profile(form):
     values, errors = {}, {}
     values["ruc"] = form.get("ruc", "").strip()
+    # Taller S14 (04/12/2026): el RUC es obligatorio para personas naturales y jurídicas; solo una empresa
+    # extranjera no domiciliada en el Perú puede guardar el perfil sin él.
+    values["foreign_non_domiciled"] = form.get("foreign_non_domiciled") == "1"
     if values["ruc"] and not accounts.valid_ruc(values["ruc"]):
         errors["ruc"] = "Escriba los 11 dígitos del RUC, sin espacios ni guiones."
+    elif not values["ruc"] and not values["foreign_non_domiciled"]:
+        errors["ruc"] = ("Escriba el RUC: se necesita para postular, tanto si es persona natural como jurídica. "
+                         "Solo una empresa extranjera no domiciliada en el Perú puede dejarlo vacío.")
     for key, maximum in (("company_name", 200), ("business_activity", 300), ("rubros", 500), ("specialized_staff", 3000)):
         value = form.get(key, "").strip()
         if not value or len(value) > maximum:
             errors[key] = f"Complete este campo (máximo {maximum} caracteres)."
         values[key] = value
+    # Taller S14: palabras clave opcionales para buscar convocatorias (separadas por comas)
+    values["search_keywords"] = form.get("search_keywords", "").strip()
+    if len(values["search_keywords"]) > 500:
+        errors["search_keywords"] = "Máximo 500 caracteres."
     if message := profile_fields.rubros_error(values["rubros"]):
         errors["rubros"] = message
     if len(values["company_name"]) < 2:

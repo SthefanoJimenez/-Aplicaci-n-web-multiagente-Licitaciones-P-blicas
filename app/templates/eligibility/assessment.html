@@ -49,7 +49,7 @@
   <div class="eligibility-checks">
     {% for check in assessment.checks %}
     <article class="panel eligibility-check">
-      <h3>{{ check.label }} <span class="eligibility-check-state">{{ {'pass':'Cumple','assumed':'Se da por cumplido','short':'No alcanza sola','pending':'Por revisar','fail':'Incumplimiento','consortium':'Solo en consorcio','correctable':'Falta subsanable declarada','info':'Dato no publicado'}[check.status] }}</span></h3>
+      <h3>{{ check.label }} <span class="eligibility-check-state">{{ {'pass':'Cumple','assumed':'Se da por cumplido','short':'No alcanza sola','pending':'Por revisar','fail':'Incumplimiento','consortium':'Solo en consorcio','correctable':'Falta subsanable declarada','info':'Dato no publicado','aviso':'Aviso','nota':'Referencia','sin_bases':'Por verificar'}[check.status] }}</span></h3>
       <p>{{ check.reason }}</p>
       {% if check.text %}
       <details><summary>Ver requisito de las bases{% if check.page %} · página {{ check.page }}{% else %} · sin página identificada{% endif %}</summary>

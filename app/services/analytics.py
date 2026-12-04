@@ -331,6 +331,34 @@ def overview(year=None, department=None, process=None, size=None, entity_type=No
 # ---------------------------------------------------------------------------
 # Detalle del bien (pantalla de mercado)
 # ---------------------------------------------------------------------------
+MONTH_NAMES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+               "octubre", "noviembre", "diciembre"]
+
+
+def recurring_buyers(t, limit=8):
+    """Entidades que compran el bien en más de un año (Taller S14, 04/12/2026, pedido del experto).
+
+    «Todos los años compran lo mismo las entidades»: la compra anterior sirve de antecedente de costo y avisa
+    cuándo volverá a convocarse. Devuelve [{"name", "place", "years", "n", "months", "last_date", "last_price",
+    "last_quantity", "median"}], de la que compra en más años a la que compra en menos.
+    """
+    rows = t.dropna(subset=["bp_year"])
+    result = []
+    for (entity, place), group in rows.groupby(["entidad", "lugar"], dropna=False):
+        years = sorted(int(y) for y in group["bp_year"].dropna().unique())
+        if len(years) < 2:
+            continue
+        months = group["bp_month"].dropna().astype(int).value_counts()
+        top = [m for m, c in months.items() if c == months.max()] if len(months) else []
+        last = group.sort_values("fecha_buenapro").iloc[-1]
+        result.append({"name": _text(entity), "place": _text(place), "years": years, "n": int(len(group)),
+                       "months": [MONTH_NAMES[m - 1] for m in sorted(top)[:2]],
+                       "last_date": _text(last.fecha_buenapro), "last_price": float(last.precio_unitario),
+                       "last_quantity": float(last.cantidad), "median": float(group["precio_unitario"].median())})
+    result.sort(key=lambda r: (-len(r["years"]), -r["n"], r["name"] or ""))
+    return result[:limit]
+
+
 @lru_cache(maxsize=512)
 def good_detail(code, unit):
     t = DETAIL[(DETAIL["codigoitem"] == code) & (DETAIL["unidad_medida"] == unit)]
@@ -355,6 +383,7 @@ def good_detail(code, unit):
     local = t[t["lugar"] == LOCAL_DEPARTMENT]
     provinces = local["provincia_entrega"].fillna("Sin provincia").value_counts().head(6)
     recent = t.sort_values("fecha_buenapro", ascending=False).head(12)
+    recurring = recurring_buyers(t)
 
     peak_place = int(places["n"].max())
     return {
@@ -394,6 +423,7 @@ def good_detail(code, unit):
                     "supplier": _text(r.proveedor), "atypical": bool(r.atipico), "process": _text(r.proceso_grupo),
                     "nomenclature": _text(r.proceso), "call": int(r.codigoconvocatoria), "item": int(r.n_item)}
                    for r in recent.itertuples()],
+        "recurring": recurring,
     }
 
 

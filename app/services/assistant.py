@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
-from services import data, eligibility, eligibility_store, eligibility_chat, assistant_profile, accounts, company_documents, consortia, legal, llm, rubros, schedule, tenders
+from services import data, eligibility, eligibility_store, eligibility_chat, assistant_profile, accounts, company_documents, consortia, experience, legal, llm, rubros, schedule, tenders
 
 PROMPT_ANSWER = (Path(__file__).resolve().parent.parent / "prompts" / "assistant_answer.txt").read_text(encoding="utf-8")
 PROMPT_NOTE = (Path(__file__).resolve().parent.parent / "prompts" / "assistant_note.txt").read_text(encoding="utf-8")
@@ -58,6 +58,9 @@ QUERY_AMOUNT_AFTER = re.compile(
     r"(\d[\d.,\s]*)\s*(mil|millones|millon)?", re.IGNORECASE)
 DOCUMENT_INTENT = re.compile(
     r"document|constancia|vencid|qu[eé]\s+me\s+falta|me\s+faltan|faltan", re.IGNORECASE)
+# 04/12/2026: si además pregunta por convocatorias («¿a cuáles puedo postular si me falta el RNP?»), se buscan
+# las convocatorias y lo que falta va como advertencia; no se responde solo con el resumen de documentos.
+TENDER_INTENT = re.compile(r"convocatori|licitaci|postul|concurso|subasta|proceso", re.IGNORECASE)
 GREETING = re.compile(
     r"^\s*(hola|holi|buenas|buenos\s+d[ií]as|buenas\s+tardes|buenas\s+noches|hey|qu[eé]\s+tal|"
     r"gracias|ok|dale)\b[.!¡?\s]*$", re.IGNORECASE)
@@ -73,6 +76,7 @@ BASES_BLANK = {
     "seccion_no_encontrada": "la sección de requisitos no se encontró en las bases",
     "no_legible": "las bases no tienen texto que se pueda leer",
     "error": "no se pudieron descargar las bases en la última actualización",
+    "sin_bases": "la entidad todavía no publica las bases",
     None: "la convocatoria no tiene bases publicadas para leer",
 }
 
@@ -86,6 +90,8 @@ class AssistantState(TypedDict, total=False):
     document_rows: List[Dict[str, Any]]
     consortium: Optional[Dict[str, Any]]
     rubros: List[Dict[str, Any]]
+    rubro_source: str
+    experience_terms: List[Dict[str, Any]]
     tenders: List[Any]
     evaluations: List[Dict[str, Any]]
     evaluated: int
@@ -259,6 +265,9 @@ def load_profile_node(state: AssistantState) -> dict:
         "documents": _documents_state(context["factory"], context["user_id"]),
         "document_rows": company_documents.list_documents(context["factory"], context["user_id"]),
         "consortium": _consortium_state(context["factory"], context["user_id"], context.get("email")),
+        # Taller S14: palabras clave y contratos de Mi experiencia; deciden qué convocatorias se proponen
+        "experience_terms": experience.search_terms(profile.get("search_keywords"),
+                                                    experience.list_records(context["factory"], context["user_id"])),
     }
 
 
@@ -284,6 +293,7 @@ def resolve_rubros_node(state: AssistantState) -> dict:
             seen.add(item["code"])
             found.append(item)
 
+    source = "query" if found else ""
     # 2. Si la consulta actual no especificó un rubro, se usan los del perfil guardado
     if not found:
         for text in (profile.get("rubros"), profile.get("business_activity")):
@@ -299,7 +309,8 @@ def resolve_rubros_node(state: AssistantState) -> dict:
             if code in names_map and code not in seen:
                 seen.add(code)
                 found.append({"code": code, "name": rubros.clean_name(code, names_map[code]), "score": 0.0})
-    return {"rubros": found, "status": "rubros_ready" if found else "need_rubro"}
+    source = source or ("profile" if found else "")
+    return {"rubros": found, "rubro_source": source, "status": "rubros_ready" if found else "need_rubro"}
 
 
 def query_categories(query):
@@ -312,19 +323,40 @@ def wanted_categories(state):
     return query_categories(state.get("query")) or list((state.get("profile") or {}).get("categories") or [])
 
 
+def _direct_reply(query):
+    """Saludo o pregunta solo de documentos: se responden sin buscar ni evaluar convocatorias.
+
+    04/12/2026: antes, un «Hola» buscaba y evaluaba todas las vigentes (unos 17 viajes a la base de
+    convocatorias) para luego no usarlas; en la prueba con Neon el saludo tardó 26 s.
+    """
+    query = query or ""
+    if GREETING.match(query):
+        return True
+    return bool(DOCUMENT_INTENT.search(query) and not TENDER_INTENT.search(query) and not eligibility_chat._code(query))
+
+
 def route_after_profile(state: AssistantState) -> str:
+    if _direct_reply(state.get("query")):
+        return "direct"
     if state.get("status") == "need_rubro" and not eligibility_chat._code(state.get("query", "")):
-        # Sin rubro reconocido, pero con categorías declaradas (o pedidas): se busca por categoría.
-        if wanted_categories(state):
+        # Sin rubro reconocido, pero con experiencia, palabras clave o categorías declaradas: se busca igual.
+        if state.get("experience_terms") or wanted_categories(state):
             return "search"
         return "need_rubro"
     return "search"
 
 
 def search_tenders_node(state: AssistantState) -> dict:
-    """Convocatorias vigentes de los rubros resueltos, sin buena pro y con plazo no vencido."""
+    """Convocatorias vigentes de lo que la empresa vende, sin buena pro y con plazo no vencido.
+
+    Taller S14 (04/12/2026, pedido del experto): si la empresa registró contratos en Mi experiencia o palabras
+    clave, se proponen las convocatorias parecidas a ellos y el rubro del perfil no filtra. Si el usuario
+    nombra en su mensaje un rubro concreto («licitaciones de acero»), manda lo que pidió.
+    """
     selected_code = eligibility_chat._code(state.get("query", ""))
-    codes = {item["code"] for item in state.get("rubros") or []}
+    terms = [] if state.get("rubro_source") == "query" else list(state.get("experience_terms") or [])
+    codes = set() if terms else {item["code"] for item in state.get("rubros") or []}
+    scores = {}
     today = _today(state)
     try:
         available = tenders.open_tenders()
@@ -343,6 +375,11 @@ def search_tenders_node(state: AssistantState) -> dict:
             continue
         if not selected_code and codes and not (codes & set(tender.rubros or [])):
             continue
+        if not selected_code and terms:
+            found = experience.best_match(tender, terms)
+            if not found:
+                continue
+            scores[id(tender)] = found["score"]
         deadline = _as_datetime(tender.deadline_at)
         # Solo se descarta si hay una fecha límite explícita y es estrictamente anterior a hoy
         if deadline and deadline.date() < today:
@@ -350,6 +387,8 @@ def search_tenders_node(state: AssistantState) -> dict:
         candidates.append(tender)
     candidates.sort(key=lambda tender: _as_datetime(tender.published_at) or datetime.min.replace(tzinfo=timezone.utc),
                     reverse=True)
+    if scores:      # con experiencia: primero las que más se parecen a lo que la empresa ya vendió
+        candidates.sort(key=lambda tender: -scores.get(id(tender), 0))
     selected = candidates[:MAX_EVALUATED]
     return {"tenders": selected, "status": "tenders_ready" if selected else "no_tenders"}
 
@@ -444,6 +483,7 @@ def _evaluate_tender(tender, reqs, state, today):
         "assessment": assessment,
         "reasons": reasons,
         "bases_read": bases_read,
+        "bases_status": (reqs or {}).get("status"),
         "experience_required": float(requirement["amount"]) if requirement else None,
         "experience_page": requirement["page"] if requirement else None,
         "requires_osinergmin": needs_osinergmin,
@@ -465,15 +505,16 @@ def evaluate_node(state: AssistantState) -> dict:
             eligibility_store.save_inputs(context["factory"], context["user_id"], code, values)
     assessments = eligibility.evaluate_many(context["factory"], context["user_id"], codes, today=today)
     updated = dict(state, assessments=assessments)
+    # 04/12/2026: los requisitos de todas en un solo viaje (antes, una sesión y dos consultas por convocatoria)
+    try:
+        all_reqs = tenders.requirements_many([code for code in codes if code in assessments])
+    except tenders.TendersUnavailable:
+        all_reqs = {}
     evaluations = []
     for tender in state.get("tenders") or []:
         if str(tender.code) not in assessments:
             continue
-        try:
-            reqs = tenders.requirements_of(tender.code)
-        except tenders.TendersUnavailable:
-            reqs = None
-        evaluations.append(_evaluate_tender(tender, reqs, updated, today))
+        evaluations.append(_evaluate_tender(tender, all_reqs.get(str(tender.code)), updated, today))
     # «¿Con cuál de todas soy candidata?»: primero las verdes; dentro de cada color, el orden de publicación.
     evaluations.sort(key=lambda item: SEMAPHORE_ORDER.get(item["semaphore"], 9))
     return {"evaluations": evaluations[:MAX_TENDERS], "evaluated": len(evaluations)}
@@ -503,6 +544,8 @@ def _company_facts(state):
 
 def _facts(state, evaluations):
     return {
+        # 04/12/2026: el total va explícito; en una prueba real Gemini escribió «7 convocatorias» con 8 en pantalla
+        "total_convocatorias": len(evaluations),
         "empresa": _company_facts(state),
         "rubros": [{"codigo": item["code"], "nombre": item["name"]} for item in state.get("rubros") or []],
         "convocatorias": [
@@ -549,7 +592,28 @@ def _valid_payload(payload, codes, facts):
     invented = set(re.findall(r"(?<!\d)(\d{5,8})(?!\d)", blob)) - _allowed_numbers(facts)
     if invented:
         return None
+    # Una introducción o cierre que cuenta mal las convocatorias se descarta: se usa la frase determinista
+    total = len(facts.get("convocatorias") or [])
+    if _wrong_count(intro, total):
+        intro = ""
+    if _wrong_count(cierre, total):
+        cierre = ""
     return {"intro": intro, "items": items, "cierre": cierre}
+
+
+NUMBER_WORDS = {"una": 1, "un": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
+                "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12}
+COUNT = re.compile(r"\b(\d{1,3}|" + "|".join(NUMBER_WORDS) + r")\s+(?:\w+\s+){0,2}?convocatorias?\b", re.IGNORECASE)
+
+
+def _wrong_count(text, total):
+    """True si el texto dice «N convocatorias» con un N distinto del que se muestra."""
+    for match in COUNT.finditer(text or ""):
+        word = match.group(1).lower()
+        number = int(word) if word.isdigit() else NUMBER_WORDS[word]
+        if number != total:
+            return True
+    return False
 
 
 def _gemini_answer(state, evaluations):
@@ -563,8 +627,29 @@ def _gemini_answer(state, evaluations):
     return _valid_payload(payload, {item["code"] for item in evaluations}, facts)
 
 
+def _rnp_warning(state):
+    """Advertencia si no se subió el RNP o no está vigente (04/12/2026, pedido del equipo).
+
+    No subir la constancia del RNP no impide consultar: el asistente igual muestra y evalúa las
+    convocatorias. Solo se avisa, porque para presentar la oferta sí se necesita la inscripción vigente.
+    """
+    status = (state.get("documents") or {}).get("rnp", "missing")
+    if status == "current":
+        return ""
+    what = {"expired": "Su constancia del RNP cargada en Documentos de mi empresa está **vencida**",
+            "future": "Su constancia del RNP cargada en Documentos de mi empresa **aún no está vigente**"}.get(
+        status, "No ha subido su constancia del RNP en Documentos de mi empresa")
+    return (f"> ⚠️ **Advertencia:** {what}. Igual le muestro las convocatorias a las que puede postular; "
+            "para presentar una oferta necesitará su inscripción vigente en el RNP. "
+            "[Subir el RNP](/documentos)")
+
+
 def _render(state, evaluations, payload):
     lines = []
+    warning = _rnp_warning(state)
+    if warning:
+        lines.append(warning)
+        lines.append("")
     if payload and payload.get("intro"):
         lines.append(payload["intro"])
     else:
@@ -587,7 +672,8 @@ def _render(state, evaluations, payload):
     if evaluations:
         lines.append(f"**Resumen:** {counts['verde']} cumple(n) por sí sola, "
                      f"{counts['amarillo']} requiere(n) atención, "
-                     f"{counts['rojo']} no cumple(n) ni en consorcio.")
+                     + (f"{counts['gris']} por verificar en las bases, " if counts["gris"] else "")
+                     + f"{counts['rojo']} no cumple(n) ni en consorcio.")
         lines.append("")
         lines.append("Marco: **Ley N.° 32069** y **OECE**. El detalle de cada convocatoria está "
                      "en el botón «Ver detalle».")
@@ -605,6 +691,8 @@ def _render(state, evaluations, payload):
         lines.append(f"- **Plazo:** {evaluation['deadline_text']}")
         if evaluation.get("schedule_lines"):
             lines.append(f"- **Cronograma:** {' · '.join(evaluation['schedule_lines'])}")
+        elif evaluation.get("bases_status") == "sin_bases":
+            lines.append("- **Cronograma:** la entidad aún no publica las bases con su cronograma")
         else:
             lines.append("- **Cronograma:** las bases no publican las fechas; revíselas en el SEACE")
         if evaluation["deadline_soon"]:
@@ -710,7 +798,7 @@ def _documents_answer(state):
     """Resumen de los documentos de la empresa: cuáles están vigentes, vencidos o faltan."""
     rows = state.get("document_rows") or []
     documents = state.get("documents") or {}
-    labels = {"rnp": "RNP", "experiencia": "Experiencia", "personal": "Personal", "habilitacion": "Habilitaciones",
+    labels = {"rnp": "RNP", "experiencia": "Sustentos de experiencia", "personal": "Personal", "habilitacion": "Habilitaciones",
               "otro": "Otros"}
     lines = ["### Los documentos de su empresa", ""]
     pending = []
@@ -736,13 +824,15 @@ def _documents_answer(state):
             pending.append(label)
     lines.append("")
     if pending:
-        lines.append(f"Le falta cargar o renovar: **{', '.join(pending)}**. Sin el RNP vigente, el asistente "
-                     f"marca las convocatorias como no recomendables.")
+        lines.append(f"Le falta cargar o renovar: **{', '.join(pending)}**. Puede seguir consultando convocatorias: "
+                     "se las muestro igual y le aviso lo que falta. Para presentar una oferta sí necesitará su RNP "
+                     "vigente y el sustento de su experiencia.")
     else:
         lines.append("No le falta ningún documento de los que el sistema controla. Recuerde revisar también "
                      "los requisitos específicos de cada convocatoria.")
     lines.append("")
-    lines.append("Actualícelos en [Documentos de mi empresa](/documentos).")
+    lines.append("Actualícelos en [Documentos de mi empresa](/documentos); los sustentos de cada contrato, en "
+                 "[Mi experiencia](/perfil/experiencia).")
     return "\n".join(lines)
 
 
@@ -767,7 +857,7 @@ def _db_answer(state):
 def answer_node(state: AssistantState) -> dict:
     status = state.get("status")
     query = state.get("query") or ""
-    if DOCUMENT_INTENT.search(query) and not eligibility_chat._code(query):
+    if DOCUMENT_INTENT.search(query) and not TENDER_INTENT.search(query) and not eligibility_chat._code(query):
         return {"answer": _with_legal(_polish(state, _documents_answer(state))), "status": "documents"}
     if GREETING.match(query):
         return {"answer": _with_legal(_polish(state, _greeting_answer(state))), "status": "greeting"}
@@ -798,7 +888,7 @@ def build_assistant_graph():
     graph.add_edge("load_profile", "resolve_rubros")
     graph.add_conditional_edges(
         "resolve_rubros", route_after_profile,
-        {"need_rubro": "answer", "search": "search_tenders"})
+        {"need_rubro": "answer", "direct": "answer", "search": "search_tenders"})
     graph.add_edge("search_tenders", "evaluate")
     graph.add_edge("evaluate", "answer")
     graph.add_edge("answer", END)

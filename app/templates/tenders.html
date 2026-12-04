@@ -12,6 +12,11 @@
 
 <form class="filters tender-filters" method="get" action="{{ url_for('tenders_list') }}" aria-label="Filtros de convocatorias vigentes" style="margin-top:24px;">
   <div>
+    <label for="f-q">Palabras clave</label>
+    <input id="f-q" name="q" type="search" maxlength="200" value="{{ f.q }}" placeholder="videovigilancia, call center" aria-describedby="f-q-hint">
+    <span class="muted small" id="f-q-hint">Separe varias con comas.</span>
+  </div>
+  <div>
     <label for="f-category">Objeto</label>
     <select id="f-category" name="categoria" data-category-filter>
       <option value="">Bienes, servicios y obras</option>
@@ -55,7 +60,7 @@
   {% endif %}
   <div class="tender-filter-actions">
     <button type="submit" class="button button-primary">Aplicar</button>
-    {% if f.rubro or f.department or f.method or f.category or f.for_me %}
+    {% if f.rubro or f.department or f.method or f.category or f.for_me or f.q %}
     <a class="button button-secondary" href="{{ url_for('tenders_list') }}">Limpiar</a>
     {% endif %}
   </div>
@@ -110,12 +115,17 @@
 
 {% if match %}
 <div class="panel" style="margin-top:16px;" data-match-summary>
-  <p style="margin:0 0 8px;"><strong>Su empresa es candidata en {{ match.counts.verde }} convocatoria{{ 's' if match.counts.verde != 1 }} por sí sola y en {{ match.counts.amarillo }} con atención</strong> (falta un dato, un documento o el aporte de un consorcio). En {{ match.counts.rojo }} no cumple ni en consorcio.</p>
+  <p style="margin:0 0 8px;"><strong>Su empresa es candidata en {{ match.counts.verde }} convocatoria{{ 's' if match.counts.verde != 1 }} por sí sola y en {{ match.counts.amarillo }} con atención</strong> (falta un dato, un documento o el aporte de un consorcio).{% if match.counts.gris %} En {{ match.counts.gris }} falta{{ 'n' if match.counts.gris != 1 }} el requisito de las bases (aún no publicadas o sin leer) para concluir.{% endif %} En {{ match.counts.rojo }} no cumple ni en consorcio.</p>
   <p class="muted small" style="margin:0;">
     Alcance según <a href="{{ url_for('auth.profile') }}">Mi empresa</a>:
     {% if match.scope.categories %}{{ match.scope.categories|map('capitalize')|join(', ') }}{% else %}todas las categorías (no declaró qué ofrece){% endif %}
-    · {% if match.scope.rubros %}rubros {% for r in match.scope.rubros %}{{ r.code }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}todos los rubros (no se reconoció un rubro en su perfil){% endif %}.
-    Ordenadas: primero verde, luego amarillo y rojo; dentro de cada color, la que vence antes.
+    {% if match.mode == 'experiencia' %}
+    · convocatorias parecidas a {% if match.scope.records %}sus {{ match.scope.records }} contrato{{ 's' if match.scope.records != 1 }} de <a href="{{ url_for('experience.index') }}">Mi experiencia</a>{% endif %}{% if match.scope.records and match.scope.keywords %} y a {% endif %}{% if match.scope.keywords %}sus palabras clave ({{ match.scope.keywords|join(', ') }}){% endif %}. El rubro no se usa para filtrar: lo que decide es su experiencia.
+    {% else %}
+    · {% if match.scope.rubros %}rubros {% for r in match.scope.rubros %}{{ r.code }} · {{ r.name|truncate(45) }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}todos los rubros (no se reconoció un rubro en su perfil){% endif %}.
+    <strong>Para afinar la búsqueda, registre sus contratos en <a href="{{ url_for('experience.index') }}">Mi experiencia</a> o escriba palabras clave en Mi empresa:</strong> el rubro es amplio y muestra convocatorias que no son de su especialidad.
+    {% endif %}
+    Ordenadas: primero verde, luego amarillo, gris (por verificar en las bases) y rojo; dentro de cada color, la que vence antes.
     {% if match.skipped %}Se evaluaron las {{ match.rows|length }} más recientes; {{ match.skipped }} más del mismo alcance quedan sin evaluar: use los filtros para acotar.{% endif %}
   </p>
 </div>
@@ -160,9 +170,13 @@
           </td>
           <td>
             {% if t.code %}
-            <a href="{{ url_for('tender_sheet', code=t.code) }}" style="color:inherit;"><strong>{{ t.title or "Sin título" }}</strong></a>
+            <a href="{{ url_for('tender_sheet', code=t.code) }}" style="color:inherit;"><strong data-tender-object>{{ t|tender_object }}</strong></a>
             {% else %}
-            <strong>{{ t.title or "Sin título" }}</strong>
+            <strong data-tender-object>{{ t|tender_object }}</strong>
+            {% endif %}
+            {% if t|tender_nomenclature %}<div class="muted small" data-tender-nomenclature>Nomenclatura: {{ t|tender_nomenclature }}</div>{% endif %}
+            {% if match and match.reasons.get(t.code|string) %}{% set why = match.reasons[t.code|string] %}
+            <div class="muted small" data-match-reason>Coincide con su {{ why.source }}: «{{ why.text|truncate(90) }}»</div>
             {% endif %}
             {% if t.catalog_code %}
             <div style="margin-top:6px;">
@@ -236,14 +250,14 @@
   {% else %}
   <div class="panel" style="text-align:center; padding:48px 24px;">
     <p class="lead" style="margin:0 0 8px;"><strong>No se encontraron convocatorias vigentes con los filtros seleccionados.</strong></p>
-    <p class="muted" style="margin:0 0 16px;">{% if for_me %}No hay vigentes de lo que su empresa ofrece con estos filtros. Revise sus categorías y rubros en Mi empresa o quite el filtro «Solo a las que puedo postular».{% else %}Intente seleccionando otro rubro u objeto, o quitando el filtro de departamento.{% endif %}</p>
+    <p class="muted" style="margin:0 0 16px;">{% if for_me %}No hay vigentes de lo que su empresa ofrece con estos filtros. Revise sus categorías, palabras clave y contratos de Mi experiencia, o quite el filtro «Solo a las que puedo postular».{% else %}Intente seleccionando otro rubro u objeto, o quitando el filtro de departamento.{% endif %}</p>
     <a class="button button-secondary" href="{{ url_for('tenders_list') }}">Ver todas las convocatorias vigentes</a>
   </div>
   {% endif %}
   {% if total_pages > 1 %}<nav class="eligibility-pagination" aria-label="Páginas de convocatorias">
-    {% if page_number > 1 %}<a class="button button-secondary" href="{{ url_for('tenders_list', pagina=page_number-1, rubro=f.rubro, departamento=f.department, metodo=f.method, categoria=f.category, para_mi=f.for_me) }}">Anterior</a>{% endif %}
+    {% if page_number > 1 %}<a class="button button-secondary" href="{{ url_for('tenders_list', pagina=page_number-1, rubro=f.rubro, departamento=f.department, metodo=f.method, categoria=f.category, para_mi=f.for_me, q=f.q) }}">Anterior</a>{% endif %}
     <span>Página {{ page_number }} de {{ total_pages }}</span>
-    {% if page_number < total_pages %}<a class="button button-secondary" href="{{ url_for('tenders_list', pagina=page_number+1, rubro=f.rubro, departamento=f.department, metodo=f.method, categoria=f.category, para_mi=f.for_me) }}">Siguiente</a>{% endif %}
+    {% if page_number < total_pages %}<a class="button button-secondary" href="{{ url_for('tenders_list', pagina=page_number+1, rubro=f.rubro, departamento=f.department, metodo=f.method, categoria=f.category, para_mi=f.for_me, q=f.q) }}">Siguiente</a>{% endif %}
   </nav>{% endif %}
   {% if eligibility_error %}<p class="notice notice-warning" role="status">{{ eligibility_error }}</p>{% endif %}
 </div>

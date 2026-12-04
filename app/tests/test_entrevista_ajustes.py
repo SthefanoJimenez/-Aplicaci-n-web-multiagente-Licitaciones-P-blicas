@@ -22,7 +22,17 @@ NOW = datetime(2026, 11, 2, 8, 30, tzinfo=LIMA)
 
 @pytest.mark.parametrize("method, expected", [("Contratación Directa", False), ("CONTRATACION DIRECTA", False),
                                               ("Comparación de Precios", False), ("Subasta Inversa Electrónica", True),
-                                              ("Licitación Pública Abreviada", True), (None, True)])
+                                              ("Licitación Pública Abreviada", True), (None, True),
+                                              # Taller S14 (04/12/2026)
+                                              ("Convenio", False), ("Regímen Especial", False),
+                                              ("Contratación Internacional", False),
+                                              ("Adjudicación para Contrato Marco", False),
+                                              ("Adjudicación Simplificada", False),
+                                              ("Adjudicación Simplificada-Homologación", False),
+                                              ("Adjudicación Selectiva", False), ("Adjudicación Abreviada", False),
+                                              ("Contratos Estandarizados", False),
+                                              ("Licitación Pública Abreviada Homologación", True),
+                                              ("Concurso Público Abreviado", True), ("Licitación Pública", True)])
 def test_procedimientos_postulables(method, expected):
     assert ocds_source.is_postulable(method) is expected
     row = {"method": method, "item_status": "CONVOCADO"}

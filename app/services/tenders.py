@@ -227,7 +227,8 @@ def tender_sheet(code):
                                            selectinload(db.Tender.requirements))).first()
             if row is None:
                 return None, None
-            return _to_contract(row), requirements.for_tender(session, row.id, row.requirements_status)
+            return _to_contract(row), requirements.for_tender(session, row.id, row.requirements_status,
+                                                              _publishes_bases(row))
     except SQLAlchemyError as e:
         raise TendersUnavailable("sin_conexion") from e
 
@@ -268,12 +269,46 @@ def requirements_of(code):
             row = session.scalars(select(db.Tender).where(db.Tender.code == str(code))).first()
             if row is None:
                 return None
-            reqs = requirements.for_tender(session, row.id, row.requirements_status)
+            reqs = requirements.for_tender(session, row.id, row.requirements_status, _publishes_bases(row))
             return {"status": reqs.status, "available": reqs.available, "pages": reqs.pages,
                     "file": reqs.file_name,
                     "blocks": [{"page": block.page, "text": block.text or ""} for block in reqs.blocks]}
     except SQLAlchemyError as e:
         raise TendersUnavailable("sin_conexion") from e
+
+
+def _publishes_bases(row):
+    """True si la convocatoria tiene un documento de bases con enlace (04/12/2026)."""
+    return any(d.is_bases and d.url for d in row.documents)
+
+
+def requirements_many(codes):
+    """requirements_of para varias convocatorias en una sola sesión y dos consultas (04/12/2026).
+
+    Devuelve {código: dict como requirements_of}; los códigos que no existen no aparecen.
+    """
+    from services import requirements
+    codes = [str(code) for code in codes]
+    if not codes:
+        return {}
+    try:
+        with _session_factory()() as session:
+            rows = session.execute(select(db.Tender.id, db.Tender.code, db.Tender.requirements_status)
+                                   .where(db.Tender.code.in_(codes))).all()
+            with_bases = set(session.scalars(
+                select(db.TenderDocument.tender_id).where(db.TenderDocument.tender_id.in_([row.id for row in rows]),
+                                                          db.TenderDocument.is_bases.is_(True),
+                                                          db.TenderDocument.url.is_not(None))))
+            by_id = requirements.for_tenders(session, {row.id: row.requirements_status for row in rows}, with_bases)
+    except SQLAlchemyError as e:
+        raise TendersUnavailable("sin_conexion") from e
+    result = {}
+    for row in rows:
+        reqs = by_id[row.id]
+        result[str(row.code)] = {"status": reqs.status, "available": reqs.available, "pages": reqs.pages,
+                                 "file": reqs.file_name,
+                                 "blocks": [{"page": block.page, "text": block.text or ""} for block in reqs.blocks]}
+    return result
 
 
 def lima_text(moment):

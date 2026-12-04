@@ -64,6 +64,21 @@
   <p class="hint">El personal cuenta cada línea del campo «Personal especializado» del perfil como un perfil declarado.</p>
 </section>
 
+<section class="panel" aria-labelledby="terms-title" data-consortium-summary>
+  <h2 class="section-title" id="terms-title">Condiciones del consorcio</h2>
+  <p class="hint">Lo que la líder propuso al invitar y cada integrante aceptó. Deben constar en la promesa de consorcio que se presenta con la oferta.</p>
+  <ul>
+    {% for m in c.members %}
+    <li><strong>{{ m.name }}:</strong>
+      {% if m.role == "lider" %}{{ ('%g'|format(c.terms.leader_share|float) ~ ' %') if c.terms.leader_share is not none else 'participación por acordar' }} (líder)
+      {% else %}{{ ('%g'|format(m.terms.share|float) ~ ' %') if m.terms.share is not none else 'participación por acordar' }}{% if m.terms.notes %} · {{ m.terms.notes }}{% endif %}{% endif %}
+    </li>
+    {% endfor %}
+    <li><strong>Operador tributario:</strong> {{ c.terms.tax_operator }}</li>
+    <li><strong>Representante común:</strong> {{ c.terms.common_representative }}</li>
+  </ul>
+</section>
+
 {% if c.role == "lider" %}
 <section class="panel" aria-labelledby="invite-title">
   <h2 class="section-title" id="invite-title">Invitar empresas</h2>
@@ -73,6 +88,8 @@
     <li class="document-card">
       <div class="document-heading"><h3>{{ inv.email }}</h3>
         <span class="document-state {{ 'document-state-expired' if inv.status == 'rechazada' else 'document-state-future' }}">{{ "Rechazó la invitación" if inv.status == "rechazada" else "Invitación pendiente" }}</span></div>
+      {% set t = inv.terms %}
+      <p class="hint" data-invitation-terms>Propuesta: participación {{ ('%g'|format(t.share|float) ~ ' %') if t.share is not none else 'por acordar' }} · operador tributario: {{ t.tax_operator_label|lower }} · representante común: {{ t.common_representative_label|lower }}{% if t.notes %} · {{ t.notes }}{% endif %}</p>
       <form method="post" action="{{ url_for('consortium.remove', consortium_id=c.id, member_id=inv.id) }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <div class="actions document-actions"><button class="button button-secondary" type="submit">{{ "Quitar de la lista" if inv.status == "rechazada" else "Cancelar invitación" }}</button></div>
@@ -91,6 +108,35 @@
       <p class="hint" id="email-hint">La empresa verá la invitación al ingresar con ese correo; si aún no tiene cuenta, al registrarse con él. Sus datos se suman solo cuando acepta. Puede invitar a {{ c.slots_left }} empresa{% if c.slots_left != 1 %}s{% endif %} más.</p>
       {% if invite_error %}<p class="error" id="email-error" role="alert">{{ invite_error }}</p>{% endif %}
     </div>
+    <fieldset class="field" data-consortium-terms>
+      <legend class="label">Condiciones que propone (opcional)</legend>
+      <p class="hint">La empresa invitada las verá antes de aceptar, para decidir si le conviene.</p>
+      <div class="profile-grid">
+        <div class="field">
+          <label class="label" for="share">Participación de la invitada (%)</label>
+          <input id="share" name="share" type="text" inputmode="decimal" maxlength="5" pattern="[0-9]{1,2}([.,][0-9]{1,2})?" value="{{ invite_terms.get('share', '') }}" aria-describedby="share-hint">
+          <p class="hint" id="share-hint">Su empresa conserva el resto. Por ejemplo, 30 para una participación de 70 % y 30 %.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="tax_operator">Operador tributario</label>
+          <select id="tax_operator" name="tax_operator" aria-describedby="operator-hint">
+            {% for key, label in term_roles.items() %}<option value="{{ key }}" {% if invite_terms.get('tax_operator', 'por_definir') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+          <p class="hint" id="operator-hint">La empresa que emite la factura a la entidad y recibe el pago.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="common_representative">Representante común</label>
+          <select id="common_representative" name="common_representative" aria-describedby="representative-hint">
+            {% for key, label in term_roles.items() %}<option value="{{ key }}" {% if invite_terms.get('common_representative', 'por_definir') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+          </select>
+          <p class="hint" id="representative-hint">Quien representa al consorcio ante la entidad (el «gerente» del consorcio).</p>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="notes">Otras condiciones</label>
+        <textarea id="notes" name="notes" rows="2" maxlength="500">{{ invite_terms.get('notes', '') }}</textarea>
+      </div>
+    </fieldset>
     <div class="actions"><button class="button button-primary" type="submit">Invitar</button></div>
   </form>
   {% else %}

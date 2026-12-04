@@ -11,9 +11,10 @@ import auth
 import documents
 import consortium
 import staff_views
+import experience_views
 from agents import classifier, evaluator, writer
 from services import analytics, bases_download, charts, data, llm, schedule, tenders
-from services import accounts, company_documents, eligibility, eligibility_chat, eligibility_store
+from services import accounts, company_documents, eligibility, eligibility_chat, eligibility_store, experience
 from services.formatting import format_amount, format_pen, format_pen_total, format_quantity, markdown, unit_text
 from services.chat_formatting import render_assistant_text
 from services.ocds_source import CATEGORY_LABELS
@@ -25,6 +26,7 @@ auth.init_app(app)
 documents.init_app(app)
 consortium.init_app(app)
 staff_views.init_app(app)
+experience_views.init_app(app)
 
 
 @app.get("/healthz")
@@ -48,6 +50,27 @@ app.template_filter("unit_text")(unit_text)
 app.template_filter("markdown")(markdown)
 app.template_filter("place")(analytics.place_label)
 app.template_filter("assistant_text")(render_assistant_text)
+
+
+@app.template_filter("tender_object")
+def tender_object(tender):
+    """Qué se compra o contrata (04/12/2026). El título de la API suele ser la nomenclatura del proceso
+    («LP-ABR-22-2026-HEJCU-1»); la descripción sí lo dice. Misma regla que el asistente."""
+    description = " ".join((_field(tender, "description") or "").split())
+    title = " ".join((_field(tender, "title") or "").split())
+    return description if len(description) >= 25 else (title or description or "Sin título")
+
+
+def _field(tender, name):
+    """Campo de una convocatoria que llega como objeto (ficha) o como diccionario (listado)."""
+    return tender.get(name) if isinstance(tender, dict) else getattr(tender, name, None)
+
+
+@app.template_filter("tender_nomenclature")
+def tender_nomenclature(tender):
+    """La nomenclatura del proceso, si el título no es ya lo que se muestra como objeto."""
+    title = " ".join((_field(tender, "title") or "").split())
+    return title if title and title != tender_object(tender) else ""
 
 
 @app.template_filter("number")
@@ -409,6 +432,8 @@ def tenders_list():
     department = request.args.get("departamento", "").strip().upper() or None
     request_notice = request.args.get("solicitud")        # "ok" o "invalida", tras «Solicitar este rubro»
     method = request.args.get("metodo", "").strip() or None
+    # Taller S14: búsqueda por palabras clave («videovigilancia»), pedido del experto
+    query = request.args.get("q", "").strip()[:200]
     category = request.args.get("categoria", "").strip().lower()
     category = category if category in CATEGORY_LABELS else None
     for_me = bool(g.get("current_user")) and request.args.get("para_mi") == "1"
@@ -428,6 +453,8 @@ def tenders_list():
     if tenders_state["ok"]:
         try:
             raw_tenders = tenders.open_tenders(rubro=rubro, method=method, department=department, category=category)
+            if query:
+                raw_tenders = [t for t in raw_tenders if experience.matches_query(t, query)]
             category_counts = tenders.category_counts()
             methods = tenders.method_options(category)
             if for_me:
@@ -440,7 +467,7 @@ def tenders_list():
                 item_dict = {
                     "ocid": t.ocid,
                     "code": t.code,
-                    "title": t.title or t.description,
+                    "title": t.title or t.description, "description": t.description,
                     "entity": t.entity,
                     "department": t.department,
                     "method": t.method,
@@ -485,7 +512,7 @@ def tenders_list():
         categories=CATEGORY_LABELS, category_counts=category_counts,
         match=match, for_me=for_me,
         f={"rubro": rubro or "", "department": department or "", "method": method or "",
-           "category": category or "", "for_me": "1" if for_me else ""},
+           "category": category or "", "for_me": "1" if for_me else "", "q": query},
     )
 
 

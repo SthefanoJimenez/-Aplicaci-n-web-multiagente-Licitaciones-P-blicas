@@ -4232,6 +4232,8 @@ body.lf-chat-open .lf-chat-launcher {
 .eligibility-verde { color: var(--good); background: var(--good-tint); border: 1px solid var(--good); }
 .eligibility-amarillo { color: var(--caution); background: var(--caution-tint); border: 1px solid var(--caution); }
 .eligibility-rojo { color: var(--bad); background: var(--bad-tint); border: 1px solid var(--bad); }
+/* 04/12/2026: «Por verificar en las bases» (sin requisitos de las bases para comparar) */
+.eligibility-gris { color: var(--ink-2); background: var(--paper); border: 1px solid var(--rule-strong); }
 .eligibility-summary { margin-top: 16px; }
 .eligibility-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; padding: 16px 0; border-block: 1px solid var(--rule); }
 .eligibility-metrics > div { min-width: 0; overflow-wrap: anywhere; }

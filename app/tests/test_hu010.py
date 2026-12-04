@@ -15,9 +15,26 @@ TODAY = date(2026, 11, 11)
 DEADLINE = datetime(2026, 11, 30, 20, tzinfo=timezone.utc)
 
 
+class FrozenDatetime(datetime):
+    """Reloj fijo en TODAY (mediodía de Lima, 17:00 UTC) para el semáforo.
+
+    04/12/2026: la convocatoria de prueba vence el 30/11/2026 (DEADLINE). Sin esto, desde esa fecha las
+    rutas que evalúan con la hora real (ficha, listado, asistente) la marcaban «ya no acepta ofertas» y
+    las pruebas fallaban según el día en que se corrieran.
+    """
+    @classmethod
+    def now(cls, tz=None):
+        moment = datetime(TODAY.year, TODAY.month, TODAY.day, 17, tzinfo=timezone.utc)
+        return moment.astimezone(tz) if tz else moment.replace(tzinfo=None)
+
+
 @pytest.fixture
 def business(account_factory, monkeypatch):
     monkeypatch.setattr(company_documents, "today", lambda: TODAY)
+    monkeypatch.setattr(eligibility, "datetime", FrozenDatetime)
+    # El asistente descarta las convocatorias con plazo vencido según su propio «hoy»
+    from services import assistant
+    monkeypatch.setattr(assistant, "_today", lambda state: TODAY)
     user = accounts.create_user(account_factory, "elegible@example.test", "Solo prueba 7!", "Empresa de prueba")
     accounts.save_profile(account_factory, user, {
         "ruc": "20123456789", "company_name": "Empresa de prueba", "business_activity": "Venta de barras de acero y cemento",
@@ -107,11 +124,12 @@ def test_missing_document_stays_yellow_and_cannot_be_overridden_by_review(accoun
     assert any("RNP ausentes" in check["reason"] for check in result["checks"])
 
 
-def test_explicit_no_rnp_is_red_even_when_old_pdf_exists(account_factory, business, public_db):
+def test_explicit_no_rnp_is_a_warning_not_a_block(account_factory, business, public_db):
+    """04/12/2026: decir que no tiene RNP ya no da rojo; queda en atención con lo que debe hacer."""
     context = eligibility.load_tenders(["9001"])["9001"]
     result = evaluate_for(account_factory, business, prepared(context)|{"rnp":"no"})
-    assert result["color"] == "rojo"
-    assert "no contar con el RNP" in result["reason"]
+    assert result["color"] == "amarillo"
+    assert "no contar con el RNP" in result["reason"] and "antes de presentar su oferta" in result["reason"]
 
 
 def test_consortium_is_yellow_only_with_declared_admissible_contribution(account_factory, business, public_db):
@@ -155,7 +173,9 @@ def test_unread_bases_never_produce_green(account_factory,business,public_db):
     context = eligibility.load_tenders(["9001"])["9001"]
     with public_db.begin() as session:
         session.scalar(select(db.Tender)).requirements_status="pendiente"
-    assert evaluate_for(account_factory,business,prepared(context))["color"]=="amarillo"
+    # 04/12/2026: sin requisitos leídos el semáforo queda en gris («Por verificar en las bases»), nunca verde
+    result = evaluate_for(account_factory,business,prepared(context))
+    assert result["color"]=="gris" and "se leerán en la próxima actualización" in result["reason"]
 
 
 def test_closed_tender_is_red(account_factory,business,public_db):
@@ -208,7 +228,7 @@ def test_missing_goods_amount_needs_review(account_factory, business, public_db,
     assert result["amount"] is None and result["color"] == "amarillo"
     assert checks["monto"]["status"] == "pending" and result["reason"].startswith("Falta el monto:")
     assert checks["garantia"]["status"] == "info" and "10 % del monto del contrato" in checks["garantia"]["reason"]
-    assert evaluate_for(account_factory, business, inputs | {"rnp": "no"})["color"] == "rojo"
+    assert evaluate_for(account_factory, business, inputs | {"rnp": "no"})["color"] == "amarillo"
 
 
 def test_ingested_items_allow_automatic_estimation(account_factory,business,public_db,price_sample):
@@ -472,8 +492,10 @@ def test_chat_rnp_declaration_changes_the_same_saved_tender_evaluation(account_f
     context=eligibility.load_tenders(["9001"])["9001"]
     evaluate_for(account_factory,business,prepared(context))
     answer=eligibility_chat.answer("No tengo RNP para la convocatoria 9001",account_factory,business)
-    assert answer["evaluations"][0]["color"]=="rojo"
-    assert evaluate_for(account_factory,business)["color"]=="rojo"
+    # 04/12/2026: la declaración se guarda y cambia la evaluación, pero como advertencia (amarillo), no rojo
+    assert answer["evaluations"][0]["color"]=="amarillo"
+    assert evaluate_for(account_factory,business)["color"]=="amarillo"
+    assert "no contar con el RNP" in evaluate_for(account_factory,business)["reason"]
 
 
 def test_unknown_guarantee_year_at_closing_stays_pending(account_factory,business,public_db):

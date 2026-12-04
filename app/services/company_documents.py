@@ -19,7 +19,14 @@ MAX_COMPANY_BYTES = 50 * 1024 * 1024
 MAX_DOCUMENTS = 80              # 20/11/2026: de 30 a 80 por los documentos del personal clave
 MAX_PAGES = 200
 DOCUMENT_TYPES = {"rnp": "RNP", "experiencia": "Experiencia", "personal": "Personal",
-                  "habilitacion": "Habilitación, licencia o registro", "otro": "Otro"}
+                  "habilitacion": "Habilitación, licencia o registro",
+                  # 04/12/2026: documentos básicos de la empresa que piden las bases para presentar la oferta
+                  "ficha_ruc": "Ficha RUC", "constitucion": "Escritura o contrato de constitución",
+                  "vigencia_poder": "Vigencia de poder del representante legal", "otro": "Otro"}
+# Lo que se sube en «Documentos de mi empresa» (04/12/2026, pedido del equipo): los documentos básicos de la
+# empresa. Los sustentos de experiencia (contratos, órdenes, conformidades) se suben en «Mi experiencia»,
+# cada uno junto a su contrato (services/experience.py); siguen siendo del tipo «experiencia».
+COMPANY_TYPES = {key: label for key, label in DOCUMENT_TYPES.items() if key != "experiencia"}
 # Documentos de una persona del personal clave (20/11/2026, pedido del asesor): fichas técnicas y
 # sustentos de sus habilidades. Se guardan como tipo «personal» y enlazados a esa persona (staff_id).
 STAFF_DOC_KINDS = {
@@ -35,7 +42,9 @@ STAFF_COLUMNS = {"staff_id": "INTEGER", "staff_kind": "VARCHAR(20)", "read_statu
                  # Habilitaciones (24/11/2026): cuál es (services/licenses.py) y, si es «otra», su nombre
                  "license_kind": "VARCHAR(40)", "license_name": "VARCHAR(160)",
                  # Certificados de capacitación del personal clave (24/11/2026): tema y horas declarados
-                 "training_topic": "VARCHAR(160)", "training_hours": "INTEGER"}
+                 "training_topic": "VARCHAR(160)", "training_hours": "INTEGER",
+                 # Sustentos de Mi experiencia (04/12/2026): contrato al que pertenecen y qué son
+                 "experience_id": "INTEGER", "experience_kind": "VARCHAR(20)"}
 
 
 class DocumentError(ValueError):
@@ -66,17 +75,21 @@ class CompanyDocument(AccountBase):
     license_name: Mapped[str | None] = mapped_column(String(160), nullable=True)
     training_topic: Mapped[str | None] = mapped_column(String(160), nullable=True)
     training_hours: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Sustento de un contrato de Mi experiencia (04/12/2026)
+    experience_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    experience_kind: Mapped[str | None] = mapped_column(String(20), nullable=True)
 
 
 def today():
     return datetime.now(ZoneInfo("America/Lima")).date()
 
 
-def validate_metadata(form):
+def validate_metadata(form, allowed=None):
+    """allowed: tipos que se pueden elegir (por defecto, todos los de DOCUMENT_TYPES)."""
     values = {key: form.get(key, "").strip() for key in ("document_type", "valid_from", "expires_on")}
     values["no_expiry"] = form.get("no_expiry") == "1"
     errors = {}
-    if values["document_type"] not in DOCUMENT_TYPES:
+    if values["document_type"] not in (allowed or DOCUMENT_TYPES):
         errors["document_type"] = "Seleccione el tipo de documento."
     license_kind, license_name, license_errors = licenses.validate(form, values["document_type"])
     values.update(license_kind=form.get("license_kind", "").strip(), license_name=form.get("license_name", "").strip())
@@ -156,16 +169,19 @@ def list_documents(factory, user_id, on_date=None):
             state, label = document_status(doc, on_date)
             result.append({key: getattr(doc, key) for key in ("id", "filename", "document_type", "valid_from", "expires_on", "size_bytes", "page_count", "uploaded_at",
                                                                "staff_id", "staff_kind", "read_status", "read_detail",
-                                                               "license_kind", "license_name", "training_topic", "training_hours")} |
+                                                               "license_kind", "license_name", "training_topic", "training_hours",
+                                                               "experience_id", "experience_kind")} |
                           {"state": state, "state_label": label, "type_label": DOCUMENT_TYPES.get(doc.document_type, "Otro"),
                            "staff_kind_label": STAFF_DOC_KINDS.get(doc.staff_kind or "", ""),
                            "license_label": licenses.label(doc.license_kind, doc.license_name) if doc.license_kind else ""})
         return result
 
 
-def add_document(factory, user_id, metadata, pdf, staff=None):
+def add_document(factory, user_id, metadata, pdf, staff=None, experience=None):
     """staff: {staff_id, staff_kind, read_status, read_detail} si es de una persona del personal clave
-    (services/staff.py ya comprobó que la persona es de la empresa)."""
+    (services/staff.py ya comprobó que la persona es de la empresa).
+    experience: {experience_id, experience_kind} si sustenta un contrato de Mi experiencia
+    (services/experience.py ya comprobó que el contrato es de la empresa)."""
     with factory.begin() as db:
         # Escritura inocua: serializa cuotas incluso en SQLite; en PostgreSQL bloquea solo la empresa.
         db.execute(update(Company).where(Company.user_id == user_id).values(name=Company.name))
@@ -176,7 +192,7 @@ def add_document(factory, user_id, metadata, pdf, staff=None):
             raise DocumentError(f"Su empresa alcanzó el límite de {MAX_DOCUMENTS} documentos o 50 MB. Borre uno que ya no necesite.")
         if db.scalar(select(CompanyDocument.id).where(CompanyDocument.company_id == company.id, CompanyDocument.sha256 == pdf["sha256"])):
             raise DocumentError("Este PDF ya está guardado en su empresa. Puede actualizar su tipo y vigencia desde el listado.")
-        doc = CompanyDocument(company_id=company.id, **metadata, **pdf, **(staff or {}))
+        doc = CompanyDocument(company_id=company.id, **metadata, **pdf, **(staff or {}), **(experience or {}))
         db.add(doc)
         db.flush()
         return doc.id
@@ -188,7 +204,7 @@ def get_document(factory, user_id, document_id, include_content=False):
         if doc is None:
             return None
         result = {key: getattr(doc, key) for key in ("id", "filename", "document_type", "valid_from", "expires_on", "size_bytes", "page_count", "uploaded_at",
-                                                     "license_kind", "license_name")}
+                                                     "license_kind", "license_name", "staff_id", "experience_id")}
         if include_content:
             result["content"] = doc.content
         return result

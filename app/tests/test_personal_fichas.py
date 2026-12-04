@@ -60,7 +60,10 @@ def upload(client, member_id, content, kind, filename="documento.pdf", **extra):
                        data={"kind": kind, **extra, "file": (io.BytesIO(content), filename)})
 
 
-def test_se_sube_la_constancia_y_se_lee_colegiatura_habilidad_y_vigencia(account_client, account_factory):
+def test_se_sube_la_constancia_y_se_lee_colegiatura_habilidad_y_vigencia(account_client, account_factory, monkeypatch):
+    # 04/12/2026: la constancia de prueba vence el 31/12/2026; con la fecha real, desde 2027 dejaba de estar
+    # vigente y la prueba fallaba. Se mira la vigencia en la fecha de las demás pruebas (TODAY).
+    monkeypatch.setattr(company_documents, "today", lambda: TODAY)
     uid, member_id = add_person(account_client, account_factory)
     response = upload(account_client, member_id, LICENSE, "colegiatura", "habilidad.pdf")
     assert response.status_code == 302 and response.headers["Location"].endswith(f"#persona-{member_id}")

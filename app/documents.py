@@ -38,7 +38,7 @@ def index():
     try:
         factory = auth.store()
         if request.method == "POST":
-            values, errors, metadata = documents.validate_metadata(request.form)
+            values, errors, metadata = documents.validate_metadata(request.form, documents.COMPANY_TYPES)
             if not errors:
                 try:
                     pdf = documents.read_pdf(request.files.get("file"))
@@ -51,10 +51,21 @@ def index():
         rows = documents.list_documents(factory, g.current_user["id"])
     except SQLAlchemyError:
         return unavailable()
-    return render_template("documents/index.html", documents=rows, types=documents.DOCUMENT_TYPES,
-                           licenses=licenses.CHOICES,
+    # 04/12/2026: los sustentos de cada contrato se ven y se administran en Mi experiencia
+    company_rows = [d for d in rows if not d.get("experience_id")]
+    return render_template("documents/index.html", documents=company_rows, types=documents.COMPANY_TYPES,
+                           licenses=licenses.CHOICES, experience_count=len(rows) - len(company_rows),
+                           total_count=len(rows),
                            values=values, errors=errors, max_documents=documents.MAX_DOCUMENTS,
                            used_mb=sum(d["size_bytes"] for d in rows) / (1024 * 1024)), (400 if errors else 200)
+
+
+def edit_types(doc):
+    """Tipos que se pueden elegir al editar. Un documento de experiencia subido antes del 04/12/2026 (sin
+    contrato asociado) conserva su tipo para no dejar de contar en el semáforo."""
+    if doc["document_type"] == "experiencia":
+        return {"experiencia": documents.DOCUMENT_TYPES["experiencia"], **documents.COMPANY_TYPES}
+    return documents.COMPANY_TYPES
 
 
 @bp.get("/documentos/<int:document_id>/archivo")
@@ -81,11 +92,13 @@ def edit(document_id):
         doc = documents.get_document(factory, g.current_user["id"], document_id)
         if doc is None:
             abort(404)
+        if doc.get("experience_id"):       # sustento de un contrato: se administra en Mi experiencia
+            return redirect(url_for("experience.index") + f"#contrato-{doc['experience_id']}")
         values = {"document_type": doc["document_type"], "valid_from": str(doc["valid_from"] or ""),
                   "expires_on": str(doc["expires_on"] or ""), "no_expiry": doc["expires_on"] is None,
                   "license_kind": doc.get("license_kind") or "", "license_name": doc.get("license_name") or ""}
         if request.method == "POST":
-            values, errors, metadata = documents.validate_metadata(request.form)
+            values, errors, metadata = documents.validate_metadata(request.form, edit_types(doc))
             if not errors:
                 if not documents.edit_document(factory, g.current_user["id"], document_id, metadata):
                     abort(404)
@@ -94,7 +107,7 @@ def edit(document_id):
     except SQLAlchemyError:
         return unavailable()
     return render_template("documents/edit.html", document=doc, values=values, errors=errors,
-                           types=documents.DOCUMENT_TYPES, licenses=licenses.CHOICES), (400 if errors else 200)
+                           types=edit_types(doc), licenses=licenses.CHOICES), (400 if errors else 200)
 
 
 @bp.route("/documentos/<int:document_id>/eliminar", methods=["GET", "POST"])

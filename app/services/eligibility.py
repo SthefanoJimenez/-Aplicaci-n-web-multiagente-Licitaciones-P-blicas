@@ -16,10 +16,12 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
 
 import config
-from services import (accounts, bases_facts, company_documents, data, db, eligibility_store, guarantees, licenses,
+from services import (accounts, bases_facts, company_documents, data, db, eligibility_store, experience, guarantees, licenses,
                       requirements, schedule, staff, tenders)
 
-LABELS = {"verde": "Cumple por sí sola", "amarillo": "Requiere atención", "rojo": "No cumple ni en consorcio"}
+LABELS = {"verde": "Cumple por sí sola", "amarillo": "Requiere atención", "rojo": "No cumple ni en consorcio",
+          # 04/12/2026: sin requisitos de las bases (aún no publicadas, sin leer o ilegibles) no se puede concluir
+          "gris": "Por verificar en las bases"}
 REVIEW_OPTIONS = {"pending": "Sin responder", "own": "Cumplo por mí misma",
                   "consortium": "Cumplo solo en consorcio", "correctable": "Falta un requisito subsanable según las bases",
                   "no": "No cumplo ni en consorcio"}
@@ -106,7 +108,12 @@ def load_tenders(codes):
     factory = tenders._session_factory()
     with factory() as session:
         rows = session.scalars(select(db.Tender).where(db.Tender.code.in_([str(c) for c in codes])).options(
-            selectinload(db.Tender.documents), selectinload(db.Tender.requirements), selectinload(db.Tender.chunks))).all()
+            selectinload(db.Tender.documents), selectinload(db.Tender.requirements),
+            # 04/12/2026: sin el vector (768 números por fragmento), que el semáforo no usa y que con Neon
+            # hacía viajar varios MB por cada evaluación; solo lo necesita la búsqueda del RAG.
+            selectinload(db.Tender.chunks).load_only(db.RequirementChunk.chunk_index, db.RequirementChunk.page,
+                                                     db.RequirementChunk.text, db.RequirementChunk.file_name,
+                                                     db.RequirementChunk.source))).all()
         result = {}
         for row in rows:
             blocks = requirements.merge_chunks([(c.page, c.text) for c in sorted(row.chunks, key=lambda c: c.chunk_index)])
@@ -117,6 +124,7 @@ def load_tenders(codes):
             for entry in entries:
                 entry["key"] = hashlib.sha256(f"{row.ocid}|{entry['page']}|{entry['file_name']}|{entry['text']}".encode()).hexdigest()[:24]
             result[str(row.code)] = {"id": row.id, "ocid": row.ocid, "code": str(row.code), "title": row.title or row.description,
+                "description": row.description,
                 "rubros": row.rubros.split() if row.rubros else [],
                 "category": tenders.category_of(row), "method": row.method,
                 "state": row.state, "stage": row.stage, "deadline_at": row.deadline_at, "published_at": row.published_at,
@@ -222,7 +230,33 @@ REGISTER_FOR_KIND = {"bienes": "bienes", "servicios": "servicios", "obras": "eje
                      "consultoria_obras": "consultor_obras"}
 
 
-OK_STATUSES = ("pass", "info", "assumed")
+# «aviso» y «nota» (04/12/2026): no cambian el color; «aviso» es algo por hacer (subir un PDF), «nota» un dato
+# de referencia (los contratos parecidos). «sin_bases» no es un problema de la empresa: deja el semáforo en gris.
+OK_STATUSES = ("pass", "info", "assumed", "aviso", "nota")
+
+
+def _bases_reason(tender):
+    """Por qué no hay requisitos de las bases para comparar, según el caso, y qué puede hacer la empresa."""
+    status = tender.get("requirements_status") or "pendiente"
+    known = ("Este semáforo usa lo que ya se sabe de la convocatoria y de su empresa (objeto, experiencia, RNP, "
+             "monto y plazo)")
+    if not tender.get("bases_url"):
+        return ("La entidad todavía no publica las bases en el SEACE, así que aún no hay requisitos de calificación "
+                f"que comparar. {known}; se completará cuando las publique: la lectura diaria las analizará.")
+    if status == "pendiente":
+        return ("Las bases ya están publicadas y se leerán en la próxima actualización diaria; entonces se compararán "
+                f"sus requisitos con los datos de su empresa. {known}. Si no quiere esperar, ábralas con el botón de "
+                "las bases.")
+    if status == "error":
+        return ("No se pudieron descargar las bases en la última actualización; se volverá a intentar en la "
+                f"próxima. {known}. Mientras tanto, puede abrirlas con el botón de las bases.")
+    if status == "no_legible":
+        return ("Las bases publicadas no tienen texto que se pueda leer (por ejemplo, un escaneo de mala calidad), "
+                f"así que sus requisitos no se compararon automáticamente. {known}. Ábralas con el botón de las bases "
+                "y revise la sección «Requisitos de calificación».")
+    return ("Leímos las bases, pero no encontramos la sección «Requisitos de calificación» (puede tener otro nombre "
+            f"o venir en un anexo), así que no se compararon automáticamente. {known}. Ábralas con el botón de las "
+            "bases y busque esa sección.")
 
 
 def _ask_hint(tender, instant):
@@ -271,6 +305,12 @@ def _fact_status(fact, ctx):
                            "Mi empresa; un socio no sustituye su propia inscripción.")
     if kind == "experiencia":
         status, reason = _experience_status(fact, ctx)
+        found = ctx.get("experience")
+        if status in ("pass", "assumed") and found and found["registered"] and not found["matched"]:
+            # Taller S14: registró sus contratos y ninguno se parece a esta convocatoria: el total declarado
+            # no prueba experiencia en contratos similares.
+            return "pending", (reason + f" Pero ninguno de sus {found['registered']} contratos de Mi experiencia se "
+                               "parece a esta convocatoria: confirme que esa facturación es de contratos similares.")
         if status in ("pass", "assumed") and ctx.get("out_of_rubro"):
             # 23/11/2026: el monto alcanza, pero la facturación declarada es de otros rubros
             return "pending", (reason + " Pero la convocatoria no es de sus rubros: confirme que esa facturación es "
@@ -286,6 +326,11 @@ def _company_amount(ctx):
     ofrece un solo objeto, el total; si ofrece varios y no lo separó, el total, pero no basta para dar verde.
     """
     profile, category = ctx["profile"], ctx["category"]
+    found = ctx.get("experience")
+    if found and found["matched"]:
+        # Taller S14: con contratos registrados, solo cuentan los parecidos a la convocatoria y de su objeto.
+        count = len(found["matched"])
+        return found["amount"], f"en {count} contrato{'s' if count != 1 else ''} parecido{'s' if count != 1 else ''} de Mi experiencia", False
     by_category = {name: decimal(profile.get(field)) for name, field in accounts.SIMILAR_BY_CATEGORY.items()}
     total = decimal(profile.get("similar_contracts_amount"))
     label = accounts.CATEGORY_LABELS.get(category, category).lower()
@@ -394,11 +439,28 @@ def _other_fact_status(fact, ctx):
     return "pending", "Confirme si su empresa cumple este requisito."
 
 
+RUBRO_NAME_CHARS = 45
+
+
 def _rubro_label(codes, names):
-    """«5019» o «3011 y 7212». Solo códigos: los nombres del catálogo son listas de ejemplos («Ej.: papas fritas,
-    mix de bocaditos…») que alargan el aviso sin aclarar (pantalla del 23/11/2026)."""
-    codes = list(codes)
-    return codes[0] if len(codes) == 1 else ", ".join(codes[:-1]) + " y " + codes[-1]
+    """«5019 (Bocaditos…)» o «3011 (Cemento) y 7212 (Edificaciones)».
+
+    Taller S14 (04/12/2026): solo el código confundía (el experto lo tomó por un código de actividad de la
+    SUNAT); se agrega el nombre del catálogo, sin el prefijo «Ej.:» y cortado para que el aviso no se alargue.
+    """
+    from services import rubros
+
+    def one(code):
+        name = names.get(code)
+        if not name:
+            return code
+        name = rubros.clean_name(code, name)
+        if len(name) > RUBRO_NAME_CHARS:
+            name = name[:RUBRO_NAME_CHARS - 1].rstrip(" ,") + "…"
+        return f"{code} ({name})"
+
+    labels = [one(code) for code in codes]
+    return labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " y " + labels[-1]
 
 
 def _rubro_check(tender_rubros, scope, groups):
@@ -650,10 +712,12 @@ def _check(key, label, status, reason, **extra):
 
 
 def evaluate(tender, profile, documents, values=None, today=None, policy=None, members=None, consortia=None,
-             scope=None):
+             scope=None, experiences=None):
     """Función pura: mismo semáforo en listado, ficha y asistente. Recalcula vigencia y fuentes.
 
     members: personal clave registrado (services/staff.py), para contrastarlo con lo que piden las bases.
+    experiences: contratos de Mi experiencia (services/experience.py). Si hay, mandan sobre el rubro y el
+    monto declarado (Taller S14, 04/12/2026).
     """
     instant = datetime.now(timezone.utc) if today is None else datetime.combine(today, time.min, tzinfo=ZoneInfo("America/Lima"))
     values, today = values or {}, today or company_documents.today()
@@ -679,9 +743,35 @@ def evaluate(tender, profile, documents, values=None, today=None, policy=None, m
     if off_category:
         checks.append(_check("categoria", "Objeto de la convocatoria", "pending",
                              f"Es una convocatoria de {category_label} y su perfil no declara que ofrezca {category_label}."))
+    # Taller S14 (04/12/2026): si la empresa registró sus contratos, la experiencia reemplaza al rubro
+    found_experience = experience.for_tender(tender, category, experiences) if experiences else None
+    if found_experience and not off_category:
+        if found_experience["matched"]:
+            matched = found_experience["matched"]
+            names = "; ".join(f"«{r['description'][:80]}» ({_money(r['amount'])})" for r in matched[:3])
+            more = len(matched) - 3
+            reason = (f"Se parece a {len(matched)} de sus contratos de {category_label}: "
+                      f"{names}{f' y {more} más' if more > 0 else ''}. Suman {_money(found_experience['amount'])}.")
+            # 04/12/2026: el sustento de cada contrato se sube en Mi experiencia; sin él, las bases no lo reconocen
+            # 04/12/2026 (pedido del equipo): la experiencia registrada a mano cuenta tal como se escribió; no
+            # todos los contratos se tienen en PDF. Que falte el sustento es un aviso, no cambia el color.
+            known = [r for r in matched if "documents" in r]
+            unsupported = [r for r in known if not r["documents"]]
+            status = "aviso" if unsupported else "nota"
+            if unsupported:
+                which = "ninguno tiene" if len(unsupported) == len(matched) else (
+                    f"{len(unsupported)} de ellos no tiene{'n' if len(unsupported) != 1 else ''}")
+                reason += (f" Aviso: {which} su sustento (contrato, orden o conformidad) subido en Mi experiencia; "
+                           "lo necesitará para acreditar esa experiencia al presentar la oferta.")
+            checks.append(_check("experiencia_registrada", "Experiencia en contratos parecidos", status, reason))
+        else:
+            checks.append(_check("experiencia_registrada", "Experiencia en contratos parecidos", "pending",
+                                 f"Ninguno de sus {found_experience['registered']} contratos de Mi experiencia se parece "
+                                 f"a esta convocatoria de {category_label}. Puede postular si tiene experiencia similar "
+                                 "que no registró; si no, en consorcio con una empresa que la tenga."))
     # Rubro (23/11/2026): no impide postular, pero la experiencia debe ser en contratos similares
     out_of_rubro = False
-    if scope and scope.get("codes") and tender.get("rubros") and not off_category:
+    if scope and scope.get("codes") and tender.get("rubros") and not off_category and not found_experience:
         tender_rubros = [str(r) for r in tender["rubros"]]
         if not set(tender_rubros) & set(scope["codes"]):
             out_of_rubro = True
@@ -771,8 +861,7 @@ def evaluate(tender, profile, documents, values=None, today=None, policy=None, m
     guarantee = guarantees.calculate(amount, dict(values, mype=mype), on_date, policy, kind=kind, regime=regime)
     checks.append(_check("garantia", "Garantías", guarantee["status"], guarantee["reason"]))
     if tender.get("requirements_status") != "extraido" or not tender.get("requirements"):
-        checks.append(_check("bases", "Requisitos de las bases", "pending",
-                             "Las bases no tienen requisitos extraídos completos; revíselas antes de emitir un cumplimiento."))
+        checks.append(_check("bases", "Requisitos de las bases", "sin_bases", _bases_reason(tender)))
     consortium_forbidden = (bool(re.search(r"no\s+(?:se\s+)?(?:admite|permite|acepta)[\w\s]{0,30}consorcio", full_text))
                             or (facts.get("consorcio") or {}).get("permitido") is False)
     owned_current = set(inventory["experiencia"]["current"])
@@ -781,7 +870,7 @@ def evaluate(tender, profile, documents, values=None, today=None, policy=None, m
     context = {"profile": profile, "inventory": inventory, "documents": documents, "members": members or [],
                "amount": amount, "consortium_forbidden": consortium_forbidden, "kind": kind, "on_date": on_date,
                "category": category, "consortia": [] if consortium_forbidden else (consortia or []),
-               "out_of_rubro": out_of_rubro}
+               "out_of_rubro": out_of_rubro, "experience": found_experience}
     for req in tender.get("requirements", []):
         text, key = req["text"], req["key"]
         normalized = plain(text)
@@ -798,14 +887,19 @@ def evaluate(tender, profile, documents, values=None, today=None, policy=None, m
             # 20/11/2026: el RNP sale de Mi empresa (registros declarados); ya no se pide en cada ficha
             has_rnp = {"yes": True, "no": False}.get(values.get("rnp"), bool(profile.get("rnp_registers")) or None)
             if has_rnp is False:
-                problems.append("Declara no contar con el RNP requerido; un socio no sustituye su inscripción.")
-                numeric_failures.append("hard")
+                # 04/12/2026 (pedido del equipo): no tener hoy el RNP es una advertencia, no un bloqueo. La
+                # inscripción se puede tramitar antes de presentar la oferta; un socio no la sustituye.
+                problems.append("Declara no contar con el RNP: debe inscribirse y tenerlo vigente antes de presentar "
+                                "su oferta (un socio del consorcio no sustituye su inscripción).")
             elif has_rnp is None:
                 problems.append("Indique sus registros vigentes del RNP en Mi empresa.")
         if "experiencia" in normalized or "facturacion" in normalized:
             doc_types.add("experiencia")
             minimum = _minimum(text, "experiencia|facturacion", amount)
             actual = decimal(profile.get("similar_contracts_amount"))
+            if found_experience and found_experience["matched"]:
+                # 04/12/2026: con contratos en Mi experiencia, cuentan los parecidos, tal como se registraron
+                actual = found_experience["amount"]
             if minimum is None and re.search(r"(?:experiencia|facturacion)[\s\S]{0,240}(?:s\s*/|soles|veces)", normalized):
                 problems.append("El umbral de experiencia o la alternativa aplicable no se pudo interpretar con seguridad; revise las bases y su extracción.")
             if minimum is not None:
@@ -870,6 +964,13 @@ def evaluate(tender, profile, documents, values=None, today=None, policy=None, m
                 problems.append("La cantidad de personal declarada no acredita el mínimo exigido; revise también su especialidad.")
         if re.search(r"osinergmin|hidrocarburos|licencia|autorizacion|certificad", normalized):
             doc_types.add("habilitacion")
+        # 04/12/2026: el PDF que falta no cambia el color si lo declarado lo respalda (registros del RNP en
+        # Mi empresa, contratos parecidos en Mi experiencia); se avisa en «Experiencia en contratos parecidos» y
+        # en el asistente.
+        if profile.get("rnp_registers"):
+            doc_types.discard("rnp")
+        if found_experience and found_experience["matched"]:
+            doc_types.discard("experiencia")
         for kind in sorted(doc_types):
             if not inventory[kind]["current"] and not (kind == "habilitacion" and inventory["otro"]["current"]):
                 detail = "vencidos" if inventory[kind]["expired"] else "aún no vigentes" if inventory[kind]["future"] else "ausentes"
@@ -896,8 +997,10 @@ def evaluate(tender, profile, documents, values=None, today=None, policy=None, m
     # «assumed»: se da por cumplido con lo que dicen las bases (un anexo que se llena, un equipo que se puede
     # alquilar); tampoco cambia el color, pero se dice qué se supuso.
     color = ("rojo" if any(c["status"] == "fail" for c in checks)
+             else "gris" if any(c["status"] == "sin_bases" for c in checks)
              else "amarillo" if any(c["status"] not in OK_STATUSES for c in checks) else "verde")
     decisive = ([c["reason"] for c in checks if c["status"] == "fail"]
+                or [c["reason"] for c in checks if c["status"] == "sin_bases"]
                 or [c["reason"] for c in checks if c["status"] not in OK_STATUSES])
     return {"code": tender["code"], "title": tender["title"], "color": color, "label": LABELS[color],
             "category": category, "kind": kind,
@@ -922,8 +1025,9 @@ def evaluate_many(account_factory, user_id, codes, today=None):
     groups = company_consortia(account_factory, user_id, today)
     contexts = load_tenders(codes)
     scope = rubro_scope(profile, groups)
+    records = experience.list_records(account_factory, user_id)
     return {code: evaluate(tender, profile, documents, saved.get(code), today, members=members, consortia=groups,
-                           scope=scope)
+                           scope=scope, experiences=records)
             for code, tender in contexts.items()}
 
 

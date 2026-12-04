@@ -195,6 +195,30 @@
 </section>
 {% endif %}
 
+{% if d.recurring %}
+<section class="section panel" aria-labelledby="recurring-title" data-recurring-buyers>
+  <h2 class="panel-title" id="recurring-title">Entidades que compran este bien todos los años</h2>
+  <p class="panel-lead">Las entidades suelen volver a comprar lo mismo cada año. Su última compra es un antecedente de costo y el mes en que suelen adjudicar le ayuda a prepararse antes de la próxima convocatoria.</p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Entidad</th><th>Años con compras</th><th>Suele adjudicar en</th><th>Última compra</th><th class="num">Último precio unitario</th><th class="num">Precio mediano</th></tr></thead>
+      <tbody>
+        {% for r in d.recurring %}
+        <tr>
+          <td class="name">{{ r.name or "—" }}{% if r.place %}<span class="proc-id">{{ r.place|place }}</span>{% endif %}</td>
+          <td>{{ r.years|join(", ") }} <span class="muted small">({{ r.n }} compra{{ 's' if r.n != 1 }})</span></td>
+          <td>{{ r.months|join(" o ") if r.months else "—" }}</td>
+          <td class="date">{{ r.last_date|date_pe }} <span class="muted small">· {{ r.last_quantity|number }} {{ m.unit|unit_text }}</span></td>
+          <td class="num">{{ r.last_price|pen }}</td>
+          <td class="num">{{ r.median|pen }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
 <section class="section panel" aria-labelledby="recent-title">
   <h2 class="panel-title" id="recent-title">Últimas adjudicaciones</h2>
   <p class="panel-lead">Las {{ d.recent|length }} compras más recientes de este bien. Con la entidad, la fecha y la nomenclatura del proceso puede ubicar cada una en el buscador público del SEACE.</p>

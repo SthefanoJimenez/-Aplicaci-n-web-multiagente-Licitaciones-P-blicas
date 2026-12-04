@@ -109,14 +109,14 @@ def seed():
         ))
         session.add(t2)
 
-        # Convocatoria 3: Materiales de Construcción en Arequipa (Adjudicación Simplificada)
+        # Convocatoria 3: Materiales de Construcción en Arequipa (Licitación Pública Abreviada)
         t3 = db.Tender(
             ocid="ocds-dgv273-seacev3-1003",
             code="1003",
             title="ADQUISICION DE CEMENTO PORTLAND TIPO I Y AGREGADOS PARA OBRA",
             entity="GOBIERNO REGIONAL DE AREQUIPA",
             department="AREQUIPA",
-            method="Adjudicación Simplificada",
+            method="Licitación Pública Abreviada",
             rubros="3011",
             state="vigente",
             published_at=NOW - timedelta(days=1),

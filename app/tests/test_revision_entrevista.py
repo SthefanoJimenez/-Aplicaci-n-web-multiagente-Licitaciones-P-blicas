@@ -107,10 +107,11 @@ def test_widget_does_not_invent_experience_or_pages_when_bases_are_missing(amoun
     result = assistant.ask_assistant('Convocatoria 9001', business, account_factory,
                                     today=datetime(2026,11,11).date(), call_model=lambda _:None)
     assessment = result['evaluations'][0]['assessment']
-    assert assessment['color'] == 'amarillo'
+    # 04/12/2026: sin requisitos de las bases, gris («Por verificar en las bases») en lugar de amarillo
+    assert assessment['color'] == 'gris'
     assert assessment['requirements'] == []
     assert not any(check.get('page') for check in assessment['checks'])
-    assert any(check['key'] == 'bases' and check['status'] == 'pending' for check in assessment['checks'])
+    assert any(check['key'] == 'bases' and check['status'] == 'sin_bases' for check in assessment['checks'])
 
 
 @pytest.mark.parametrize('published', [1000, 300000, 9999999])

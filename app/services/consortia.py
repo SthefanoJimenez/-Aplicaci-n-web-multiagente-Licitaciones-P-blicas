@@ -13,7 +13,7 @@ from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
 
-from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, delete, func, select
+from sqlalchemy import DateTime, ForeignKey, Numeric, String, UniqueConstraint, delete, func, select
 from sqlalchemy.orm import Mapped, mapped_column
 
 from services.accounts import AccountBase, Company, CompanyProfile, User, now, similar_for_category
@@ -21,6 +21,12 @@ from services.accounts import AccountBase, Company, CompanyProfile, User, now, s
 MAX_PARTNERS = 9            # integrantes además de la líder (10 en total)
 MAX_CONSORTIA = 20          # consorcios que una empresa puede liderar
 NAME_MAX = 120
+# Condiciones del consorcio (Taller S14): quién factura y cobra (operador tributario) y quién representa al
+# consorcio ante la entidad (representante común). Columnas que se agregan a las bases ya creadas.
+TERM_ROLES = {"lider": "La empresa líder", "invitada": "La empresa invitada", "por_definir": "Por acordar"}
+TERMS_NOTES_MAX = 500
+MEMBER_COLUMNS = {"proposed_share": "NUMERIC(5, 2)", "tax_operator": "VARCHAR(12)",
+                  "common_representative": "VARCHAR(12)", "proposal_notes": "VARCHAR(500)"}
 PENDING, ACCEPTED, REJECTED = "pendiente", "aceptada", "rechazada"
 NO_STAFF = re.compile(r"^\s*no\s+(cuento|tengo|tenemos|contamos)\b", re.IGNORECASE)
 EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
@@ -49,6 +55,12 @@ class ConsortiumMember(AccountBase):
     status: Mapped[str] = mapped_column(String(12), default=PENDING)
     invited_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     answered_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    # Taller S14 (04/12/2026, pedido del experto): condiciones que propone la líder al invitar, para que la
+    # invitada decida si le conviene antes de aceptar. Vacías en las invitaciones anteriores.
+    proposed_share: Mapped[Decimal | None] = mapped_column(Numeric(5, 2), nullable=True)   # % de la invitada
+    tax_operator: Mapped[str | None] = mapped_column(String(12), nullable=True)             # TERM_ROLES
+    common_representative: Mapped[str | None] = mapped_column(String(12), nullable=True)    # TERM_ROLES
+    proposal_notes: Mapped[str | None] = mapped_column(String(500), nullable=True)
 
 
 # ---------------------------------------------------------------------------
@@ -70,6 +82,7 @@ class Member:
     staff_lines: list = field(default_factory=list)
     categories: list = field(default_factory=list)          # lo que ofrece (Mi empresa), 23/11/2026
     similar_by_category: dict = field(default_factory=dict)  # monto facturado de cada objeto, si lo indicó
+    terms: dict = field(default_factory=dict)                # condiciones de su invitación (Taller S14)
 
     def __post_init__(self):
         self.staff_lines = staff_lines(self.staff)
@@ -252,6 +265,64 @@ def amount_from_requirements(reqs):
 # Base de datos
 # ---------------------------------------------------------------------------
 
+def _pct(value):
+    """Decimal('30.00') → '30'; Decimal('12.50') → '12.5'."""
+    return f"{float(value):g}"
+
+
+def parse_terms(form):
+    """(condiciones, error) de lo que propone la líder al invitar. Todo es opcional.
+
+    share: porcentaje de participación de la invitada (más de 0 y menos de 100; la líder conserva el resto).
+    """
+    raw = (form.get("share") or "").strip().replace(",", ".")
+    terms = {"share": None, "tax_operator": (form.get("tax_operator") or "por_definir").strip(),
+             "common_representative": (form.get("common_representative") or "por_definir").strip(),
+             "notes": " ".join((form.get("notes") or "").split())}
+    if raw:
+        if not re.fullmatch(r"\d{1,2}(\.\d{1,2})?", raw) or not 0 < Decimal(raw) < 100:
+            return terms, "Escriba el porcentaje de participación de la invitada: un número mayor que 0 y menor que 100."
+        terms["share"] = Decimal(raw)
+    for key in ("tax_operator", "common_representative"):
+        if terms[key] not in TERM_ROLES:
+            return terms, "Elija quién será el operador tributario y el representante común."
+    if len(terms["notes"]) > TERMS_NOTES_MAX:
+        return terms, f"Las condiciones adicionales pueden tener hasta {TERMS_NOTES_MAX} caracteres."
+    return terms, None
+
+
+def terms_of(row):
+    """Condiciones guardadas en una invitación, con sus etiquetas para la pantalla."""
+    operator, representative = row.tax_operator or "por_definir", row.common_representative or "por_definir"
+    return {"share": row.proposed_share, "tax_operator": operator, "tax_operator_label": TERM_ROLES[operator],
+            "common_representative": representative, "common_representative_label": TERM_ROLES[representative],
+            "notes": row.proposal_notes or ""}
+
+
+def summary_of_terms(members, invitations=()):
+    """Condiciones del consorcio a partir de las integrantes que aceptaron (y las invitaciones pendientes).
+
+    Devuelve {"leader_share", "complete", "tax_operator", "common_representative"}: la líder se queda con lo
+    que no tienen las integrantes; quien factura y quien representa es la empresa que la condición señala.
+    """
+    accepted = [m for m in members if m.role != "lider"]
+    shares = [m.terms.get("share") for m in accepted]
+    known = [s for s in shares if s is not None]
+    leader = next((m for m in members if m.role == "lider"), None)
+
+    def who(key):
+        chosen = [m.name for m in accepted if m.terms.get(key) == "invitada"]
+        if chosen:
+            return ", ".join(chosen)
+        if any(m.terms.get(key) == "lider" for m in accepted) and leader:
+            return leader.name
+        return "Por acordar"
+
+    return {"leader_share": (Decimal("100") - sum(known, Decimal("0"))) if accepted and len(known) == len(shares) else None,
+            "complete": bool(accepted) and len(known) == len(shares),
+            "tax_operator": who("tax_operator"), "common_representative": who("common_representative")}
+
+
 def normalize_email(email):
     return unicodedata.normalize("NFC", (email or "").strip().lower())
 
@@ -331,7 +402,7 @@ def overview(factory, user_id, email):
                             .join(Company, Company.id == Consortium.leader_company_id)
                             .where(ConsortiumMember.company_id == company.id, ConsortiumMember.status == ACCEPTED)
                             .order_by(Consortium.name)).all()
-        invitations = db.execute(select(ConsortiumMember.id, Consortium.name, Company.name)
+        invitations = db.execute(select(ConsortiumMember, Consortium.name, Company.name)
                                  .join(Consortium, Consortium.id == ConsortiumMember.consortium_id)
                                  .join(Company, Company.id == Consortium.leader_company_id)
                                  .where(ConsortiumMember.invited_email == email, ConsortiumMember.status == PENDING,
@@ -341,7 +412,8 @@ def overview(factory, user_id, email):
             "company_id": company.id,
             "led": [{"id": i, "name": n, "members": c + 1} for i, n, c in led],
             "joined": [{"id": i, "name": n, "leader": leader} for i, n, leader in joined],
-            "invitations": [{"id": i, "name": n, "leader": leader} for i, n, leader in invitations],
+            "invitations": [{"id": row.id, "name": n, "leader": leader, "terms": terms_of(row)}
+                            for row, n, leader in invitations],
         }
 
 
@@ -364,11 +436,13 @@ def detail(factory, user_id, consortium_id):
             if row.status == ACCEPTED and row.company_id:
                 member = _member_from_company(db, db.get(Company, row.company_id), "integrante")
                 member.member_id = row.id
+                member.terms = terms_of(row)
                 members.append(member)
             elif role == "lider":           # los correos invitados solo los ve la líder
-                invitations.append({"id": row.id, "email": row.invited_email, "status": row.status})
+                invitations.append({"id": row.id, "email": row.invited_email, "status": row.status,
+                                    "terms": terms_of(row)})
         return {"id": consortium.id, "name": consortium.name, "role": role, "company_id": company.id,
-                "members": members, "invitations": invitations,
+                "members": members, "invitations": invitations, "terms": summary_of_terms(members),
                 "slots_left": MAX_PARTNERS - len([r for r in rows if r.status != REJECTED])}
 
 
@@ -406,8 +480,13 @@ def with_staff(factory, user_id, on_date=None):
     return groups
 
 
-def invite(factory, user_id, consortium_id, email):
-    """Solo la líder invita. No revela si el correo tiene cuenta: la invitación queda pendiente igual."""
+def invite(factory, user_id, consortium_id, email, terms=None):
+    """Solo la líder invita. No revela si el correo tiene cuenta: la invitación queda pendiente igual.
+
+    terms: condiciones que propone (parse_terms). La suma de los porcentajes de las invitadas debe dejar algo
+    a la líder, y solo una invitada puede ser operador tributario y una, representante común.
+    """
+    terms = terms or {"share": None, "tax_operator": "por_definir", "common_representative": "por_definir", "notes": ""}
     email = normalize_email(email)
     if len(email) > 254 or not EMAIL.fullmatch(email):
         raise ConsortiumError("Escriba un correo válido.")
@@ -423,12 +502,26 @@ def invite(factory, user_id, consortium_id, email):
         existing = next((r for r in rows if r.invited_email == email), None)
         if existing and existing.status != REJECTED:
             raise ConsortiumError("Ese correo ya está invitado o ya integra el consorcio.")
-        if len([r for r in rows if r.status != REJECTED]) >= MAX_PARTNERS:
+        active = [r for r in rows if r.status != REJECTED]
+        if len(active) >= MAX_PARTNERS:
             raise ConsortiumError(f"El consorcio ya tiene el máximo de {MAX_PARTNERS + 1} empresas.")
+        if terms["share"] is not None:
+            others = sum((r.proposed_share for r in active if r.proposed_share is not None), Decimal("0"))
+            if others + terms["share"] >= 100:
+                raise ConsortiumError(f"Las invitadas ya suman {_pct(others)} % de participación: a esta puede "
+                                      f"proponerle menos de {_pct(Decimal('100') - others)} % para que su empresa "
+                                      "conserve una parte.")
+        for key, label in (("tax_operator", "operador tributario"), ("common_representative", "representante común")):
+            if terms[key] == "invitada" and any(getattr(r, key) == "invitada" for r in active):
+                raise ConsortiumError(f"Ya propuso a otra empresa invitada como {label}; el consorcio tiene uno solo.")
         if existing:                       # se vuelve a invitar a quien había rechazado
             existing.status, existing.company_id, existing.invited_at, existing.answered_at = PENDING, None, now(), None
+            row = existing
         else:
-            db.add(ConsortiumMember(consortium_id=consortium.id, invited_email=email))
+            row = ConsortiumMember(consortium_id=consortium.id, invited_email=email)
+            db.add(row)
+        row.proposed_share, row.tax_operator = terms["share"], terms["tax_operator"]
+        row.common_representative, row.proposal_notes = terms["common_representative"], terms["notes"] or None
         return True
 
 

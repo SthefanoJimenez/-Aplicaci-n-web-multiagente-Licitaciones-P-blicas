@@ -103,7 +103,7 @@ def seed_tenders(test_db):
             title="COMPRA DE INSUMOS ESPECIALES DIVERSOS",
             entity="GOBIERNO REGIONAL DE AREQUIPA",
             department="AREQUIPA",
-            method="Adjudicación Simplificada",
+            method="Licitación Pública Abreviada",
             rubros="1510",
             state="vigente",
             published_at=now_utc,

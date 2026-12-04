@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "auth/_fields.html" import input, summary %}
+{% set active_nav = "profile" %}
+{% block title %}Mi experiencia{% endblock %}
+{% block page_class %}page-documents{% endblock %}
+{% block content %}
+<section class="panel" aria-labelledby="experience-title">
+  <p class="eyebrow">Mi empresa · Experiencia</p>
+  <h1 class="page-title" id="experience-title">Mi experiencia en contratos</h1>
+  <p class="page-lead">Registre los contratos, órdenes de compra y órdenes de servicio que ya ejecutó. Su experiencia es lo que decide a qué convocatorias puede postular: con ella le mostramos las convocatorias parecidas a lo que ya vendió y, en el semáforo, sumamos solo los montos de los contratos parecidos.</p>
+  <p class="hint">Puede encontrar los contratos que el Estado le adjudicó en el Buscador de Proveedores del Estado del OECE, buscando su RUC. Copie la denominación tal como figura en el contrato u orden.</p>
+  <p class="hint">Suba el sustento de cada contrato (contrato, orden de compra o de servicio, conformidad o comprobante) en su propia tarjeta: es lo que las bases piden para acreditar la experiencia. Los documentos básicos de la empresa (RNP, ficha RUC, vigencia de poder…) van en <a href="{{ url_for('company_documents.index') }}">Documentos de mi empresa</a>.</p>
+  <p class="hint">Solo su cuenta ve esta información. Son datos declarados: no se verifican contra el SEACE.</p>
+  <p><a href="{{ url_for('auth.profile') }}">Volver al perfil de mi empresa</a></p>
+</section>
+
+<section class="panel" aria-labelledby="add-experience-title">
+  <h2 class="section-title" id="add-experience-title">Agregar un contrato</h2>
+  {{ summary(errors) }}
+  <form method="post" action="{{ url_for('experience.index') }}" data-experience-form>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label class="label" for="description">Denominación del contrato</label>
+      <textarea id="description" name="description" rows="2" maxlength="500" required minlength="4"
+                aria-describedby="description-hint{% if errors.get('description') %} description-error{% endif %}"
+                {% if errors.get('description') %}aria-invalid="true"{% endif %}>{{ values.get('description', '') }}</textarea>
+      <p class="hint" id="description-hint">Qué vendió o prestó, por ejemplo: «Instalación de sistema de videovigilancia con 40 cámaras IP».</p>
+      {% if errors.get('description') %}<p class="error" id="description-error">{{ errors.description }}</p>{% endif %}
+    </div>
+    <div class="profile-grid">
+      {{ input('entity', 'Entidad o cliente (opcional)', values, errors, required=false, hint='Por ejemplo: Municipalidad Provincial de Trujillo.') }}
+      <div class="field">
+        <label class="label" for="category">Objeto</label>
+        <select id="category" name="category" required>
+          {% for key, label in category_labels.items() %}<option value="{{ key }}" {% if values.get('category') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        {% if errors.get('category') %}<p class="error">{{ errors.category }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label class="label" for="amount">Monto facturado (S/)</label>
+        <input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0.00" required maxlength="17"
+               pattern="[0-9]{1,14}([.,][0-9]{1,2})?" value="{{ values.get('amount', '') }}"
+               {% if errors.get('amount') %}aria-invalid="true"{% endif %}>
+        {% if errors.get('amount') %}<p class="error">{{ errors.amount }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label class="label" for="contract_date">Fecha del contrato (opcional)</label>
+        <input id="contract_date" name="contract_date" type="date" value="{{ values.get('contract_date') or '' }}">
+        <p class="hint">Algunas bases solo cuentan la experiencia de los últimos años.</p>
+        {% if errors.get('contract_date') %}<p class="error">{{ errors.contract_date }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label class="label" for="evidence_type">Sustento</label>
+        <select id="evidence_type" name="evidence_type" required>
+          {% for key, label in evidence_types.items() %}<option value="{{ key }}" {% if values.get('evidence_type') == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <p class="hint">Después de agregar el contrato, suba aquí mismo su PDF.</p>
+        {% if errors.get('evidence_type') %}<p class="error">{{ errors.evidence_type }}</p>{% endif %}
+      </div>
+    </div>
+    <div class="actions"><button class="button button-primary" type="submit">Agregar contrato</button></div>
+  </form>
+</section>
+
+<section class="panel" aria-labelledby="saved-experience-title">
+  <h2 class="section-title" id="saved-experience-title">Contratos registrados</h2>
+  <p class="hint">{{ records|length }} de {{ max_records }} contratos.{% for key, total in totals.items() %} {{ category_labels.get(key, key) }}: {{ total|pen }}.{% endfor %}</p>
+  {% if without_documents %}<p class="hint" data-missing-evidence><strong>{{ without_documents }} contrato{{ 's' if without_documents != 1 }} sin sustento subido.</strong> Sin el PDF, las bases no le reconocerán esa experiencia.</p>{% endif %}
+  {% if records %}
+  <ul class="document-list" data-experience-list>
+    {% for r in records %}
+    <li class="document-card" id="contrato-{{ r.id }}">
+      <div class="document-heading"><h3>{{ r.description }}</h3><span class="document-state document-state-current">{{ r.category_label }}</span></div>
+      <p class="hint">{{ r.amount|pen }}{% if r.entity %} · {{ r.entity }}{% endif %}{% if r.contract_date %} · {{ r.contract_date|date_pe }}{% endif %} · {{ r.evidence_label }}</p>
+      <div data-experience-documents>
+        <h4 class="label">Sustento</h4>
+        {% if r.documents %}
+        <ul>
+          {% for doc in r.documents %}
+          <li>{{ doc.kind_label }}: <a href="{{ url_for('company_documents.file', document_id=doc.id) }}" target="_blank" rel="noopener" aria-label="Ver PDF {{ doc.filename }} (abre otra pestaña)">{{ doc.filename }}</a>
+            <span class="muted small">· {{ '%.0f'|format(doc.size_bytes / 1024) }} KB · {{ doc.page_count }} pág.</span>
+            <form method="post" action="{{ url_for('experience.delete_document', document_id=doc.id) }}" style="display:inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="link-button" type="submit" aria-label="Eliminar el sustento {{ doc.filename }}">Quitar</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="hint">Aún no sube el sustento de este contrato.</p>
+        {% endif %}
+        <form method="post" action="{{ url_for('experience.add_document', record_id=r.id) }}" enctype="multipart/form-data" class="profile-grid" data-experience-upload>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="field">
+            <label class="label" for="kind-{{ r.id }}">Documento</label>
+            <select id="kind-{{ r.id }}" name="kind" required>
+              {% for key, label in evidence_types.items() %}<option value="{{ key }}" {% if key == r.evidence_type %}selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="file-{{ r.id }}">Archivo PDF (hasta 5 MB)</label>
+            <input id="file-{{ r.id }}" name="file" type="file" accept=".pdf,application/pdf" required>
+          </div>
+          <div class="actions"><button class="button button-secondary" type="submit">Subir sustento</button></div>
+        </form>
+      </div>
+      <form method="post" action="{{ url_for('experience.delete', record_id=r.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link-button" type="submit" aria-label="Eliminar el contrato {{ r.description }} y sus sustentos">Eliminar contrato</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Aún no registra contratos. Mientras tanto, las convocatorias se eligen por sus palabras clave o sus rubros, y el semáforo usa el monto total que declaró en Mi empresa.</p>
+  {% endif %}
+</section>
+{% endblock %}

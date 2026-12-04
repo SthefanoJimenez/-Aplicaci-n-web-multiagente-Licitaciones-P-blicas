@@ -145,11 +145,25 @@ def test_caso_04_sin_rnp_cargado_avisa_pero_no_descarta(account_factory, tenders
     assert "🟡" in result["response"] and "Requiere atención" in result["response"]
 
 
-def test_caso_04b_si_el_usuario_dice_que_no_tiene_rnp_es_rojo(account_factory, tenders_db):
-    """Si afirma que no tiene RNP, ahí sí es una descalificación segura."""
+def test_caso_04b_si_el_usuario_dice_que_no_tiene_rnp_se_advierte_sin_bloquear(account_factory, tenders_db):
+    """04/12/2026 (pedido del equipo): no tener o no haber subido el RNP es una advertencia, no un bloqueo.
+    El asistente igual muestra las convocatorias y avisa que debe tener el RNP vigente para la oferta."""
     uid = make_user(account_factory, amount="200000")
     result = ask(account_factory, uid, "Vendo combustibles, no tengo RNP")
-    assert "🔴" in result["response"]
+    assert "🔴" not in result["response"] and "Proceso" in result["response"]
+    assert "Advertencia:" in result["response"] and "No ha subido su constancia del RNP" in result["response"]
+    assert "debe inscribirse" in result["response"]
+
+
+def test_sin_rnp_subido_igual_responde_a_que_convocatorias_puede_postular(account_factory, tenders_db):
+    """«¿A cuáles puedo postular si me falta el RNP?» busca convocatorias; no se queda en el resumen de documentos."""
+    uid = make_user(account_factory, amount="200000")
+    result = ask(account_factory, uid, "Vendo combustibles, ¿a qué convocatorias puedo postular si me falta el RNP?")
+    assert result["status"] != "documents" and "Proceso" in result["response"]
+    assert "Igual le muestro las convocatorias" in result["response"]
+    # Con el RNP vigente cargado no hay advertencia
+    add_document(account_factory, uid, "rnp", date(2027, 12, 31))
+    assert "Advertencia:" not in ask(account_factory, uid, "Vendo combustibles")["response"]
 
 
 def test_caso_05_rnp_vencido_lo_avisa(account_factory, tenders_db):

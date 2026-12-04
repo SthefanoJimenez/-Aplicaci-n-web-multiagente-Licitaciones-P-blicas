@@ -66,7 +66,7 @@ def test_el_regimen_se_deduce_de_las_bases():
 def test_la_condicion_mype_se_guarda_en_mi_empresa(account_client, account_factory):
     uid = signed_in(account_client, account_factory)
     account_client.post("/perfil", data={
-        "company_name": "Constructora de prueba", "business_activity": "Obras", "rubros": "7214",
+        "company_name": "Constructora de prueba", "ruc": "20512345678", "business_activity": "Obras", "rubros": "7214",
         "monthly_sales": "1000", "experience_years": "4", "similar_contracts_amount": "0",
         "specialized_staff": "Residente", "is_mype": "1"})
     assert accounts.get_profile(account_factory, uid)["is_mype"] is True

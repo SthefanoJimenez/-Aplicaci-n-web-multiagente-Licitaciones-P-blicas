@@ -6,7 +6,8 @@
 <section class="panel" aria-labelledby="documents-title">
   <p class="eyebrow">Mi empresa · Documentos privados</p>
   <h1 class="page-title" id="documents-title">Documentos de mi empresa</h1>
-  <p class="page-lead">Guarde sus constancias y contratos para tenerlos disponibles al revisar una convocatoria.</p>
+  <p class="page-lead">Guarde aquí los documentos básicos de su empresa: constancia del RNP, ficha RUC, escritura o contrato de constitución, vigencia de poder, habilitaciones y otras constancias.</p>
+  <p class="hint" data-experience-note>Los contratos, órdenes y conformidades que acreditan su experiencia se suben en <a href="{{ url_for('experience.index') }}">Mi experiencia</a>, cada uno junto al contrato que sustentan{% if experience_count %} (tiene {{ experience_count }} documento{{ 's' if experience_count != 1 }} allí){% endif %}.</p>
   <p class="hint">Solo su cuenta puede ver, descargar, editar o borrar estos documentos. Se conserva el PDF original.</p>
   <p><a href="{{ url_for('auth.profile') }}">Volver al perfil de mi empresa</a></p>
 </section>
@@ -28,7 +29,7 @@
 </section>
 <section class="panel" aria-labelledby="saved-title">
   <h2 class="section-title" id="saved-title">Documentos guardados</h2>
-  <p class="hint">{{ documents|length }} de {{ max_documents }} documentos · {{ '%.1f'|format(used_mb) }} de 50 MB utilizados.</p>
+  <p class="hint">{{ total_count }} de {{ max_documents }} documentos · {{ '%.1f'|format(used_mb) }} de 50 MB utilizados{% if experience_count %} (incluye los {{ experience_count }} de Mi experiencia){% endif %}.</p>
   {% if documents %}
   <ul class="document-list">
     {% for doc in documents %}
@@ -36,6 +37,7 @@
       <div class="document-heading"><h3>{{ doc.filename }}</h3><span class="document-state document-state-{{ doc.state }}">{{ doc.state_label }}</span></div>
       <p class="hint">{{ doc.type_label }}{% if doc.license_label %}: {{ doc.license_label }}{% endif %}{% if doc.staff_kind_label %} · {{ doc.staff_kind_label }} (<a href="{{ url_for('staff.index') }}#persona-{{ doc.staff_id }}">personal clave</a>){% endif %} · {{ '%.0f'|format(doc.size_bytes / 1024) }} KB · {{ doc.page_count }} página{% if doc.page_count != 1 %}s{% endif %}</p>
       <p class="hint">Desde: {{ doc.valid_from|date_pe if doc.valid_from else 'No declarado' }} · Vencimiento: {{ doc.expires_on|date_pe if doc.expires_on else 'Sin vencimiento declarado' }}</p>
+      {% if doc.document_type == 'experiencia' %}<p class="hint" data-legacy-experience>Subido antes de que la experiencia tuviera su propia sección: súbalo de nuevo en la tarjeta de su contrato en <a href="{{ url_for('experience.index') }}">Mi experiencia</a> y se moverá allí.</p>{% endif %}
       <div class="actions document-actions">
         <a class="button button-secondary" href="{{ url_for('company_documents.file', document_id=doc.id) }}" target="_blank" rel="noopener" aria-label="Ver PDF {{ doc.filename }} (abre otra pestaña)">Ver PDF</a>
         <a class="button button-secondary" href="{{ url_for('company_documents.file', document_id=doc.id, descargar=1) }}" aria-label="Descargar {{ doc.filename }}">Descargar</a>
@@ -46,7 +48,7 @@
     {% endfor %}
   </ul>
   {% else %}
-  <div class="document-empty"><p><strong>Aún no ha guardado documentos.</strong></p><p>Empiece por su constancia del RNP, contratos anteriores o constancias de experiencia.</p></div>
+  <div class="document-empty"><p><strong>Aún no ha guardado documentos.</strong></p><p>Empiece por su constancia del RNP y su ficha RUC.</p></div>
   {% endif %}
   <p class="hint">La vigencia se calcula con las fechas que usted declara. Subir un PDF no verifica su autenticidad ni confirma que cumpla los requisitos de una convocatoria.</p>
 </section>
