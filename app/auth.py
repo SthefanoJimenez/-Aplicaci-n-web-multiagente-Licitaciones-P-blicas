@@ -25,6 +25,8 @@ EMAIL_ATOM = r"[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+"
 EMAIL_LABEL = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
 EMAIL_TLD = r"(?:[A-Za-z]{2,63}|[xX][nN]--[A-Za-z0-9](?:[A-Za-z0-9-]{0,57}[A-Za-z0-9]))"
 EMAIL_PATTERN = rf"(?=.{{1,64}}@){EMAIL_ATOM}(?:\.{EMAIL_ATOM})*@(?:{EMAIL_LABEL}\.)+{EMAIL_TLD}"
+# En registros nuevos, la parte anterior a @ debe incluir una letra o un número.
+REGISTRATION_EMAIL_PATTERN = rf"(?=[^@]*[A-Za-z0-9]){EMAIL_PATTERN}"
 
 
 def password_errors(password, confirmation):
@@ -187,10 +189,10 @@ def register():
         values = {"email": request.form.get("email", "").strip().lower(),
                   "company_name": request.form.get("company_name", "").strip()}
         password = request.form.get("password", "")
-        if len(values["email"]) > 254 or not re.fullmatch(EMAIL_PATTERN, values["email"]):
-            errors["email"] = "Escriba un correo válido, por ejemplo: empresa@ejemplo.com. Revise los puntos y la terminación del dominio."
-        if not 2 <= len(values["company_name"]) <= 200:
-            errors["company_name"] = "Escriba el nombre de su empresa (de 2 a 200 caracteres)."
+        if len(values["email"]) > 254 or not re.fullmatch(REGISTRATION_EMAIL_PATTERN, values["email"]):
+            errors["email"] = "Escriba un correo válido, por ejemplo: empresa@ejemplo.com. Incluya una letra o un número antes de @."
+        if message := profile_fields.company_name_error(values["company_name"]):
+            errors["company_name"] = message
         errors.update(password_errors(password, request.form.get("password_confirm")))
         if not errors:
             try:
@@ -204,7 +206,7 @@ def register():
             except SQLAlchemyError:
                 return _service_unavailable()
     return render_template("auth/register.html", errors=errors, values=values, next_url=target,
-                           email_pattern=EMAIL_PATTERN), (400 if errors else 200)
+                           email_pattern=REGISTRATION_EMAIL_PATTERN), (400 if errors else 200)
 
 
 @bp.route("/ingresar", methods=["GET", "POST"])
@@ -342,19 +344,21 @@ def validate_profile(form):
     elif not values["ruc"] and not values["foreign_non_domiciled"]:
         errors["ruc"] = ("Escriba el RUC: se necesita para postular, tanto si es persona natural como jurídica. "
                          "Solo una empresa extranjera no domiciliada en el Perú puede dejarlo vacío.")
-    for key, maximum in (("company_name", 200), ("business_activity", 300), ("rubros", 500), ("specialized_staff", 3000)):
+    values["company_name"] = form.get("company_name", "").strip()
+    if message := profile_fields.company_name_error(values["company_name"]):
+        errors["company_name"] = message
+    for key, maximum in (("business_activity", 300), ("specialized_staff", 3000)):
         value = form.get(key, "").strip()
-        if not value or len(value) > maximum:
-            errors[key] = f"Complete este campo (máximo {maximum} caracteres)."
+        if message := profile_fields.description_error(value, maximum, multiline=key == "specialized_staff"):
+            errors[key] = message
         values[key] = value
+    values["rubros"] = form.get("rubros", "").strip()
     # Taller S14: palabras clave opcionales para buscar convocatorias (separadas por comas)
     values["search_keywords"] = form.get("search_keywords", "").strip()
     if len(values["search_keywords"]) > 500:
         errors["search_keywords"] = "Máximo 500 caracteres."
     if message := profile_fields.rubros_error(values["rubros"]):
         errors["rubros"] = message
-    if len(values["company_name"]) < 2:
-        errors["company_name"] = "Escriba la razón social (de 2 a 200 caracteres)."
     for key in ("monthly_sales", "similar_contracts_amount"):
         raw = form.get(key, "").strip()
         try:
@@ -390,7 +394,9 @@ def validate_profile(form):
     total = values.get("similar_contracts_amount")
     parts = [v for f in accounts.SIMILAR_BY_CATEGORY.values() if isinstance(v := values.get(f), Decimal)]
     if isinstance(total, Decimal) and any(part > total for part in parts):
-        errors["similar_contracts_amount"] = "El total no puede ser menor que el monto de uno de sus objetos."
+        errors["similar_contracts_amount"] = (
+            "El total no puede ser menor que ninguno de los montos declarados por objetivo de contratación."
+        )
     years = form.get("experience_years", "").strip()
     if message := profile_fields.experience_error(years):
         values["experience_years"] = years

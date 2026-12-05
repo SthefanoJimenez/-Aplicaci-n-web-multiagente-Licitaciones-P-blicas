@@ -1,6 +1,9 @@
-function profileFieldError(name, value) {
+function profileFieldError(name, value, rucCanBeEmpty = true) {
     const text = value.trim();
-    if (name === "ruc") return !text || /^[0-9]{11}$/.test(text) ? "" : "Escriba los 11 dígitos del RUC.";
+    if (name === "ruc") {
+        if (!text) return rucCanBeEmpty ? "" : "Escriba el RUC, salvo si su empresa es extranjera no domiciliada.";
+        return /^[0-9]{11}$/.test(text) ? "" : "Escriba los 11 dígitos del RUC.";
+    }
     if (name === "experience_years") {
         if (!/^[0-9]+$/.test(text)) return "Escriba un número entero entre 0 y 200.";
         if (Number(text) > 200) return "Fuera de rango: escriba un número entre 0 y 200.";
@@ -15,10 +18,19 @@ function profileFieldError(name, value) {
             (/\p{L}/u.test(part) && /^[\p{L}\p{M}0-9 \-/&+()'’]+$/u.test(part)));
         return valid ? "" : "Escriba nombres o códigos de cuatro dígitos, separados con comas.";
     }
+    const max = {company_name: 200, business_activity: 300, specialized_staff: 3000}[name];
     const count = Array.from(text).length;
-    if (name === "company_name") return count >= 2 && count <= 200 ? "" : "Escriba una razón social de 2 a 200 caracteres.";
-    const max = name === "business_activity" ? 300 : 3000;
-    return count >= 1 && count <= max ? "" : "Complete este campo (máximo " + max + " caracteres).";
+    const visibleText = name === "specialized_staff" ? text.replace(/[\r\n\t]/g, "") : text;
+    const containsText = /[\p{L}\p{N}]/u.test(text);
+    const hasControls = /\p{Cc}/u.test(visibleText);
+    if (name === "company_name") {
+        return count >= 2 && count <= max && containsText && !hasControls
+            ? "" : "Escriba un nombre de empresa de 2 a 200 caracteres, con al menos una letra o un número.";
+    }
+    if (!text) return "Complete este campo.";
+    if (count > max) return `Use como máximo ${max} caracteres.`;
+    if (!containsText) return "Incluya al menos una letra o un número.";
+    return hasControls ? "Revise el texto y quite los caracteres de control." : "";
 }
 
 if (typeof module !== "undefined" && module.exports) module.exports = {profileFieldError};
@@ -26,6 +38,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = {profileFi
 if (typeof document !== "undefined") (() => {
     const form = document.querySelector("[data-company-profile]");
     if (!form) return;
+    const foreignOption = form.elements.namedItem("foreign_non_domiciled");
     for (const name of ["ruc", "experience_years", "rubros", "company_name", "business_activity", "specialized_staff"]) {
         const field = form.elements.namedItem(name);
         const feedback = document.getElementById(name + "-entry-feedback");
@@ -36,7 +49,7 @@ if (typeof document !== "undefined") (() => {
         }
 
         function validate({reveal = true, edit = false} = {}) {
-            const message = field.readOnly ? "" : profileFieldError(name, field.value);
+            const message = field.readOnly ? "" : profileFieldError(name, field.value, !foreignOption || foreignOption.checked);
             const serverError = document.getElementById(name === "specialized_staff" ? "staff-error" : name + "-error");
             if (edit) {
                 if (serverError) serverError.hidden = true;
@@ -53,6 +66,7 @@ if (typeof document !== "undefined") (() => {
         }
         field.addEventListener("blur", () => validate());
         field.addEventListener("invalid", () => validate());
+        if (name === "ruc") foreignOption?.addEventListener("change", () => validate({edit: true}));
         validate({reveal: Boolean(field.value)});
 
         if (!field.hasAttribute("data-profile-digits")) {

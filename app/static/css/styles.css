@@ -1190,6 +1190,7 @@ details.table-view summary {
 
 .stamp {
     --stamp: var(--seal);
+    --stamp-angle: -8deg;
     width: 210px;
     height: 210px;
     border-radius: 50%;
@@ -1199,8 +1200,18 @@ details.table-view summary {
     border: 5px solid var(--stamp);
     color: var(--stamp);
     position: relative;
-    transform: rotate(-8deg);
+    transform: rotate(var(--stamp-angle));
     background: radial-gradient(circle, transparent 62%, rgba(255, 255, 255, 0) 63%);
+}
+
+.verdict > .stamp {
+    --stamp-angle: 0deg;
+    justify-self: center;
+}
+
+.verdict > .stamp > div {
+    width: 100%;
+    min-width: 0;
 }
 
 .stamp::before {
@@ -1212,12 +1223,14 @@ details.table-view summary {
 }
 
 .stamp-word {
+    display: block;
+    text-wrap: balance;
     font-size: 22px;
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    padding: 0 26px;
+    padding: 0 16px;
 }
 
 .stamp-sub {
@@ -1248,12 +1261,12 @@ details.table-view summary {
     @keyframes stamp-in {
         from {
             opacity: 0;
-            transform: rotate(-8deg) scale(1.35);
+            transform: rotate(var(--stamp-angle)) scale(1.35);
         }
 
         to {
             opacity: 1;
-            transform: rotate(-8deg) scale(1);
+            transform: rotate(var(--stamp-angle)) scale(1);
         }
     }
 }
@@ -1439,7 +1452,7 @@ details.table-view summary {
 
     .stamp-word {
         font-size: 18px;
-        padding: 0 22px;
+        padding: 0 12px;
     }
 
     .range-zone {
@@ -3071,6 +3084,60 @@ details.table-view summary {
 
 .profile-panel .hint {
     overflow-wrap: anywhere;
+}
+
+.profile-save {
+    margin-top: 16px;
+}
+
+.profile-tools {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+}
+
+.profile-tools h2 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+.profile-tools-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.profile-tools-links .button {
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+}
+
+.profile-save .button svg,
+.profile-tools-links .button svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.profile-tools-links .button svg {
+    box-sizing: content-box;
+    padding: 5px;
+    border-radius: 6px;
+    background: var(--seal-tint);
+}
+
+@media (max-width: 580px) {
+    .profile-tools-links {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-save .button {
+        width: 100%;
+    }
 }
 
 .profile-identity {

@@ -75,9 +75,9 @@
       </div>
       {{ input('company_name', 'Razón social de la empresa', values, errors, autocomplete='organization', minimum=2,
                hint=('Obtenida mediante ' ~ ruc_source ~ '. Cambie el RUC para editar este campo.') if ruc_detail
-                    else 'Escriba el nombre legal de la empresa tal como figura en su RUC.',
+                    else 'Escriba el nombre legal de la empresa tal como figura en su RUC (de 2 a 200 caracteres).',
                readonly=ruc_detail) }}
-      {{ input('business_activity', 'Giro o actividad principal', values, errors, hint='Por ejemplo: venta de materiales de construcción.', maximum=300) }}
+      {{ input('business_activity', 'Giro o actividad principal', values, errors, hint='Por ejemplo: venta de materiales de construcción. Máximo 300 caracteres.', maximum=300) }}
       {{ input('rubros', 'Rubros que ofrece', values, errors, hint='Use nombres (acero A-36) o códigos de familia de 4 dígitos (3011). Separe varios con comas, sin puntos.', maximum=500) }}
       {{ input('search_keywords', 'Palabras clave de lo que vende o presta (recomendado)', values, errors, required=false, maximum=500,
                hint='Lo más específico posible, separado por comas: videovigilancia, cámaras de seguridad, call center. Con estas palabras y su experiencia se eligen las convocatorias que le mostramos; el rubro solo sirve de referencia.') }}
@@ -86,8 +86,8 @@
       {{ input('similar_contracts_amount', 'Monto facturado en contratos similares (S/)', values, errors, hint='Total acumulado: hasta 14 cifras enteras y 2 decimales. Si no tiene contratos similares, escriba 0. Si registra sus contratos en Mi experiencia, el semáforo usa en cada convocatoria solo los montos de los contratos parecidos.', maximum=17) }}
     </div>
     <fieldset class="field">
-      <legend class="label">De ese total, ¿cuánto es de cada objeto? (opcional)</legend>
-      <p class="hint">Las bases piden experiencia en contratos iguales o similares al objeto. Si ofrece más de uno, indique cuánto facturó en cada uno para compararlo bien.</p>
+      <legend class="label">¿Cuánto del total facturó por cada objetivo de contratación? (opcional)</legend>
+      <p class="hint">Indique lo facturado en contratos similares para cada categoría que corresponda: bienes, servicios u obras.</p>
       <div class="profile-grid">
         {{ input('similar_amount_bienes', 'En bienes (S/)', values, errors, required=false, maximum=17) }}
         {{ input('similar_amount_servicios', 'En servicios (S/)', values, errors, required=false, maximum=17) }}
@@ -105,15 +105,38 @@
       {% if errors.get('specialized_staff') %}<p class="error" id="staff-error">{{ errors.specialized_staff }}</p>{% endif %}
     </div>
     <p class="hint">{% if ruc_endpoint %}Las cifras y capacidades son declaradas por su empresa. Consultar el RUC no acredita que la cuenta represente a la empresa. {% else %}Este perfil registra información declarada por su empresa. {% endif %}Guardar el perfil no emite un veredicto sobre una convocatoria.</p>
-    <div class="actions">
-      <button class="button button-primary" type="submit">Guardar perfil</button>
-      <a class="button button-secondary" href="{{ url_for('evaluate_company_product') }}">Evaluar mi producto</a>
-      <a class="button button-secondary" href="{{ url_for('experience.index') }}">Mi experiencia (contratos)</a>
-      <a class="button button-secondary" href="{{ url_for('company_documents.index') }}">Documentos de mi empresa</a>
-      <a class="button button-secondary" href="{{ url_for('staff.index') }}">Personal clave y fichas técnicas</a>
-      <a class="button button-secondary" href="{{ url_for('consortium.index') }}">Consorcios</a>
+    <div class="profile-save">
+      <button class="button button-primary" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>
+        Guardar perfil
+      </button>
     </div>
   </form>
+  <nav class="profile-tools" aria-labelledby="profile-tools-title">
+    <h2 id="profile-tools-title">Herramientas de mi empresa</h2>
+    <div class="profile-tools-links">
+      <a class="button button-secondary" href="{{ url_for('evaluate_company_product') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4v16h16M8 15l4-4 3 2 5-6"/></svg>
+        Evaluar mi producto
+      </a>
+      <a class="button button-secondary" href="{{ url_for('experience.index') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/></svg>
+        Mi experiencia (contratos)
+      </a>
+      <a class="button button-secondary" href="{{ url_for('company_documents.index') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+        Documentos de mi empresa
+      </a>
+      <a class="button button-secondary" href="{{ url_for('staff.index') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M6 16c0-3 6-3 6 0m3-6h3m-3 4h3"/></svg>
+        Personal clave y fichas técnicas
+      </a>
+      <a class="button button-secondary" href="{{ url_for('consortium.index') }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a6 6 0 0 1 12 0v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"/></svg>
+        Consorcios
+      </a>
+    </div>
+  </nav>
 </section>
 {% endblock %}
 {% block scripts %}

@@ -75,14 +75,12 @@
         if (serverErrors.has(name)) return serverErrors.get(name);
         const value = fields[name].value;
         if (name === "company_name") {
-            const count = length(value.trim());
-            if (!count) return "Escriba el nombre de su empresa.";
-            if (count < 2 || count > 200) return "Use entre 2 y 200 caracteres para el nombre de la empresa.";
+            return profileFieldError(name, value);
         } else if (name === "email") {
             const email = value.trim();
             if (!email) return "Escriba su correo electrónico.";
             if (length(email) > 254 || !emailPattern.test(email)) {
-                return "Escriba un correo válido, por ejemplo: empresa@ejemplo.com. Revise los puntos y la terminación del dominio.";
+                return "Escriba un correo válido, por ejemplo: empresa@ejemplo.com. Incluya una letra o un número antes de @.";
             }
         } else if (name === "password") {
             const count = length(value);

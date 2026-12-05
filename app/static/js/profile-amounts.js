@@ -3,6 +3,13 @@
     const editable = /^(?:[0-9]{0,14}|[0-9]{1,14}[.,][0-9]{0,2})$/;
     const complete = /^[0-9]{1,14}([.,][0-9]{1,2})?$/;
     const refreshers = [];
+    const categoryValidators = [];
+    const total = document.getElementById("similar_contracts_amount");
+
+    function cents(value) {
+        const [integer, fraction = ""] = value.split(/[.,]/);
+        return BigInt(integer + fraction.padEnd(2, "0"));
+    }
 
     function reason(value) {
         if (!value) return "Escriba un monto. Si no tiene, escriba 0.";
@@ -22,6 +29,7 @@
         const prefix = wrapper.querySelector("[data-amount-prefix]");
         const suffix = wrapper.querySelector("[data-amount-suffix]");
         if (!field || !guide || !prefix || !suffix) return;
+        const isCategory = field.name.startsWith("similar_amount_");
 
         const feedback = document.createElement("p");
         feedback.id = `${field.id}-format-error`;
@@ -54,8 +62,12 @@
         }
 
         function validate(show = touched) {
-            // Los montos opcionales (por objeto) pueden quedar vacíos
-            const message = !field.required && !field.value ? "" : reason(field.value);
+            // Los montos opcionales por categoría pueden quedar vacíos.
+            let message = !field.required && !field.value ? "" : reason(field.value);
+            if (!message && isCategory && field.value && total && complete.test(total.value)
+                && cents(field.value) > cents(total.value)) {
+                message = "Este monto supera el total facturado en contratos similares.";
+            }
             field.setCustomValidity(message);
             feedback.textContent = show ? message : "";
             feedback.hidden = !feedback.textContent;
@@ -126,6 +138,7 @@
                 validate(true);
             }
             refreshGuide();
+            if (field === total) categoryValidators.forEach((check) => check());
         }
 
         field.addEventListener("input", entered);
@@ -135,6 +148,7 @@
         field.addEventListener("focus", refreshGuide);
         field.addEventListener("scroll", refreshGuide);
         field.addEventListener("invalid", () => { touched = true; validate(true); });
+        if (isCategory) categoryValidators.push(() => validate(true));
         refreshers.push(() => { validate(); refreshGuide(); });
         validate();
         refreshGuide();

@@ -71,6 +71,7 @@ def test_password_confirmation_and_email_remain_required(account_client):
 @pytest.mark.parametrize("email", [
     "persona@empresa.pe", "persona@empresa.cl", "persona@empresa.com",
     "persona@sub.empresa.com.pe", "nombre.apellido+ventas@empresa.co.uk",
+    "ventas-norte@empresa.pe", "1@empresa.pe",
     "o'connor@empresa.ie", "a@b.co", "persona@empresa.travelersinsurance",
     "persona@xn--bcher-kva.de", "persona@empresa.xn--p1ai",
     "a" * 64 + "@empresa.pe", "persona@" + "a" * 63 + ".pe",
@@ -88,6 +89,7 @@ def test_registration_accepts_short_long_and_multilevel_domains(account_client, 
     "persona@empresa-.com", "persona@em_presa.com", "persona@localhost",
     ".persona@empresa.com", "persona.@empresa.com", "per..sona@empresa.com",
     "persona@@empresa.com", "per sona@empresa.com", "persona@em presa.com",
+    "-@empresa.com", "--@empresa.com", "+_-@empresa.com",
     "a" * 65 + "@empresa.pe", "persona@" + "a" * 64 + ".pe",
     "persona@empresa." + "a" * 64,
     "a" * 64 + "@" + "b" * 63 + "." + "c" * 63 + "." + "d" * 62,
@@ -100,10 +102,32 @@ def test_invalid_email_is_rejected_before_creating_an_account(account_client, ac
         assert db.scalar(select(accounts.User)) is None
 
 
+@pytest.mark.parametrize("company_name", ["----- -----", "...", "– / &", "A", "a" * 201])
+def test_registration_rejects_invalid_company_name(account_client, account_factory, company_name):
+    response = register(account_client, company_name=company_name)
+    assert response.status_code == 400
+    assert 'data-error-field="company_name"' in response.text
+    with account_factory() as db:
+        assert db.scalar(select(accounts.User)) is None
+
+
+def test_company_name_allows_punctuation_with_letters_and_digits(account_client, account_factory):
+    name = "Muñoz & Hijos - 2026 S.A.C."
+    assert register(account_client, company_name=name).status_code == 302
+    assert accounts.get_profile(account_factory, 1)["company_name"] == name
+
+
 def test_legacy_email_format_is_not_revalidated_at_login(account_client, account_factory):
     # Una cuenta creada con una regla anterior sigue pudiendo entrar.
     accounts.create_user(account_factory, "anterior@empresa..com", PASSWORD, "Empresa anterior")
     response = account_client.post("/ingresar", data={"email": "anterior@empresa..com", "password": PASSWORD})
+    assert response.status_code == 302 and response.location.endswith("/perfil")
+
+
+def test_punctuation_only_legacy_email_can_still_login(account_client, account_factory):
+    email = "-@empresa.test"
+    accounts.create_user(account_factory, email, PASSWORD, "Empresa anterior")
+    response = account_client.post("/ingresar", data={"email": email, "password": PASSWORD})
     assert response.status_code == 302 and response.location.endswith("/perfil")
 
 
@@ -212,7 +236,10 @@ def test_one_ruc_cannot_be_saved_by_two_companies(account_client, account_factor
                                         ("monthly_sales", "12.345"), ("experience_years", "-2"),
                                         ("experience_years", "abc"), ("experience_years", "1.5"),
                                         ("experience_years", "201"), ("ruc", "20123456abc"),
-                                        ("business_activity", ""), ("rubros", "x" * 501),
+                                        ("business_activity", ""), ("business_activity", "---"),
+                                        ("business_activity", "a" * 301), ("business_activity", "venta\u0001con control"),
+                                        ("specialized_staff", "..."), ("specialized_staff", "a" * 3001),
+                                        ("rubros", "x" * 501),
                                         ("rubros", "-----"), ("rubros", "1.1"), ("rubros", "Cemento, 1.1"),
                                         ("rubros", "3011.5151"), ("supplier_type", "otra")])
 def test_invalid_profile_is_rejected_without_partial_save(account_client, account_factory, field, value):
@@ -222,6 +249,40 @@ def test_invalid_profile_is_rejected_without_partial_save(account_client, accoun
     assert response.status_code == 400 and 'role="alert"' in response.text
     assert f'data-error-field="{field}"' in response.text
     assert accounts.get_profile(account_factory, 1)["company_name"] == PROFILE["company_name"]
+
+
+def test_profile_rejects_company_name_without_letters_or_digits(account_client, account_factory):
+    register(account_client)
+    assert account_client.post("/perfil", data=PROFILE).status_code == 302
+    response = account_client.post("/perfil", data=PROFILE | {"company_name": "--- ---"})
+    assert response.status_code == 400
+    assert 'data-error-field="company_name"' in response.text
+    assert accounts.get_profile(account_factory, 1)["company_name"] == PROFILE["company_name"]
+
+
+def test_profile_accepts_description_limits_and_keeps_navigation_outside_form(account_client, account_factory):
+    register(account_client)
+    activity = "Á" * 300
+    staff = "Técnico\nAyudante\t" + "a" * 2983
+    assert len(staff) == 3000
+    response = account_client.post("/perfil", data=PROFILE | {"business_activity": activity, "specialized_staff": staff})
+    assert response.status_code == 302
+    profile = accounts.get_profile(account_factory, 1)
+    assert profile["business_activity"] == activity and profile["specialized_staff"] == staff
+    body = account_client.get("/perfil").text
+    form_end = body.index("</form>", body.index("data-company-profile"))
+    assert body.index("Guardar perfil", body.index("data-company-profile")) < form_end
+    assert body.index('aria-labelledby="profile-tools-title"') > form_end
+
+
+def test_profile_explains_the_total_and_amount_per_objective(account_client, account_factory):
+    register(account_client)
+    data = PROFILE | {"similar_contracts_amount": "23.00", "similar_amount_servicios": "3232.00"}
+    response = account_client.post("/perfil", data=data)
+    assert response.status_code == 400
+    assert "los montos declarados por objetivo de contratación" in response.text
+    assert account_client.post("/perfil", data=data | {"similar_contracts_amount": "3232.00"}).status_code == 302
+    assert accounts.get_profile(account_factory, 1)["similar_amount_servicios"] == Decimal("3232.00")
 
 
 @pytest.mark.parametrize("rubros", ["3011", "Acero A-36, 3011"])

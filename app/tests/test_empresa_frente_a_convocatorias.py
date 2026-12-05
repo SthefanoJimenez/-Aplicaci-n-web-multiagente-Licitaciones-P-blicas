@@ -230,7 +230,7 @@ def test_mi_empresa_guarda_el_monto_de_cada_objeto(account_client, account_facto
     assert saved["similar_amount_obras"] == Decimal("950000") and saved["similar_amount_bienes"] is None
     response = account_client.post("/perfil", data=dict(form, similar_amount_obras="2000000"))
     assert "El total no puede ser menor" in response.get_data(as_text=True)
-    assert "¿cuánto es de cada objeto?" in account_client.get("/perfil").get_data(as_text=True)
+    assert "¿Cuánto del total facturó por cada objetivo de contratación?" in account_client.get("/perfil").get_data(as_text=True)
 
 
 def test_en_consorcio_solo_suma_lo_facturado_en_ese_objeto():
