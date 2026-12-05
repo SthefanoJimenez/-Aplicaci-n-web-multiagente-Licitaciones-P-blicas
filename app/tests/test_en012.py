@@ -218,7 +218,9 @@ def test_index_pending_reads_each_bases_and_records_why_it_could_not(factory):
     # 1004 es un PDF escaneado leído sin OCR: queda en "error" para reintentarse en una computadora con OCR
     assert statuses(factory) == {"1001": "extraido", "1002": "extraido", "1003": "seccion_no_encontrada",
                                  "1004": "error", "1005": "error", "1006": "no_legible"}
-    assert summary["processed"] == 6 and summary["extraido"] == 2 and summary["error"] == 2
+    # 04/12/2026: 1006 no publica bases; se marca antes de leer, sin usar uno de los lugares del cupo
+    assert summary["processed"] == 5 and summary["extraido"] == 2 and summary["error"] == 2
+    assert summary["without_bases"] == 1
     assert summary["remaining"] == 2                         # 1004 y 1005 se reintentan en la próxima ejecución
     with factory() as session:
         chunks = session.query(db.RequirementChunk).join(db.Tender).filter(db.Tender.code == "1001").all()

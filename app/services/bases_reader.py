@@ -31,14 +31,23 @@ GEMINI_PAGES_PER_CALL = 10        # páginas escaneadas por pedido. Eran 30 hast
                                   # tan larga puede cortarse y perder justo las páginas de los requisitos
 
 INDEX_LEADERS = re.compile(r"\.{4,}|…{2,}|_{4,}")
-NEXT_SECTION_PATTERN = re.compile(r"\n\s*(cap[ií]tulo|anexo|secci[oó]n)\s|\n\s*[0-9.]*\s*factores\s+de\s+evaluaci", re.I)
+# 04/12/2026: «Anexo N° 6» al comienzo de una línea dentro de los requisitos («…según el\nAnexo N° 6») cortaba
+# la sección a los ~300 caracteres (bases 1266167 y 1266294). Ahora cortan los títulos: «CAPÍTULO»,
+# «ANEXO(S)» o «SECCIÓN» en mayúsculas, o «Capítulo IV» / «Sección II» con número romano.
+NEXT_SECTION_PATTERN = re.compile(r"\n[ \t]*(CAP[IÍ]TULO|ANEXOS?|SECCI[OÓ]N)\s|\n[ \t]*(Cap[ií]tulo|Secci[oó]n)[ \t]+[IVX]+\b"
+                                  r"|(?i:\n\s*[0-9.]*\s*factores\s+de\s+evaluaci)")
 # "PROPUESTA DE": en algunas bases el requerimiento titula "10.1. PROPUESTA DE REQUISITOS DE CALIFICACIÓN"
 # (hallado con --diagnosticar-bases en la base 1248982 del SP-005, página 32).
 # Numeración con coma: el OCR lee "10." como "10," y "10.1" como "10,1" (base 1262730, página 33, 03/11/2026).
 # Puntos repetidos tras el numeral: "XVI... REQUISITOS DE CALIFICACIÓN OBLIGATORIOS" (base 1266149, página 34,
 # 20/11/2026). Hasta 3: los índices usan 4 o más (INDEX_LEADERS) y esas líneas se descartan aparte.
-HEADING_PREFIX = re.compile(r"(^|\n)[ \t|\-–—()\[\]!_*•]*(cap[ií]tulo[ \t]+[ivx0-9]+[ \t]*[:.\-–]?[ \t]*)?"
-                            r"([0-9]+([.,][0-9]+)*[.,]{0,3}|[a-z]\.|[ivx]+[.,]{1,3})?[ \t]*(propuesta[ \t]+de[ \t]+)?$", re.I)
+# 04/12/2026: el OCR deja basura antes del título: «EREQUISITOS DE CALIFICACIÓN», «ye Las REQUISITOS…»,
+# «A 3.5.2 REQUISITOS…» (base 1266413). Se toleran hasta dos palabritas de 1 a 3 letras (noise) o una mayúscula
+# pegada (stuck), pero entonces el título debe ir en mayúsculas (is_heading).
+HEADING_PREFIX = re.compile(r"(^|\n)[ \t|\-–—()\[\]!_*•]*(?P<noise>(?:[a-zñáéíóú]{1,3}[ \t]+){1,2})?"
+                            r"(?P<chapter>cap[ií]tulo[ \t]+[ivx0-9]+[ \t]*[:.\-–]?[ \t]*)?"
+                            r"(?P<number>[0-9]+([.,][0-9]+)*[.,]{0,3}|[a-z]\.|[ivx]+[.,]{1,3})?[ \t]*"
+                            r"(propuesta[ \t]+de[ \t]+)?(?P<stuck>[A-ZÁÉÍÓÚÑ])?$", re.I)
 
 
 def _spaced(word):
@@ -46,7 +55,8 @@ def _spaced(word):
     return r"\s?".join(re.escape(ch) for ch in word)
 
 
-REQUIREMENTS_PATTERN = re.compile(_spaced("requisitos") + r"\s+" + _spaced("de") + r"\s+"
+# 04/12/2026: también en singular, «3.4.1 REQUISITO DE CALIFICACIÓN ADICIONAL» (base 1264258)
+REQUIREMENTS_PATTERN = re.compile(_spaced("requisito") + r"\s?s?\s+" + _spaced("de") + r"\s+"
                                   + "(" + _spaced("calificaci") + "|" + _spaced("habilitaci") + ")", re.I)
 
 
@@ -245,6 +255,11 @@ MAX_WORD_IMAGES = 60
 
 def docx_images(content):
     """Imágenes del Word en el orden en que aparecen en el documento: [(nombre, bytes)]."""
+    return [(name, data) for _rid, name, data in docx_embedded(content)]
+
+
+def docx_embedded(content):
+    """Como docx_images, con el identificador de cada imagen en el documento: [(rId, nombre, bytes)]."""
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
         xml = archive.read("word/document.xml").decode("utf-8", errors="ignore")
         try:
@@ -269,7 +284,7 @@ def docx_images(content):
             except KeyError:
                 continue
             if len(data) >= MIN_IMAGE_BYTES:
-                images.append((Path(path).name, data))
+                images.append((rid, Path(path).name, data))
         return images[:MAX_WORD_IMAGES]
 
 
@@ -286,12 +301,42 @@ def ocr_image(name, data):
         return text
 
 
-def docx_text(content):
+IMAGE_MARK = re.compile(r"\x00IMG:([^\x00]+)\x00")
+
+
+def docx_text(content, image_texts=None):
+    """Texto del Word. Con image_texts ({rId: texto leído con OCR}) devuelve (texto, tramos de imagen).
+
+    04/12/2026: el texto de cada imagen va donde está la imagen. Antes iba al final del documento y el título
+    «18. Requisitos de calificación» quedaba seguido de 189 caracteres, porque la entidad pegó los
+    requisitos como foto (base 1266294).
+    """
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
         xml = archive.read("word/document.xml").decode("utf-8", errors="ignore")
+    if image_texts:
+        def mark(match):
+            rid = re.search(r'r:embed="([^"]+)"', match.group(0))
+            return f"\x00IMG:{rid.group(1)}\x00" if rid and rid.group(1) in image_texts else ""
+        xml = re.sub(r"<w:drawing\b.*?</w:drawing>", mark, xml, flags=re.S)
     xml = re.sub(r"</w:p>", "\n", xml)
     xml = re.sub(r"<w:tab/>", "\t", xml)
-    return html.unescape(re.sub(r"<[^>]+>", "", xml))
+    text = html.unescape(re.sub(r"<[^>]+>", "", xml))
+    if image_texts is None:
+        return text
+    out, spans, last, used = [], [], 0, set()
+    for match in IMAGE_MARK.finditer(text):
+        out.append(text[last:match.start()])
+        last = match.end()
+        rid = match.group(1)
+        if rid in used:                              # la misma imagen repetida: su texto una sola vez
+            continue
+        used.add(rid)
+        position = sum(len(part) for part in out)
+        inserted = "\n" + image_texts[rid].strip() + "\n"
+        out.append(inserted)
+        spans.append((position, position + len(inserted)))
+    out.append(text[last:])
+    return "".join(out), spans
 
 
 COMMON_WORDS = {"de", "la", "el", "en", "que", "los", "del", "y", "las", "por", "con", "se", "a", "o",
@@ -494,8 +539,11 @@ def is_heading(text, start):
     match = HEADING_PREFIX.match("\n" + text[line_start:start])
     if not match:
         return False
-    numbered = bool(match.group(2) or match.group(3))
-    return numbered or text[start:start + 25].upper() == text[start:start + 25]
+    upper = text[start:start + 25].upper() == text[start:start + 25]
+    if match.group("noise") or match.group("stuck"):
+        return upper                         # con basura del OCR delante, solo si el título va en mayúsculas
+    numbered = bool(match.group("chapter") or match.group("number"))
+    return numbered or upper
 
 
 # En las subastas inversas el requerimiento trae un numeral "15. HABILITACIONES" (o "15, HABILITACIONES"
@@ -517,6 +565,11 @@ def _habilitation_candidates(text):
     return found
 
 
+MIN_BRIEF_SECTION_CHARS = 200
+# Línea de índice sin puntos guía: termina en un número de página («3.6 REQUISITOS DE CALIFICACIÓN 31»)
+PAGE_NUMBER_LINE = re.compile(r"[A-ZÁÉÍÓÚÑ]{3,}[ \t]+[0-9]{1,3}[ \t]*(\n|$)")
+
+
 def candidates(text):
     """Cada aparición de "requisitos de calificación/habilitación" con su veredicto.
 
@@ -534,7 +587,12 @@ def candidates(text):
         elif INDEX_LEADERS.search(body[:300]):
             verdict = "indice"
         elif len(body) / CHARS_PER_TOKEN < SHORT_SECTION_TOKENS:
-            verdict = "corta"
+            # 05/12/2026: corta pero completa si termina en el título del capítulo siguiente y no parece índice
+            # (en las subastas inversas «3.6 REQUISITOS DE CALIFICACIÓN» puede medir ~300 caracteres y seguir
+            # «CAPÍTULO IV EVALUACIÓN»: base 1266167). Se usa solo si no hay una sección de largo normal.
+            complete = (end is not None and len(body) >= MIN_BRIEF_SECTION_CHARS
+                        and not PAGE_NUMBER_LINE.search(body))
+            verdict = "breve" if complete else "corta"
         else:
             verdict = "seccion"
         found.append({"start": match.start(), "end": match.start() + length, "verdict": verdict, "kind": "requisitos"})
@@ -551,6 +609,9 @@ def best_section(text):
         useful = [(c["start"], c["end"]) for c in found if c["verdict"] == "seccion" and c["kind"] == kind]
         if useful:
             return max(useful, key=lambda c: c[1] - c[0])
+    brief = [(c["start"], c["end"]) for c in found if c["verdict"] == "breve"]
+    if brief:                       # una sección breve pero completa, solo si no hay otra
+        return max(brief, key=lambda c: c[1] - c[0])
     return None
 
 
@@ -565,6 +626,7 @@ class DocumentText:
     ocr_pages: set = field(default_factory=set)       # páginas leídas con OCR
     unread_scan: bool = False    # escaneado que no se pudo leer (sin OCR o demasiado largo)
     image_text_from: int | None = None   # en Word: desde dónde el texto sale de las imágenes (OCR)
+    image_spans: list = field(default_factory=list)   # en Word: [(inicio, fin)] del texto leído de cada imagen
     ocr_engine: str | None = None        # "gemini" o "tesseract": con qué se leyeron las páginas escaneadas
     gemini_failed: bool = False          # Gemini no respondió y se usó tesseract (20/11/2026)
 
@@ -608,15 +670,46 @@ def legacy_word_text(data):
             raw = target.read_bytes() if target.exists() else done.stdout   # antiword escribe en la salida
             text = raw.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n")
             if text.strip():
-                return text
+                return fix_mac_roman(text)
     return None
+
+
+# 04/12/2026: algunos .doc salen con las tildes cambiadas («RevisiÛn de los requisitos de calificaciÛn»,
+# «tÈcnica», «CapÌtulo», «ac·pites», comillas «ìî»: base 1264288). Son bytes de Windows-1252 leídos como
+# Mac Roman. Se revierte el cambio solo si el texto lo muestra claramente.
+_MAC_TO_WINDOWS = {}
+for _byte in range(0x80, 0x100):
+    try:
+        _mac, _win = bytes([_byte]).decode("mac_roman"), bytes([_byte]).decode("cp1252")
+    except UnicodeDecodeError:
+        continue
+    if _mac != _win:
+        _MAC_TO_WINDOWS[ord(_mac)] = _win
+# Letra + vocal o eñe cambiada + letra: «calificaciÛn», «tÈcnica», «CapÌtulo», «ac·pites», «compaÒÌa» y en
+# mayúsculas «CALIFICACI”N» (Ó), «P⁄BLICA» (Ú), «CAPÕTULO» (Í), «T…CNICA» (É), «¡REA» (Á), «ESPA—A» (Ñ).
+_WRONG_LETTER = "ÛÈÌ·˙ÒÁ”Õ…¡⁄—"
+MAC_ROMAN_SIGN = re.compile(rf"[A-Za-z][{_WRONG_LETTER}][A-Za-z]")
+# Palabra con alguna de esas letras cambiadas, más las comillas «ì…î» pegadas a ella
+MAC_ROMAN_WORD = re.compile(rf"ì?[A-Za-z{_WRONG_LETTER}]*[A-Za-z][{_WRONG_LETTER}][A-Za-z{_WRONG_LETTER}]*î?"
+                            rf"|ì(?=[A-Za-z])|(?<=[A-Za-z.,;:])î")
+
+
+def fix_mac_roman(text):
+    """Corrige las palabras de un .doc leídas con la tabla de caracteres equivocada.
+
+    05/12/2026: solo se tocan las palabras dañadas. Un mismo .doc puede traer partes bien y partes mal (base
+    1264288), y convertir todo el texto dañaba las tildes correctas.
+    """
+    if len(MAC_ROMAN_SIGN.findall(text)) < 3:
+        return text
+    return MAC_ROMAN_WORD.sub(lambda match: match.group(0).translate(_MAC_TO_WINDOWS), text)
 
 
 def document_text(name, data, use_ocr, word_images=False, engine=None):
     """DocumentText de un PDF o Word, o None si no se puede abrir.
 
     word_images: en un Word, además lee con OCR sus imágenes (algunas entidades pegan el Capítulo III
-    como fotos: base 1255879, 03/11/2026). El texto de las imágenes va al final, en su orden.
+    como fotos: base 1255879, 03/11/2026). El texto de cada imagen va donde está la imagen (04/12/2026).
     """
     if name.lower().endswith(".doc"):
         text = legacy_word_text(data)
@@ -626,11 +719,14 @@ def document_text(name, data, use_ocr, word_images=False, engine=None):
             text = docx_text(data)
             doc = DocumentText(name=name, text=text, starts=[])
             if word_images and use_ocr:
-                images = docx_images(data)
+                images = docx_embedded(data)
                 if images:
-                    doc.image_text_from = len(text)
-                    doc.text = text + "\n" + "\n".join(ocr_image(n, b) for n, b in images)
+                    texts = {rid: ocr_image(n, b) for rid, n, b in images}
+                    doc.text, doc.image_spans = docx_text(data, texts)
+                    doc.image_text_from = doc.image_spans[0][0] if doc.image_spans else None
                     doc.image_pages = list(range(1, len(images) + 1))
+                    # Para el diagnóstico: cuántas imágenes dieron texto (antes decía «OCR en 0» siempre)
+                    doc.ocr_pages = {i + 1 for i, (rid, _n, _b) in enumerate(images) if texts[rid].strip()}
             return doc
         except (zipfile.BadZipFile, KeyError):
             return None
@@ -701,7 +797,7 @@ def _section_of(doc):
         return None
     begin, end = found
     if not doc.starts:
-        from_images = doc.image_text_from is not None and begin >= doc.image_text_from
+        from_images = any(start < end and begin < stop for start, stop in doc.image_spans)
         return Section(text=doc.text[begin:end], document=doc.name, source="ocr" if from_images else "texto",
                        ocr_engine="tesseract" if from_images else None)
     starts = doc.starts
@@ -864,11 +960,12 @@ VERDICT_TEXT = {
     "mencion": "mención dentro de un párrafo: no empieza la línea, o no va en mayúsculas ni numerada",
     "indice": "línea del índice (puntos guía hacia un número de página)",
     "corta": "título reconocido, pero la sección mide menos de ~600 caracteres",
+    "breve": "título reconocido; sección breve pero completa (termina en el capítulo siguiente): se usaría si no hay otra",
     "otra": "dice «califica/habilitación» sin la frase «requisitos de …» (otro título u OCR deformado)",
 }
 
 
-ORDER = {"corta": 0, "otra": 1, "indice": 2, "seccion": 3, "mencion": 4}
+ORDER = {"corta": 0, "breve": 0, "otra": 1, "indice": 2, "seccion": 3, "mencion": 4}
 NUMBERING = re.compile(r"^([0-9]+([.,][0-9]+)*[.,]?|[a-zA-Z][.)]|[ivxIVX]+\.)\s")
 
 
@@ -905,8 +1002,10 @@ def explain(content, use_ocr=None, max_lines=12):
             verdict = hit["verdict"] if hit else "otra"
             if verdict == "otra" and not looks_like_title(line):
                 continue                     # un párrafo cualquiera que dice "calificación": no ayuda
-            if hit and verdict == "corta":
-                verdict_text = f"{VERDICT_TEXT['corta']} ({hit['end'] - hit['start']} caracteres)"
+            if hit and verdict in ("corta", "breve"):
+                after = re.sub(r"\s+", " ", doc.text[hit["end"]:hit["end"] + 60]).strip()
+                verdict_text = (f"{VERDICT_TEXT[verdict]} ({hit['end'] - hit['start']} caracteres)"
+                                + (f"; la corta: «{after}»" if after else "; el documento termina ahí"))
             else:
                 verdict_text = VERDICT_TEXT[verdict]
             lines.append((ORDER[verdict], doc.page_of(match.start()), line, verdict_text))

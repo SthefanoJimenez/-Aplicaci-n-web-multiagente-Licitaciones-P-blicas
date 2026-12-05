@@ -49,8 +49,9 @@ def test_varias_a_la_vez_dan_el_mismo_resultado_que_una_por_una(factory):
     assert fetch.peak > 1                                        # sí hubo descargas simultáneas
     assert statuses(factory) == {"1001": "extraido", "1002": "extraido", "1003": "seccion_no_encontrada",
                                  "1004": "error", "1005": "error", "1006": "no_legible"}
-    assert summary["processed"] == 6 and summary["extraido"] == 2 and summary["remaining"] == 2
-    assert sorted(code for code, _s, _d in summary["details"]) == ["1001", "1002", "1003", "1004", "1005", "1006"]
+    # 04/12/2026: 1006 no publica bases; se marca antes de leer (no entra en el cupo ni en el avance)
+    assert summary["processed"] == 5 and summary["extraido"] == 2 and summary["remaining"] == 2
+    assert sorted(code for code, _s, _d in summary["details"]) == ["1001", "1002", "1003", "1004", "1005"]
     with factory() as session:
         assert summary["tokens"] == sum(c.tokens_est for c in session.query(db.RequirementChunk))
 
@@ -60,8 +61,8 @@ def test_el_avance_se_informa_una_vez_por_base(factory):
     seen = []
     rag.index_pending(factory, limit=0, fetch=Concurrency(0.05), embed=fake_embed, use_ocr=False, workers=3,
                       progress=lambda number, total, code, status, seconds: seen.append((number, total, code)))
-    assert [n for n, _t, _c in seen] == [1, 2, 3, 4, 5, 6] and {t for _n, t, _c in seen} == {6}
-    assert sorted(c for _n, _t, c in seen) == ["1001", "1002", "1003", "1004", "1005", "1006"]
+    assert [n for n, _t, _c in seen] == [1, 2, 3, 4, 5] and {t for _n, t, _c in seen} == {5}
+    assert sorted(c for _n, _t, c in seen) == ["1001", "1002", "1003", "1004", "1005"]
 
 
 def test_sin_cuota_de_gemini_la_lectura_sigue_y_deja_los_vectores_pendientes(factory):

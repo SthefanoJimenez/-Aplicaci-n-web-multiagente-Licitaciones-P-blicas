@@ -137,6 +137,26 @@ def run_diagnosis():
     return 0
 
 
+def wanted_pending(factory):
+    """Ids de las pendientes que les interesan a las empresas registradas (services/demand.py).
+
+    Si la base de cuentas no responde, se sigue con el orden de siempre: la ingesta no debe fallar por eso.
+    """
+    from sqlalchemy import select
+    from services import demand
+    url = config.ACCOUNTS_DATABASE_URL or config.DATABASE_URL
+    try:
+        # Solo lee: no crea ni migra tablas de cuentas (eso lo hace la app al arrancar)
+        accounts_factory = db.make_session_factory(db.make_engine(url))
+        with factory() as session:
+            names = {code: name for code, name in session.execute(select(db.RubroCatalog.code, db.RubroCatalog.name))}
+            return demand.wanted_pending(session, accounts_factory, names)
+    except Exception as error:      # noqa: BLE001 (cualquier falla de cuentas no debe detener la lectura)
+        print(f"Aviso: no se pudo leer qué convocatorias les interesan a las empresas ({type(error).__name__}); "
+              "se sigue con el orden de siempre.", flush=True)
+        return []
+
+
 def run_rag(factory, codes=None):
     """Lee las bases pendientes (o las de `codes`) y devuelve las líneas del resumen. No hace fallar la ingesta."""
     from services import rag
@@ -156,14 +176,22 @@ def run_rag(factory, codes=None):
         print(f"Volviendo a leer las bases de {len(codes)} convocatoria(s){reading_mode()}…", flush=True)
         result = rag.reindex_codes(factory, codes, progress=show)
     else:
-        print(f"Leyendo bases pendientes{reading_mode()}…", flush=True)
-        result = rag.index_pending(factory, progress=show)
+        wanted = wanted_pending(factory)
+        print(f"Leyendo bases pendientes{reading_mode()}"
+              + (f"; primero las {len(wanted)} que les interesan a las empresas registradas" if wanted else "")
+              + "…", flush=True)
+        result = rag.index_pending(factory, progress=show, wanted=wanted)
     read_codes = [code for code, _status, _detail in result["details"]]
     lines = [f"Lectura de bases (RAG): {result['processed']} procesadas · con requisitos: {result['extraido']} · "
              f"sin la sección: {result['seccion_no_encontrada']} · no legibles: {result['no_legible']} · "
              f"con error: {result['error']} · fragmentos: {result['chunks']:,} · tokens estimados: {result['tokens']:,}"
              f" · quedan por leer: {result['remaining']}"
              + (f" · lecturas anteriores conservadas: {result['conservado']}" if result.get("conservado") else "")]
+    if result.get("without_bases"):
+        lines.append(f"Sin bases publicadas (marcadas sin usar el cupo de lecturas): {result['without_bases']}")
+    if result.get("wanted_total"):
+        lines.append(f"De interés para las empresas registradas: {result['wanted']} leídas en esta ejecución · "
+                     f"{max(0, result['wanted_total'] - result['wanted'])} siguen por leer")
     if result["extraido"]:
         lines.append(f"Tokens estimados por base con requisitos: {result['tokens'] // result['extraido']:,}")
     lines.append(category_line(factory))

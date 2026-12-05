@@ -94,8 +94,10 @@ def _sync_documents(tender, row):
     """Agrega los documentos nuevos y marca cuál son las bases. Los que la fuente ya no lista se conservan."""
     bases = ocds_source.bases_document(row)
     previous = next((d.url for d in tender.documents if d.is_bases), None)
-    if bases and previous and bases.get("url") != previous:
-        tender.requirements_status = "pendiente"      # llegaron otras bases (p. ej. las integradas): el RAG las vuelve a leer
+    if bases and bases.get("url") != previous and (previous or tender.requirements_status not in (None, "pendiente")):
+        # Llegaron otras bases (p. ej. las integradas) o las primeras de una convocatoria que se había marcado sin
+        # bases (04/12/2026: antes esas quedaban «no_legible» para siempre): el RAG las vuelve a leer.
+        tender.requirements_status = "pendiente"
     by_url = {d.url: d for d in tender.documents}
     added = 0
     for doc in row.get("documents") or []:

@@ -2,9 +2,10 @@ import re
 import threading
 import time
 from collections import deque
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from sqlalchemy import case, func, literal, or_, select
+from sqlalchemy import case, func, literal, or_, select, update
 from sqlalchemy.orm import selectinload
 
 import config
@@ -392,7 +393,7 @@ def _priority_rubros(session):
     return [db.Tender.rubros.like(f"%{code}%") for code in rubros.ingestion_rubros(session)]
 
 
-def pending_ids(session, limit):
+def pending_ids(session, limit, wanted=None):
     """Convocatorias vigentes por indexar.
 
     Orden: las nuevas ("pendiente") antes que las que fallaron. Dentro de cada grupo se reparten entre
@@ -400,7 +401,33 @@ def pending_ids(session, limit):
     más reciente a la más antigua. Así, si la lectura se corta (cuota de Gemini), las tres categorías quedan
     parejas. Con RUBROS_INGESTA=todos los rubros piloto y solicitados ya no van primero (20/11/2026); con
     RUBROS_INGESTA=solicitados sí, porque solo se guardan esos.
+
+    wanted: ids que les interesan a las empresas registradas (services/demand.py, 04/12/2026). Van antes que
+    todo lo demás, de la que cierra antes a la que cierra después; el resto sigue el orden de arriba.
     """
+    first_ids = []
+    if wanted:
+        deadlines = dict(session.execute(
+            select(db.Tender.id, db.Tender.deadline_at)
+            .where(db.Tender.id.in_(list(wanted)), db.Tender.state == "vigente",
+                   db.Tender.requirements_status.in_(RETRY_STATUSES))).all())
+        far = datetime.max.replace(tzinfo=timezone.utc)
+        first_ids = sorted(deadlines, key=lambda i: (_aware(deadlines[i]) or far, -i))
+        if limit and len(first_ids) >= limit:
+            return first_ids[:limit]
+    rest = _pending_by_category(session, limit - len(first_ids) if limit else None, set(first_ids))
+    return first_ids + rest
+
+
+def _aware(moment):
+    """Las fechas de SQLite vuelven sin zona; se comparan como UTC."""
+    if moment is not None and moment.tzinfo is None:
+        return moment.replace(tzinfo=timezone.utc)
+    return moment
+
+
+def _pending_by_category(session, limit, skip):
+    """El orden de siempre (ver pending_ids), sin los ids de `skip`."""
     priority = _priority_rubros(session)
     first = case((or_(*priority), 0), else_=1) if priority else literal(1)
     retry = case((db.Tender.requirements_status == "pendiente", 0), else_=1)
@@ -414,6 +441,8 @@ def pending_ids(session, limit):
         .where(db.Tender.requirements_status.not_in(RETRY_STATUSES)).group_by(category)).all())
     ordered, groups = [], {}
     for tender_id, cat, group_a, group_b in rows:
+        if tender_id in skip:
+            continue
         groups.setdefault((group_a, group_b), {}).setdefault(cat or "bienes", deque()).append(tender_id)
     for key in sorted(groups):
         queues = groups[key]
@@ -428,18 +457,41 @@ def pending_ids(session, limit):
     return ordered
 
 
-def index_pending(session_factory, limit=None, fetch=None, embed=None, use_ocr=None, progress=None, workers=None):
+def mark_without_bases(session_factory):
+    """Marca de una vez las vigentes por leer que no publican bases, sin usar el cupo de lecturas (04/12/2026).
+
+    Antes ocupaban uno de los 25 lugares por ejecución solo para concluir que no hay nada que leer. Si después
+    se publican las bases, la ingesta las vuelve a dejar en «pendiente» (ingest._sync_documents).
+    """
+    with session_factory.begin() as session:
+        with_bases = select(db.TenderDocument.tender_id).where(db.TenderDocument.is_bases.is_(True),
+                                                               db.TenderDocument.url.is_not(None))
+        ids = list(session.scalars(select(db.Tender.id).where(
+            db.Tender.state == "vigente", db.Tender.requirements_status.in_(RETRY_STATUSES),
+            db.Tender.id.not_in(with_bases))))
+        if ids:
+            session.execute(update(db.Tender).where(db.Tender.id.in_(ids)).values(requirements_status="no_legible"))
+    return len(ids)
+
+
+def index_pending(session_factory, limit=None, fetch=None, embed=None, use_ocr=None, progress=None, workers=None,
+                  wanted=None):
     """Indexa hasta `limit` convocatorias, cada una en su propia transacción. Devuelve el resumen.
 
     progress(número, total, código, estado, segundos): se llama al terminar cada base, para mostrar el avance.
     workers: cuántas a la vez (por defecto config.RAG_WORKERS).
+    wanted: ids que les interesan a las empresas registradas; se leen primero (services/demand.py).
     """
     limit = config.RAG_MAX_BASES_PER_RUN if limit is None else limit
+    without_bases = mark_without_bases(session_factory)
     with session_factory() as session:
-        ids = pending_ids(session, limit)
+        ids = pending_ids(session, limit, wanted)
     summary = _index_ids(session_factory, ids, fetch, embed, use_ocr, progress, workers)
     with session_factory() as session:
         summary["remaining"] = len(pending_ids(session, None))
+    summary["without_bases"] = without_bases
+    summary["wanted"] = sum(1 for i in ids if wanted and i in set(wanted))
+    summary["wanted_total"] = len(wanted or [])
     return summary
 
 
