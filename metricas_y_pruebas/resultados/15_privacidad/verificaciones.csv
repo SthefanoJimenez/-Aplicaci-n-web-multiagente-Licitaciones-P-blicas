@@ -1,0 +1,12 @@
+﻿n,rnf,aspecto,verificacion,esperado,obtenido,cumple
+1,RNF-08,Costo,Veredicto con el costo ingresado (control),HTTP 200 con el veredicto,HTTP 200; con veredicto,True
+2,RNF-08,Control,La página del veredicto muestra el costo ingresado,El costo aparece en la respuesta al usuario,aparece,True
+3,RNF-08,Costo,Cookie de sesión después del veredicto,No contiene el costo,no lo contiene,True
+4,RNF-08,Costo,Base de cuentas completa (todas las tablas),No contiene el costo,no lo contiene,True
+5,RNF-08,Costo,Lo enviado al modelo en el recorrido (veredicto y asistente),No contiene el costo,1 llamada(s) al modelo; no contiene el costo,True
+6,RNF-08,Costo,Lo registrado en LangSmith en el recorrido,No contiene el costo,80 registros; no contiene el costo,True
+7,RNF-08,Control,LangSmith estaba activo (registra el análisis de mercado),Al menos 1 registro con el código del bien,80 registros; código 12771 presente,True
+8,RNF-08,Control,El modelo estaba en el camino (el asistente intentó llamarlo),Al menos 1 intento,1 intento(s),True
+9,RNF-08,PDF,La empresa sube un PDF con un texto marcado (control),Documento guardado,HTTP 302; 1 documento(s),True
+10,RNF-08,PDF,Lo enviado al modelo después de subir el PDF,Ningún archivo PDF ni su texto,3 llamada(s) al modelo; texto del PDF ausente; 0 envío(s) con un PDF,True
+11,RNF-08,PDF,Lo registrado en LangSmith después de subir el PDF,Ni el PDF ni su texto,ausente,True

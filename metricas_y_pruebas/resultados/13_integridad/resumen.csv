@@ -1,0 +1,5 @@
+﻿rnf,aspecto,verificaciones,cumplen,cumple_pct
+RNF-06,CSRF,7,7,100.0
+RNF-06,Inyección SQL,13,13,100.0
+RNF-06,XSS,3,3,100.0
+RNF-06,Total,23,23,100.0

@@ -1,0 +1,17 @@
+﻿n,rnf,aspecto,verificacion,esperado,obtenido,cumple
+1,RNF-05,Línea base,Convocatorias con todos los servicios activos,HTTP 200 y fecha de la última actualización,HTTP 200; muestra la fecha,True
+2,RNF-05,Gemini caído,Clasificar un bien con el modelo,Aviso del fallo (no HTTP 500) y salida sin IA,HTTP 503; ofrece la búsqueda sin IA; 2 intento(s) de llamada al modelo,True
+3,RNF-05,Gemini caído,Búsqueda en el catálogo sin IA,HTTP 200 con candidatos,HTTP 200; 3 candidatos,True
+4,RNF-05,Gemini caído,Consulta al asistente de postulación,Respuesta (no HTTP 500) con texto para el usuario,HTTP 200; estado «answered»; 1 intento(s) de llamada al modelo,True
+5,RNF-05,Gemini caído,Panorama del mercado (no usa el modelo),HTTP 200,HTTP 200,True
+6,RNF-05,API del OECE caída,Ingesta diaria con la fuente sin responder,"Ejecución registrada como fallida, sin borrar datos",estado «fallida»; vigentes 3 antes y 3 después,True
+7,RNF-05,API del OECE caída,Convocatorias después de la falla,"HTTP 200, aviso de la falla y fecha de la última actualización correcta",HTTP 200; aviso sí; fecha sí,True
+8,RNF-05,API del OECE caída,Las convocatorias guardadas se siguen mostrando,Las 3 convocatorias de ejemplo,3 de 3,True
+9,RNF-05,SEACE caído,Descargar las bases de una convocatoria,Aviso del fallo (no HTTP 500),HTTP 502; muestra el aviso,True
+10,RNF-05,Base de convocatorias caída,Listado de convocatorias,HTTP 200 con aviso de que la base no respondió,HTTP 200; avisa,True
+11,RNF-05,Base de convocatorias caída,Estado de la base (JSON),HTTP 503 con el motivo,HTTP 503; motivo «sin_conexion»,True
+12,RNF-05,Base de convocatorias caída,Panorama del mercado (datos históricos),HTTP 200,HTTP 200,True
+13,RNF-05,Base de cuentas caída,Ingresar con una cuenta,"Aviso de servicio no disponible (HTTP 503, no 500)",HTTP 503; avisa,True
+14,RNF-05,Base de cuentas caída,Abrir el perfil con la sesión iniciada,"Aviso de servicio no disponible (HTTP 503, no 500)",HTTP 503,True
+15,RNF-05,Base de cuentas caída,Panorama del mercado sin sesión,HTTP 200,HTTP 200,True
+16,RNF-05,Recuperación,Perfil cuando la base de cuentas vuelve,HTTP 200 con la misma sesión,HTTP 200,True

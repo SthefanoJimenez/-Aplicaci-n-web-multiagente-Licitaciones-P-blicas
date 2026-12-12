@@ -1,0 +1,11 @@
+﻿rnf,descripcion,usuarios,metrica,operador,umbral,medido,estado
+RNF-01,p95 de las páginas que no usan el modelo de 3 s o menos (página más lenta),2,p95_pagina_mas_lenta_ms,<=,3000,6600.0,no cumple
+RNF-01,p95 de las páginas que no usan el modelo de 3 s o menos (página más lenta),10,p95_pagina_mas_lenta_ms,<=,3000,13000.0,no cumple
+RNF-01,p95 de las páginas que no usan el modelo de 3 s o menos (página más lenta),20,p95_pagina_mas_lenta_ms,<=,3000,18651.0,no cumple
+RNF-01,p95 de las páginas que no usan el modelo de 3 s o menos (página más lenta),50,p95_pagina_mas_lenta_ms,<=,3000,47000.0,no cumple
+RNF-01,p95 de todas las páginas que no usan el modelo de 3 s o menos,2,p95_ms,<=,3000,3600.0,no cumple
+RNF-01,p95 de todas las páginas que no usan el modelo de 3 s o menos,10,p95_ms,<=,3000,7200.0,no cumple
+RNF-01,p95 de todas las páginas que no usan el modelo de 3 s o menos,20,p95_ms,<=,3000,14000.0,no cumple
+RNF-01,p95 de todas las páginas que no usan el modelo de 3 s o menos,50,p95_ms,<=,3000,34000.0,no cumple
+RNF-01,p95 de las respuestas del asistente de 15 s o menos,1,asistente_p95_ms,<=,15000,8613.9,cumple
+RNF-02,Al menos 20 usuarios concurrentes con menos de 1 % de errores,20,errores_pct,<,1,0.0,cumple

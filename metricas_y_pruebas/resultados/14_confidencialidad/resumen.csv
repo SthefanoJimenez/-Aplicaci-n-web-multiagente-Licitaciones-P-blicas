@@ -1,0 +1,5 @@
+﻿rnf,aspecto,verificaciones,cumplen,cumple_pct
+RNF-07,Claves en el entorno,3,3,100.0
+RNF-07,Contraseñas,3,3,100.0
+RNF-07,Aislamiento,17,17,100.0
+RNF-07,Total,23,23,100.0

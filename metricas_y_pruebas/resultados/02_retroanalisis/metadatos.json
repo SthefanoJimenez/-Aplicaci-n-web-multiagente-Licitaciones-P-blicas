@@ -1,12 +1,19 @@
 {
-  "script": "cap5_02_retroanalisis.py",
-  "fecha": "2026-12-11T23:48:30-05:00",
-  "commit": "ce0a7c2",
+  "script": "metricas_y_pruebas/scripts/02_retroanalisis.py",
+  "fecha": "2026-12-12T04:55:41-05:00",
+  "commit": "2ba2669",
   "equipo": {
     "sistema": "Darwin 27.2.0",
     "procesador": "arm",
     "nucleos": 8,
     "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
   },
   "entradas": {
     "analisis/datos/procesados/tabla_analitica.csv": "6469316d427d7d7d3c2cf0833aaf53fd7afd254fd264d5d56ac288e4990b45cd"
@@ -14,5 +21,6 @@
   "semilla": 42,
   "remuestreos": 2000,
   "min_precios_2025": 5,
-  "tolerancia_bordes": 1e-09
+  "tolerancia_bordes": 1e-09,
+  "decimales_error": 12
 }

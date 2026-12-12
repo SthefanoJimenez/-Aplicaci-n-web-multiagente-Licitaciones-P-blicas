@@ -1,0 +1,9 @@
+﻿rnf,aspecto,verificaciones,cumplen,cumple_pct
+RNF-05,Línea base,1,1,100.0
+RNF-05,Gemini caído,4,4,100.0
+RNF-05,API del OECE caída,3,3,100.0
+RNF-05,SEACE caído,1,1,100.0
+RNF-05,Base de convocatorias caída,3,3,100.0
+RNF-05,Base de cuentas caída,3,3,100.0
+RNF-05,Recuperación,1,1,100.0
+RNF-05,Total,16,16,100.0

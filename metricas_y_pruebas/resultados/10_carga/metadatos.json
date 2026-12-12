@@ -1,0 +1,52 @@
+{
+  "script": "metricas_y_pruebas/scripts/10_carga.py",
+  "fecha": "2026-12-12T06:24:38-05:00",
+  "commit": "49727de",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
+  },
+  "entradas": {
+    "metricas_y_pruebas/scripts/carga/locustfile.py": "116b9ae20a8a24f1201e0669fa2931e163d4a126a0bd1bf032fb24a2e9eedffa",
+    "metricas_y_pruebas/scripts/carga/umbrales.csv": "f948708943439edb7d1378712733f7bbb88a38b3e4b2cc85f7434adbab283af5"
+  },
+  "host": "https://web-production-95f45836.up.railway.app",
+  "etapas_usuarios": [
+    2,
+    10,
+    20,
+    50
+  ],
+  "duracion_por_etapa": "3m",
+  "semilla": 42,
+  "cuentas_de_prueba": 2,
+  "locust": "locust 2.48.0 from /opt/homebrew/lib/python3.13/site-packages/locust (Python 3.13.16)",
+  "gunicorn": {
+    "procfile": "web: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --preload",
+    "workers": "1",
+    "threads": "4",
+    "timeout": "120"
+  },
+  "asistente": {
+    "asistente_consultas": 20,
+    "asistente_errores_pct": 0.0,
+    "asistente_p50_ms": 7662.5,
+    "asistente_p95_ms": 8613.9,
+    "asistente_max_ms": 8794.2,
+    "asistente_estados": {
+      "answered": 18,
+      "documents": 2
+    }
+  },
+  "pausa_asistente_s": 4,
+  "nota": "Los tiempos se midieron desde el equipo que ejecutó Locust: incluyen la red hasta Railway. RNF-03 (memoria) se evidencia con la captura del panel Metrics de Railway."
+}

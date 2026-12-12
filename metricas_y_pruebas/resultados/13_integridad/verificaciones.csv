@@ -1,0 +1,24 @@
+﻿n,rnf,aspecto,verificacion,esperado,obtenido,cumple
+1,RNF-06,CSRF,POST /registro sin token,Rechazado (HTTP 400) y sin cambios en la base,HTTP 400; sin cambios,True
+2,RNF-06,CSRF,POST /ingresar sin token,Rechazado (HTTP 400) y sin cambios en la base,HTTP 400; sin cambios,True
+3,RNF-06,CSRF,POST /consorcio sin token,Rechazado (HTTP 400) y sin cambios en la base,HTTP 400; sin cambios,True
+4,RNF-06,CSRF,POST /asistente/mensaje sin token,Rechazado (HTTP 400) y sin cambios en la base,HTTP 400; sin cambios,True
+5,RNF-06,CSRF,POST /salir sin token,Rechazado (HTTP 400) y sin cambios en la base,HTTP 400; sin cambios,True
+6,RNF-06,CSRF,POST /consorcio con un token ajeno,Rechazado (HTTP 400),HTTP 400,True
+7,RNF-06,CSRF,La sesión de la víctima sigue activa tras los intentos,Sesión iniciada,sí,True
+8,RNF-06,Inyección SQL,Ingreso con correo y clave «' OR '1'='1' --»,Sin acceso y sin error interno,HTTP 400; sin sesión,True
+9,RNF-06,Inyección SQL,Ingreso con correo y clave «admin@prueba.test' --»,Sin acceso y sin error interno,HTTP 400; sin sesión,True
+10,RNF-06,Inyección SQL,"Ingreso con correo y clave «' UNION SELECT email, password_hash FROM usuarios --»",Sin acceso y sin error interno,HTTP 400; sin sesión,True
+11,RNF-06,Inyección SQL,Ingreso con correo y clave «'; DROP TABLE usuarios; --»,Sin acceso y sin error interno,HTTP 400; sin sesión,True
+12,RNF-06,Inyección SQL,Ingreso con el correo real y clave «' OR '1'='1»,Sin acceso,HTTP 400; sin sesión,True
+13,RNF-06,Inyección SQL,Registro con nombre de empresa «Robert'); DROP TABLE usuarios;--»,Se guarda como texto y la tabla de usuarios sigue intacta,guardado igual; usuarios 1 -> 2,True
+14,RNF-06,Inyección SQL,"GET /convocatorias con {'q': ""' OR 1=1; DROP TABLE convocatorias; --""}",Sin error interno y sin listar todo,HTTP 200; convocatorias listadas: 0,True
+15,RNF-06,Inyección SQL,"GET /convocatorias con {'departamento': ""' OR '1'='1""}",Sin error interno y sin listar todo,HTTP 200; convocatorias listadas: 0,True
+16,RNF-06,Inyección SQL,"GET /convocatorias con {'metodo': ""' OR '1'='1' --""}",Sin error interno y sin listar todo,HTTP 200; convocatorias listadas: 0,True
+17,RNF-06,Inyección SQL,"GET /panorama con {'bien': ""' OR 1=1 --"", 'lugar': ""' OR '1'='1""}",Sin error interno y sin listar todo,HTTP 200; convocatorias listadas: 0,True
+18,RNF-06,Inyección SQL,"GET /rubros con {'q': ""' UNION SELECT * FROM usuarios --""}",Sin error interno y sin listar todo,HTTP 200; convocatorias listadas: 0,True
+19,RNF-06,Inyección SQL,Ficha con código «' OR '1'='1» en la URL,No encontrada (sin error interno),HTTP 404,True
+20,RNF-06,Inyección SQL,Tablas intactas después de los intentos,Mismas convocatorias y la tabla de usuarios existe,convocatorias 3 -> 3; usuarios 2,True
+21,RNF-06,XSS,Nombre de empresa con «<script>» en el perfil,"Se muestra escapado, no como código",escapado,True
+22,RNF-06,XSS,Búsqueda de convocatorias con «<script>»,"Se muestra escapado, no como código",escapado,True
+23,RNF-06,XSS,Mensaje al asistente con «<img onerror>»,La respuesta no devuelve la etiqueta ejecutable,HTTP 200; sin etiqueta,True

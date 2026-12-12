@@ -1,0 +1,5 @@
+rnf,descripcion,metrica,operador,valor,usuarios
+RNF-01,p95 de las páginas que no usan el modelo de 3 s o menos (página más lenta),p95_pagina_mas_lenta_ms,<=,3000,
+RNF-01,p95 de todas las páginas que no usan el modelo de 3 s o menos,p95_ms,<=,3000,
+RNF-01,p95 de las respuestas del asistente de 15 s o menos,asistente_p95_ms,<=,15000,
+RNF-02,Al menos 20 usuarios concurrentes con menos de 1 % de errores,errores_pct,<,1,20

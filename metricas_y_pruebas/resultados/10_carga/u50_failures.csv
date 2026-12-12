@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,/confirmar,CatchResponseError('HTTP 502 en https://web-production-95f45836.up.railway.app/confirmar'),1,2026-12-12T11:18:07Z,2026-12-12T11:18:07Z

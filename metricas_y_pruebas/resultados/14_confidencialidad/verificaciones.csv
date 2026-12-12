@@ -1,0 +1,24 @@
+﻿n,rnf,aspecto,verificacion,esperado,obtenido,cumple
+1,RNF-07,Claves en el entorno,Archivos versionados en git revisados (494),"Ninguna clave real de Gemini, LangSmith ni URL de base con contraseña",0 hallazgos,True
+2,RNF-07,Claves en el entorno,Archivo .env fuera del repositorio,Ningún .env versionado (solo .env.example),0 .env versionados,True
+3,RNF-07,Claves en el entorno,config.py lee las claves de variables de entorno,Las 4 claves desde os.environ,"4 de 4: GEMINI_API_KEY, SECRET_KEY, DATABASE_URL, ACCOUNTS_DATABASE_URL",True
+4,RNF-07,Contraseñas,La contraseña no se guarda en texto plano,La base no contiene la contraseña,no aparece,True
+5,RNF-07,Contraseñas,Algoritmo del hash,scrypt,scrypt:32768:8:1,True
+6,RNF-07,Contraseñas,Hash con sal: dos cuentas con la misma contraseña,Hashes distintos,distintos,True
+7,RNF-07,Aislamiento,La empresa A sube un documento,Documento guardado,HTTP 302; id 1,True
+8,RNF-07,Aislamiento,La empresa A descarga su documento,HTTP 200 (control),HTTP 200,True
+9,RNF-07,Aislamiento,La empresa B pide GET /documentos/1/archivo,No encontrado (HTTP 404),HTTP 404,True
+10,RNF-07,Aislamiento,La empresa B pide GET /documentos/1/editar,No encontrado (HTTP 404),HTTP 404,True
+11,RNF-07,Aislamiento,La empresa B pide POST /documentos/1/eliminar,No encontrado (HTTP 404),HTTP 404,True
+12,RNF-07,Aislamiento,El documento de A sigue tras el intento de borrado de B,1 documento,1,True
+13,RNF-07,Aislamiento,Lista de documentos de la empresa B,No muestra el documento de A,no lo muestra,True
+14,RNF-07,Aislamiento,La empresa A crea un consorcio,Consorcio creado,HTTP 302; id 1,True
+15,RNF-07,Aislamiento,La empresa B abre /consorcio/1,No encontrado (HTTP 404),HTTP 404,True
+16,RNF-07,Aislamiento,La empresa B intenta eliminar el consorcio de A,No encontrado y el consorcio sigue,HTTP 404; consorcios de A: 1,True
+17,RNF-07,Aislamiento,Página de consorcios de la empresa B,No muestra el consorcio de A,no lo muestra,True
+18,RNF-07,Aislamiento,Perfil de la empresa B,Muestra B y no A,B sí; A no,True
+19,RNF-07,Aislamiento,Visitante sin sesión pide /perfil,Redirige al ingreso (HTTP 302),HTTP 302 -> /ingresar?next=/perfil,True
+20,RNF-07,Aislamiento,Visitante sin sesión pide /documentos,Redirige al ingreso (HTTP 302),HTTP 302 -> /ingresar?next=/documentos,True
+21,RNF-07,Aislamiento,Visitante sin sesión pide /documentos/1/archivo,Redirige al ingreso (HTTP 302),HTTP 302 -> /ingresar?next=/documentos/1/archivo,True
+22,RNF-07,Aislamiento,Visitante sin sesión pide /consorcio,Redirige al ingreso (HTTP 302),HTTP 302 -> /ingresar?next=/consorcio,True
+23,RNF-07,Aislamiento,Visitante sin sesión pide /consorcio/1,Redirige al ingreso (HTTP 302),HTTP 302 -> /ingresar?next=/consorcio/1,True

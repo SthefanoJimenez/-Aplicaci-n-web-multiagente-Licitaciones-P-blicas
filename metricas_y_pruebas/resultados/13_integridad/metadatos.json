@@ -1,0 +1,23 @@
+{
+  "script": "metricas_y_pruebas/scripts/13_integridad.py",
+  "fecha": "2026-12-12T07:20:30-05:00",
+  "commit": "49727de",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
+  },
+  "entradas": {},
+  "rnf": "RNF-06",
+  "requisito": "Resiste inyección SQL y XSS; los formularios exigen token CSRF",
+  "verificaciones": 23,
+  "cumplen": 23
+}

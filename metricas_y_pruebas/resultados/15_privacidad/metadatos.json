@@ -1,0 +1,25 @@
+{
+  "script": "metricas_y_pruebas/scripts/15_privacidad.py",
+  "fecha": "2026-12-12T07:21:31-05:00",
+  "commit": "49727de",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
+  },
+  "entradas": {},
+  "rnf": "RNF-08",
+  "requisito": "El costo no se guarda ni sale al modelo o a LangSmith; los PDF no se envían al modelo",
+  "verificaciones": 11,
+  "cumplen": 11,
+  "costo_buscado": "28.4371",
+  "texto_marcado_en_el_pdf": "MARCADOR-PRIVADO-7731"
+}

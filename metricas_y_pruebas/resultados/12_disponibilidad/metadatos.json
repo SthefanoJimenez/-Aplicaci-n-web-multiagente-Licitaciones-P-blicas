@@ -1,0 +1,24 @@
+{
+  "script": "metricas_y_pruebas/scripts/12_disponibilidad.py",
+  "fecha": "2026-12-12T07:18:01-05:00",
+  "commit": "49727de",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
+  },
+  "entradas": {},
+  "rnf": "RNF-05",
+  "requisito": "La aplicación sigue respondiendo y avisa si Gemini, el OECE, el SEACE o la base fallan",
+  "verificaciones": 16,
+  "cumplen": 16,
+  "fecha_prueba": "2026-12-12T12:18:01+00:00"
+}
