@@ -1,0 +1,255 @@
+{
+  "tipo": "e2e",
+  "titulo": "Pruebas end-to-end",
+  "metodo_general": "Recorridos completos del usuario por la aplicación, con los servicios reales del .env.",
+  "fecha": "2026-12-05 03:33",
+  "entorno": {
+    "sistema": "Darwin 27.2.0 (arm64)",
+    "python": "3.13.16",
+    "commit": "0bb2a37",
+    "modelo_texto": "gemini-3.1-flash-lite",
+    "modelo_vectores": "gemini-embedding-001",
+    "gemini_configurado": "sí",
+    "base_convocatorias": "Neon (PostgreSQL)",
+    "base_cuentas_de_prueba": "SQLite temporal (se borra al terminar)",
+    "langsmith": "activo",
+    "ocr": "tesseract"
+  },
+  "casos": [
+    {
+      "id": "E2E-01",
+      "nombre": "Evaluar la rentabilidad de un bien",
+      "caso_uso": "UC-11, UC-12, UC-13",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Recorrido completo del usuario (escenarios por tipo de bien)",
+      "entorno": "Aplicación local con el .env; cuenta de prueba temporal.",
+      "parametros": [
+        "Descripción del bien",
+        "Código elegido",
+        "Costo unitario (la mediana del mercado)"
+      ],
+      "modulos": [
+        "app.py",
+        "orchestrator.py",
+        "agents/*",
+        "rules.py",
+        "Gemini",
+        "data/awards.csv"
+      ],
+      "dependencias": "",
+      "procedimiento": "Ingresar → Evaluar mi producto → describir → elegir el código → ver el mercado → ingresar el costo → ver el veredicto.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Escenario 1: «cemento portland tipo I bolsa de 42.5 kg»",
+          "dato": "",
+          "esperado": "Llega a una pantalla final sin error: veredicto, mercado sin veredicto o sin evidencia",
+          "obtenido": "pantalla final «veredicto» · código 12771 · 9.1 s · evaluar:200 describir:200 confirmar:302 mercado:200 costo:200 veredicto:200",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Escenario 2: «malla de alambre galvanizado para cerco»",
+          "dato": "",
+          "esperado": "Llega a una pantalla final sin error: veredicto, mercado sin veredicto o sin evidencia",
+          "obtenido": "pantalla final «veredicto» · código 1414 · 4.0 s · evaluar:200 describir:200 confirmar:302 mercado:200 costo:200 veredicto:200",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Escenario 3: «guantes de nitrilo descartables talla M»",
+          "dato": "",
+          "esperado": "Llega a una pantalla final sin error: veredicto, mercado sin veredicto o sin evidencia",
+          "obtenido": "pantalla final «veredicto» · código 388621 · 2.6 s · evaluar:200 describir:200 confirmar:302 mercado:200 costo:200 veredicto:200",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/E2E-01_1_mercado.html",
+        "evidencias/E2E-01_1_final.html",
+        "evidencias/E2E-01_2_mercado.html",
+        "evidencias/E2E-01_2_final.html",
+        "evidencias/E2E-01_3_mercado.html",
+        "evidencias/E2E-01_3_final.html"
+      ],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 17.7,
+      "error": null
+    },
+    {
+      "id": "E2E-02",
+      "nombre": "Preparar la empresa y consultar a qué convocatorias postular",
+      "caso_uso": "UC-06, UC-07, UC-08, UC-18, UC-02, UC-03, UC-14, UC-15",
+      "area": "Cuenta y empresa / Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Recorrido completo del usuario (camino principal)",
+      "entorno": "Aplicación local con el .env; cuenta temporal; convocatoria vigente real.",
+      "parametros": [
+        "Datos de registro",
+        "Perfil de la empresa",
+        "Constancia del RNP (PDF)",
+        "Contrato de experiencia",
+        "Pregunta al asistente"
+      ],
+      "modulos": [
+        "auth.py",
+        "documents.py",
+        "experience_views.py",
+        "app.py",
+        "services/eligibility.py",
+        "services/assistant.py",
+        "Gemini",
+        "Base de convocatorias"
+      ],
+      "dependencias": "",
+      "procedimiento": "Registrarse → completar Mi empresa → subir el RNP → registrar un contrato → ver convocatorias → abrir la ficha → preguntar al asistente.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Registrarse",
+          "dato": "",
+          "esperado": "Cuenta creada y sesión iniciada (302 a /perfil)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Completar Mi empresa",
+          "dato": "",
+          "esperado": "Perfil guardado (302)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Subir la constancia del RNP",
+          "dato": "",
+          "esperado": "Documento guardado (302)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Registrar un contrato de experiencia",
+          "dato": "",
+          "esperado": "Contrato agregado (302)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Ver «Solo a las que puedo postular»",
+          "dato": "",
+          "esperado": "Lista con semáforo (200)",
+          "obtenido": "HTTP 200 · ¿incluye 1271726? sí",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Abrir la ficha de la convocatoria",
+          "dato": "",
+          "esperado": "Ficha con etapa, requisitos y semáforo (200)",
+          "obtenido": "HTTP 200",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "Preguntar al asistente «¿A qué convocatorias puedo postular?»",
+          "dato": "",
+          "esperado": "Respuesta con convocatorias y su semáforo",
+          "obtenido": "HTTP 200 · estado answered · 13.1 s",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/E2E-02_perfil.html",
+        "evidencias/E2E-02_documentos.html",
+        "evidencias/E2E-02_experiencia.html",
+        "evidencias/E2E-02_convocatorias.html",
+        "evidencias/E2E-02_ficha.html",
+        "evidencias/E2E-02_asistente.html"
+      ],
+      "notas": [
+        "Convocatoria de referencia: 1271726 · CONTRATACION DEL SERVICIO DE CONSULTORIA DE OBRA PARA LA SUPERVISION DE LA EJECUCION DE LA"
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 38.2,
+      "error": null
+    },
+    {
+      "id": "E2E-03",
+      "nombre": "Visitante: panorama, convocatorias, ficha y bases",
+      "caso_uso": "UC-01, UC-02, UC-03, UC-04",
+      "area": "Convocatorias / Mercado",
+      "rol": "Visitante",
+      "metodo": "Recorrido completo sin iniciar sesión",
+      "entorno": "Aplicación local con el .env.",
+      "parametros": [],
+      "modulos": [
+        "app.py",
+        "services/tenders.py",
+        "services/analytics.py",
+        "services/bases_download.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "Inicio → Panorama del mercado → Convocatorias vigentes → ficha → descargar bases.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Abrir /",
+          "dato": "",
+          "esperado": "HTTP 200",
+          "obtenido": "HTTP 200 · 0.1 s",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Abrir /panorama",
+          "dato": "",
+          "esperado": "HTTP 200",
+          "obtenido": "HTTP 200 · 0.1 s",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Abrir /convocatorias",
+          "dato": "",
+          "esperado": "HTTP 200",
+          "obtenido": "HTTP 200 · 15.0 s",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Abrir la ficha de 1271726",
+          "dato": "",
+          "esperado": "HTTP 200 con etapa y requisitos",
+          "obtenido": "HTTP 200",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Descargar las bases",
+          "dato": "",
+          "esperado": "Archivo con su extensión real (200) o aviso claro si el SEACE no responde",
+          "obtenido": "HTTP 200 · attachment; filename=\"bases_1271726.pdf\"",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/E2E-03_inicio.html",
+        "evidencias/E2E-03_panorama.html",
+        "evidencias/E2E-03_convocatorias.html",
+        "evidencias/E2E-03_ficha.html"
+      ],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 20.3,
+      "error": null
+    }
+  ]
+}

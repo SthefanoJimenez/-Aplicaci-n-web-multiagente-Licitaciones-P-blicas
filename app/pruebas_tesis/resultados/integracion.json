@@ -1,0 +1,524 @@
+{
+  "tipo": "integracion",
+  "titulo": "Pruebas de integración",
+  "metodo_general": "Los módulos se ejecutan juntos y con los servicios reales del .env (Neon en solo lectura).",
+  "fecha": "2026-12-05 03:31",
+  "entorno": {
+    "sistema": "Darwin 27.2.0 (arm64)",
+    "python": "3.13.16",
+    "commit": "0bb2a37",
+    "modelo_texto": "gemini-3.1-flash-lite",
+    "modelo_vectores": "gemini-embedding-001",
+    "gemini_configurado": "sí",
+    "base_convocatorias": "Neon (PostgreSQL)",
+    "base_cuentas_de_prueba": "SQLite temporal (se borra al terminar)",
+    "langsmith": "activo",
+    "ocr": "tesseract"
+  },
+  "casos": [
+    {
+      "id": "PI-01",
+      "nombre": "Conexión a la base de convocatorias en solo lectura",
+      "caso_uso": "UC-02, UC-16",
+      "area": "Convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración aplicación ↔ base de datos (PostgreSQL/Neon)",
+      "entorno": "DATABASE_URL del .env; escritura bloqueada por el script.",
+      "parametros": [],
+      "modulos": [
+        "services/db.py",
+        "services/tenders.py",
+        "SQLAlchemy"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Contar convocatorias vigentes",
+          "dato": "",
+          "esperado": "Responde con un número mayor que cero",
+          "obtenido": "3428 vigentes en 700 ms",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Agrupar por estado de lectura de bases",
+          "dato": "",
+          "esperado": "Devuelve los estados (extraido, pendiente, …)",
+          "obtenido": "pendiente: 3247, extraido: 170, seccion_no_encontrada: 10, error: 1",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Intentar escribir (UPDATE que no cambia nada)",
+          "dato": "",
+          "esperado": "El script lo bloquea: la base queda intacta",
+          "obtenido": "RuntimeError: bloqueada",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 6.6,
+      "error": null
+    },
+    {
+      "id": "PI-02",
+      "nombre": "Google Gemini: generación de JSON",
+      "caso_uso": "",
+      "area": "Servicios externos",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración aplicación ↔ API de Gemini",
+      "entorno": "Modelo gemini-3.1-flash-lite.",
+      "parametros": [],
+      "modulos": [
+        "services/llm.py (generate_json)"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Pedir un JSON fijo",
+          "dato": "",
+          "esperado": "Devuelve {ok: true}",
+          "obtenido": "{'ok': True, 'palabra': 'licitación'} en 1.8 s",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 1.8,
+      "error": null
+    },
+    {
+      "id": "PI-03",
+      "nombre": "Google Gemini: vectores (embeddings)",
+      "caso_uso": "",
+      "area": "Servicios externos",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración aplicación ↔ API de Gemini",
+      "entorno": "Modelo gemini-embedding-001, dimensión esperada 768.",
+      "parametros": [],
+      "modulos": [
+        "services/llm.py (embed_texts)"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Vectores de 3 textos",
+          "dato": "",
+          "esperado": "Dimensión 768",
+          "obtenido": "dimensión {768}",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "«garantía» frente a «carta fianza» y a «pollos»",
+          "dato": "",
+          "esperado": "Más parecido a «carta fianza»",
+          "obtenido": "carta fianza 0.915 · pollos 0.675",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 1.0,
+      "error": null
+    },
+    {
+      "id": "PI-04",
+      "nombre": "Orquestador, tramo 1: identificar el bien",
+      "caso_uso": "UC-12",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración LangGraph ↔ agente clasificador ↔ Gemini ↔ catálogo CUBSO",
+      "entorno": "Descripciones reales; Gemini real.",
+      "parametros": [],
+      "modulos": [
+        "orchestrator.py",
+        "agents/classifier.py",
+        "services/llm.py",
+        "data/catalog.csv"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "«cemento portland tipo I bolsa de 42.5 kg»",
+          "dato": "",
+          "esperado": "Resultado «candidatos» con 1 a 3 códigos que existen en el catálogo",
+          "obtenido": "candidates · [12771]",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "«fierro corrugado de media pulgada»",
+          "dato": "",
+          "esperado": "Resultado «candidatos» con 1 a 3 códigos que existen en el catálogo",
+          "obtenido": "candidates · [130023]",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 3.6,
+      "error": null
+    },
+    {
+      "id": "PI-05",
+      "nombre": "Orquestador, tramo 2: analizar el mercado",
+      "caso_uso": "UC-13",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración LangGraph ↔ agente analista ↔ datos históricos (CSV)",
+      "entorno": "Datos históricos de adjudicaciones del repositorio; sin Gemini.",
+      "parametros": [],
+      "modulos": [
+        "orchestrator.py",
+        "agents/market_analyst.py",
+        "rules.py",
+        "data/awards.csv"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Cemento portland tipo I (12771)",
+          "dato": "",
+          "esperado": "Rango con veredicto posible (10 o más adjudicaciones)",
+          "obtenido": "range_with_evidence · 1669 adjudicaciones",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Malla de alambre galvanizada (315597)",
+          "dato": "",
+          "esperado": "Rango solo como referencia (5 a 9)",
+          "obtenido": "range_for_reference · 7 adjudicaciones",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [
+        "El catálogo solo incluye bienes con 5 o más adjudicaciones; el camino «sin evidencia» del tramo 2 se prueba en caja blanca (CB-03)."
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.2,
+      "error": null
+    },
+    {
+      "id": "PI-06",
+      "nombre": "Web + cuentas + motor de elegibilidad + base de convocatorias",
+      "caso_uso": "UC-07, UC-08, UC-14, UC-18",
+      "area": "Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración Flask ↔ base de cuentas ↔ motor de elegibilidad ↔ base de convocatorias",
+      "entorno": "Empresa de prueba en SQLite temporal; convocatoria vigente real (solo lectura).",
+      "parametros": [],
+      "modulos": [
+        "auth.py",
+        "documents.py",
+        "experience_views.py",
+        "app.py (ficha)",
+        "services/eligibility.py",
+        "services/experience.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Registrar la cuenta",
+          "dato": "",
+          "esperado": "HTTP 302 a /perfil",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Guardar el perfil de la empresa",
+          "dato": "",
+          "esperado": "HTTP 302 y perfil guardado",
+          "obtenido": "HTTP 302 · RUC guardado: 20123456789",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Subir la constancia del RNP",
+          "dato": "",
+          "esperado": "HTTP 302 y un documento guardado",
+          "obtenido": "HTTP 302 · documentos: 1",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Registrar un contrato parecido a la convocatoria",
+          "dato": "",
+          "esperado": "HTTP 302 y un contrato registrado",
+          "obtenido": "HTTP 302 · contratos: 1",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Abrir la ficha de la convocatoria con la sesión iniciada",
+          "dato": "",
+          "esperado": "HTTP 200 con el semáforo de la empresa",
+          "obtenido": "HTTP 200 · semáforo: Cumple por sí sola",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Evaluar la elegibilidad con el motor",
+          "dato": "",
+          "esperado": "Un color y un control por requisito; la experiencia registrada se usa en la comparación",
+          "obtenido": "color verde · 7 controles · experiencia: Se parece a 1 de sus contratos de servicios: «CONTRATACION DEL SERVICIO DE CONSULTORIA DE OBRA PARA LA SUPERVISION DE LA",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/PI-06_ficha.html"
+      ],
+      "notas": [
+        "Convocatoria usada: 1271726 · CONTRATACION DEL SERVICIO DE CONSULTORIA DE OBRA PARA LA SUPERVISION DE LA EJECUCION DE LA IOARR: RE · requisitos: extraido"
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 9.0,
+      "error": null
+    },
+    {
+      "id": "PI-07",
+      "nombre": "Asistente de postulación completo",
+      "caso_uso": "UC-15",
+      "area": "Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración LangGraph ↔ motor de elegibilidad ↔ base de convocatorias ↔ Gemini",
+      "entorno": "Empresa de prueba en SQLite temporal con el rubro de una convocatoria real.",
+      "parametros": [],
+      "modulos": [
+        "services/assistant.py",
+        "services/eligibility.py",
+        "services/tenders.py",
+        "Gemini"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Preguntar «¿A qué convocatorias puedo postular?»",
+          "dato": "",
+          "esperado": "Responde con convocatorias y su semáforo",
+          "obtenido": "estado answered · 8 convocatorias · 13.1 s",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Comprobar en la base cada convocatoria citada",
+          "dato": "",
+          "esperado": "Todas existen (ninguna inventada)",
+          "obtenido": "8 de 8 existen",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Redacción con Gemini",
+          "dato": "",
+          "esperado": "Gemini responde y su redacción se acepta, o se usa el texto determinista",
+          "obtenido": "llamadas: ['ok'] · redacción aceptada: sí",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 20.3,
+      "error": null
+    },
+    {
+      "id": "PI-08",
+      "nombre": "API de Contrataciones Abiertas (OECE)",
+      "caso_uso": "UC-16",
+      "area": "Actualización de convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración ingesta ↔ API OCDS",
+      "entorno": "Cliente identificado como «Mozilla/5.0 (Macintosh; Intel Mac OS X 1»; solo encabezados.",
+      "parametros": [],
+      "modulos": [
+        "services/ocds_source.py (diagnose)"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Consultar listado /files (página 1)",
+          "dato": "",
+          "esperado": "HTTP 200",
+          "obtenido": "200 · application/json",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Consultar archivo 2026-12 (figura en /files)",
+          "dato": "",
+          "esperado": "HTTP 200 (o 404 si el mes aún no se publica)",
+          "obtenido": "200 · application/zip",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Consultar archivo 2026-11 (figura en /files)",
+          "dato": "",
+          "esperado": "HTTP 200 (o 404 si el mes aún no se publica)",
+          "obtenido": "200 · application/zip",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 3.5,
+      "error": null
+    },
+    {
+      "id": "PI-09",
+      "nombre": "Descarga de bases desde el SEACE",
+      "caso_uso": "UC-04",
+      "area": "Convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración aplicación ↔ SEACE",
+      "entorno": "Bases de una convocatoria vigente real; se leen solo los primeros bytes.",
+      "parametros": [],
+      "modulos": [
+        "services/bases_download.py",
+        "app.py (/bases)"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Descargar las bases de 1271726",
+          "dato": "",
+          "esperado": "Un archivo reconocible (PDF, Word o comprimido)",
+          "obtenido": "formato pdf · 262144 bytes iniciales en 2.9 s",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Descargar por la aplicación (/convocatorias/<código>/bases)",
+          "dato": "",
+          "esperado": "HTTP 200 con el nombre y la extensión real del archivo",
+          "obtenido": "HTTP 200 · attachment; filename=\"bases_1271726.pdf\"",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 6.2,
+      "error": null
+    },
+    {
+      "id": "PI-10",
+      "nombre": "Lectura de bases: descarga, texto, sección, vectores y análisis",
+      "caso_uso": "UC-17",
+      "area": "Actualización de convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración lector de bases ↔ OCR ↔ Gemini (vectores y análisis), sin guardar",
+      "entorno": "Bases reales de una convocatoria vigente; nada se guarda en la base.",
+      "parametros": [],
+      "modulos": [
+        "services/rag.py (prepare_bases)",
+        "services/bases_reader.py",
+        "services/bases_facts.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Leer las bases y ubicar la sección de requisitos",
+          "dato": "",
+          "esperado": "Estado «extraido» con la sección y su página",
+          "obtenido": "estado extraido · 12000 caracteres · documento bases.pdf · fuente ocr",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Dividir en fragmentos y generar vectores",
+          "dato": "",
+          "esperado": "Un vector por fragmento",
+          "obtenido": "15 fragmentos · 15 vectores",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Analizar los requisitos con Gemini y verificar las cifras",
+          "dato": "",
+          "esperado": "Requisitos en JSON; solo se conservan cifras escritas en las bases",
+          "obtenido": "4 requisitos · 1 con monto mínimo verificado",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [
+        "Convocatoria 1271726 · 44.7 s en total"
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 46.0,
+      "error": null
+    },
+    {
+      "id": "PI-11",
+      "nombre": "Trazas en LangSmith",
+      "caso_uso": "",
+      "area": "Servicios externos",
+      "rol": "Representante de la pyme",
+      "metodo": "Integración aplicación ↔ LangSmith",
+      "entorno": "Proyecto de LangSmith del .env.",
+      "parametros": [],
+      "modulos": [
+        "langsmith (decoradores @traceable)"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Buscar trazas de los últimos 30 minutos en el proyecto «licitafacil»",
+          "dato": "",
+          "esperado": "Aparecen las trazas del clasificador y del analista de esta ejecución",
+          "obtenido": "20 trazas: Analyze the market, Assistant: Tender Qualification, Compute competition, Compute price range, Describe market, Filter awards, Gemini, Gemini embeddin",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 8.7,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "script": "cap5_06_congelar_respuestas.py",
+  "fecha": "2026-12-12T02:27:38-05:00",
+  "commit": "ce0a7c2",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "entradas": {
+    "analisis/fidelidad/casos.csv": "58fe0803d8cafc3c4de5946559f590767263465fc9acf95d5e82df2cfecd920c",
+    "analisis/salidas/cap5/06_respuestas_congeladas.jsonl": "360fe3c1394744b275ce0120d2e1ecee7b074a48a114924ee8d26e1932bbf26d"
+  },
+  "modelo": "gemini-3.1-flash-lite",
+  "casos": 30,
+  "llamadas": 21
+}

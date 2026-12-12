@@ -1,0 +1,41 @@
+{
+  "script": "cap5_05_lectura_bases.py",
+  "fecha": "2026-12-11T23:30:50-05:00",
+  "commit": "ce0a7c2",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "entradas": {
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1247208.pdf": "1b6e17f1566418608dd8436947c37a6af6562fcd1b1259a8dadb5390a026aea9",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1248982.rar": "1351893d4e486999404c04ce1549d5fa68e4b927ba763b2576f07a1cdb266c7b",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1250704.pdf": "52b2060c8a7ef7dac1cb79965f9af6771a253ff8b4fb96eab627848bf0c42f49",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1252020.pdf": "1be20ec88ef1b0290c31b17c7b77b15d3052bf3a6ed3d19a709efc3e15e443a7",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1254606.pdf": "3e868b67bf644b112c5bc35c26d73ea6b517a062e16f8f70ee91ab349cc0ef2a",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1254843.zip": "5e417721c0a52b9434e59b52bd717428c3eff3358baccd8c12f18c10ab819666",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1255636.zip": "e64857e68532069b7b268e10606939f718049bc72072e0d003d248a9afa1d2d2",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1255657.zip": "8a0299064ebf8ab97faf1db652b36de9626fc744de8003cdbc79d5c71f21a204",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1255745.pdf": "783d625cef665f3276c80717ad3d017348728b0de9c9ca1491864d91313289a4",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256598.pdf": "47ac70a97f4ae6e3152681a260b62277e73af12009ce9d9578ab452390f63b10",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256729.pdf": "406b5787ab00028d254a3f62b05737184dde19118fe6952552896b840ea17684",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256883.docx": "f7d257f05171ea9392babed7479ac955a6b2f08e4096ca5acdbe44540e0428db",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256947.pdf": "aac140495db2eb398d9fa5dc4737d72f14c220b8427d0eccae09db7bd4a98d85",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256984.zip": "1fb45593f93502c114924d56df1d5bd6bf52cf1836f53010afdda2babd7adca4",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256996.pdf": "15a202d5994b2b8345d6a409059e8954516b44ab4a6e53030dd3ad5a206ec1fe",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1256998.pdf": "7df314346c90a78a19f7efbc12e4baa72b4bfe62e19b97ab61e945fb59d1657e",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1257008.pdf": "e4126cff9b83929f20d6b8654b3cc3a68e08c5ec7a64d207b47c983c47a65e58",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1257063.pdf": "fcee4bd0ef4b33cab655c12de9b7a6b9c03864542ac1882b80c0704516af7103",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1257132.pdf": "046fb9f2d3ec7744f46e0a4d7afecfc9151320c8968ba40bbb0f0a07bf476131",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1257163.pdf": "7a0f4908d1e57bacba221be48af25d18b1239cae4243662606285ad97828ce03",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1257868.pdf": "07215fc365cf79099623b3d8f64cd527d3ded0fbb22aecb555a95ef2eee69536",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1258127.zip": "8420b961088df29479b01dc84b215c950f13fb08ddec6beb275219ebd68f03ef",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-1258420.pdf": "f18894903cfb6e77a6645d574e889105520fabd60065ca0f98237a80488fc3be",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-2026-10046-13.pdf": "cf6c0e36cea80db69ffe22671e083ca53e47c1b878dc8b0a2c9630156335bb61",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-2026-1209-31.pdf": "eb6c12282d3f3aa11bd1e60a551f13bad056a19ee0d4a6f8088c0b2e8909e476",
+    "analisis/salidas/sp005/bases/ocds-dgv273-seacev3-2026-1894-9.pdf": "5d73d8d470cb391d99161e0007879991a7aed54f230b50d3b47e4181e4bdc3f2"
+  },
+  "ocr": "tesseract",
+  "caracteres_por_token": 4
+}

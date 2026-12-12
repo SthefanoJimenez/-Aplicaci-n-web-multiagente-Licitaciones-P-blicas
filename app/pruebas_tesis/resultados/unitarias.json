@@ -1,0 +1,679 @@
+{
+  "tipo": "unitarias",
+  "titulo": "Pruebas unitarias",
+  "metodo_general": "Cada función se prueba aislada, con entradas preparadas y resultado esperado conocido.",
+  "fecha": "2026-12-05 03:29",
+  "entorno": {
+    "sistema": "Darwin 27.2.0 (arm64)",
+    "python": "3.13.16",
+    "commit": "0bb2a37",
+    "modelo_texto": "gemini-3.1-flash-lite",
+    "modelo_vectores": "gemini-embedding-001",
+    "gemini_configurado": "sí",
+    "base_convocatorias": "Neon (PostgreSQL)",
+    "base_cuentas_de_prueba": "SQLite temporal (se borra al terminar)",
+    "langsmith": "activo",
+    "ocr": "tesseract"
+  },
+  "casos": [
+    {
+      "id": "PU-01",
+      "nombre": "Lectura del costo unitario (evaluator.parse_cost)",
+      "caso_uso": "UC-11",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria con datos tabulados",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "agents/evaluator.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "«30.5»",
+          "dato": "",
+          "esperado": "30.5",
+          "obtenido": "30.5",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "«30,50»",
+          "dato": "",
+          "esperado": "30.5",
+          "obtenido": "30.5",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "«12,503»",
+          "dato": "",
+          "esperado": "12.503",
+          "obtenido": "12.503",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "«1,234.50»",
+          "dato": "",
+          "esperado": "1234.5",
+          "obtenido": "1234.5",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "«S/ 28.10»",
+          "dato": "",
+          "esperado": "28.1",
+          "obtenido": "28.1",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "« 7 »",
+          "dato": "",
+          "esperado": "7.0",
+          "obtenido": "7.0",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "«»",
+          "dato": "",
+          "esperado": "Lanza InvalidCost con un mensaje para el usuario",
+          "obtenido": "InvalidCost: Escriba su costo por unidad para compararlo con el mercado.",
+          "estado": "PASE"
+        },
+        {
+          "n": 8,
+          "entrada": "«abc»",
+          "dato": "",
+          "esperado": "Lanza InvalidCost con un mensaje para el usuario",
+          "obtenido": "InvalidCost: Escriba solo el número, por ejemplo 28.50.",
+          "estado": "PASE"
+        },
+        {
+          "n": 9,
+          "entrada": "«0»",
+          "dato": "",
+          "esperado": "Lanza InvalidCost con un mensaje para el usuario",
+          "obtenido": "InvalidCost: El costo debe ser un número mayor que cero.",
+          "estado": "PASE"
+        },
+        {
+          "n": 10,
+          "entrada": "«-5»",
+          "dato": "",
+          "esperado": "Lanza InvalidCost con un mensaje para el usuario",
+          "obtenido": "InvalidCost: El costo debe ser un número mayor que cero.",
+          "estado": "PASE"
+        },
+        {
+          "n": 11,
+          "entrada": "«1e12»",
+          "dato": "",
+          "esperado": "Lanza InvalidCost con un mensaje para el usuario",
+          "obtenido": "InvalidCost: El costo debe ser un número mayor que cero.",
+          "estado": "PASE"
+        },
+        {
+          "n": 12,
+          "entrada": "«12..5»",
+          "dato": "",
+          "esperado": "Lanza InvalidCost con un mensaje para el usuario",
+          "obtenido": "InvalidCost: Escriba solo el número, por ejemplo 28.50.",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-02",
+      "nombre": "Validación de códigos CUBSO (classifier.validate)",
+      "caso_uso": "UC-12",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "agents/classifier.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "[12771, 99999999, 12771, «texto»]",
+          "dato": "",
+          "esperado": "válidos [12771] · descartados [99999999, 'texto']",
+          "obtenido": "válidos [12771] · descartados [99999999, 'texto']",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.1,
+      "error": null
+    },
+    {
+      "id": "PU-03",
+      "nombre": "Formato real de las bases (bases_download.detect_kind)",
+      "caso_uso": "UC-04",
+      "area": "Convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/bases_download.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Primeros bytes de un PDF",
+          "dato": "",
+          "esperado": "pdf",
+          "obtenido": "pdf",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "ZIP con «word/» (DOCX)",
+          "dato": "",
+          "esperado": "docx",
+          "obtenido": "docx",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "ZIP con «xl/» (XLSX)",
+          "dato": "",
+          "esperado": "xlsx",
+          "obtenido": "xlsx",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "ZIP común",
+          "dato": "",
+          "esperado": "zip",
+          "obtenido": "zip",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "RAR",
+          "dato": "",
+          "esperado": "rar",
+          "obtenido": "rar",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Word 97-2003 (.doc)",
+          "dato": "",
+          "esperado": "doc",
+          "obtenido": "doc",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "Página HTML",
+          "dato": "",
+          "esperado": "None",
+          "obtenido": "None",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.1,
+      "error": null
+    },
+    {
+      "id": "PU-04",
+      "nombre": "Raíces de palabras de la experiencia (experience.stem)",
+      "caso_uso": "UC-18",
+      "area": "Cuenta y empresa",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/experience.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "«monitoreo»",
+          "dato": "",
+          "esperado": "monitore",
+          "obtenido": "monitore",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "«monitores»",
+          "dato": "",
+          "esperado": "monitor",
+          "obtenido": "monitor",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "«cámaras»",
+          "dato": "",
+          "esperado": "cámar",
+          "obtenido": "cámar",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "«servidores»",
+          "dato": "",
+          "esperado": "servidor",
+          "obtenido": "servidor",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "«fotovoltaicos»",
+          "dato": "",
+          "esperado": "fotovoltaic",
+          "obtenido": "fotovoltaic",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "«monitoreo» frente a «monitores»",
+          "dato": "",
+          "esperado": "Raíces distintas (no se confunden)",
+          "obtenido": "distintas",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-05",
+      "nombre": "Parecido entre un contrato y una convocatoria (experience.best_match)",
+      "caso_uso": "UC-14, UC-18",
+      "area": "Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/experience.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Contrato «monitoreo vehicular GPS» frente a «SERVICIO DE MONITOREO SATELITAL GPS DE UNIDADES»",
+          "dato": "",
+          "esperado": "se parece",
+          "obtenido": "se parece",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Contrato «monitoreo vehicular GPS» frente a «CONTRATACION DEL SERVICIO DE MONITOREO VEHICULAR»",
+          "dato": "",
+          "esperado": "se parece",
+          "obtenido": "se parece",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Contrato «monitoreo vehicular GPS» frente a «ADQUISICION DE MONITORES DE FUNCIONES VITALES»",
+          "dato": "",
+          "esperado": "no se parece",
+          "obtenido": "no se parece",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Contrato «monitoreo vehicular GPS» frente a «ADQUISICION DE COMBUSTIBLE DIESEL B5»",
+          "dato": "",
+          "esperado": "no se parece",
+          "obtenido": "no se parece",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-06",
+      "nombre": "Unión de fragmentos de las bases sin texto repetido (requirements.merge_chunks)",
+      "caso_uso": "UC-03",
+      "area": "Convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/requirements.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Dos fragmentos que comparten ~90 caracteres",
+          "dato": "",
+          "esperado": "La cifra S/ 150,000.00 aparece una sola vez",
+          "obtenido": "aparece 1 vez/veces",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-07",
+      "nombre": "Procedimientos en los que se puede postular (ocds_source.is_postulable)",
+      "caso_uso": "UC-16",
+      "area": "Actualización de convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/ocds_source.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Procedimiento «Licitación Pública»",
+          "dato": "",
+          "esperado": "postulable",
+          "obtenido": "postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Procedimiento «Concurso Público Abreviado»",
+          "dato": "",
+          "esperado": "postulable",
+          "obtenido": "postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Procedimiento «Subasta Inversa Electrónica»",
+          "dato": "",
+          "esperado": "postulable",
+          "obtenido": "postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Procedimiento «Contratación Directa»",
+          "dato": "",
+          "esperado": "no postulable",
+          "obtenido": "no postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Procedimiento «Comparación de Precios»",
+          "dato": "",
+          "esperado": "no postulable",
+          "obtenido": "no postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Procedimiento «Adjudicación Simplificada»",
+          "dato": "",
+          "esperado": "no postulable",
+          "obtenido": "no postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "Procedimiento «Acuerdo Marco»",
+          "dato": "",
+          "esperado": "no postulable",
+          "obtenido": "no postulable",
+          "estado": "PASE"
+        },
+        {
+          "n": 8,
+          "entrada": "Procedimiento «None»",
+          "dato": "",
+          "esperado": "postulable",
+          "obtenido": "postulable",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-08",
+      "nombre": "Formato del RUC (accounts.valid_ruc)",
+      "caso_uso": "UC-07",
+      "area": "Cuenta y empresa",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/accounts.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "«20123456789»",
+          "dato": "",
+          "esperado": "válido",
+          "obtenido": "válido",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "«10456789012»",
+          "dato": "",
+          "esperado": "válido",
+          "obtenido": "válido",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "«2012345678»",
+          "dato": "",
+          "esperado": "inválido",
+          "obtenido": "inválido",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "«201234567890»",
+          "dato": "",
+          "esperado": "inválido",
+          "obtenido": "inválido",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "«20-12345678»",
+          "dato": "",
+          "esperado": "inválido",
+          "obtenido": "inválido",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "«２０１２３４５６７８９»",
+          "dato": "",
+          "esperado": "inválido",
+          "obtenido": "inválido",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-09",
+      "nombre": "Cifras escritas en el texto de las bases (bases_facts.numbers_in)",
+      "caso_uso": "UC-17",
+      "area": "Actualización de convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Prueba unitaria",
+      "entorno": "Llamada directa a la función con datos preparados; sin red, base de datos ni modelo de lenguaje.",
+      "parametros": [],
+      "modulos": [
+        "services/bases_facts.py"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Buscar 1250000 en «Monto facturado: S/ 1 250 000.00 en los últimos ocho años; personal: dos ingenieros; 1.250,50 soles.»",
+          "dato": "",
+          "esperado": "Lo encuentra",
+          "obtenido": "lo encuentra",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Buscar 2 en «Monto facturado: S/ 1 250 000.00 en los últimos ocho años; personal: dos ingenieros; 1.250,50 soles.»",
+          "dato": "",
+          "esperado": "Lo encuentra",
+          "obtenido": "lo encuentra",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Buscar 1250.5 en «Monto facturado: S/ 1 250 000.00 en los últimos ocho años; personal: dos ingenieros; 1.250,50 soles.»",
+          "dato": "",
+          "esperado": "Lo encuentra",
+          "obtenido": "lo encuentra",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "PU-10",
+      "nombre": "Pruebas automáticas del repositorio sobre estas funciones (pytest)",
+      "caso_uso": "",
+      "area": "Todo el sistema",
+      "rol": "Representante de la pyme",
+      "metodo": "Ejecución automática con pytest",
+      "entorno": "python -m pytest sobre los archivos indicados.",
+      "parametros": [],
+      "modulos": [
+        "app/tests/test_hu005_hu006.py",
+        "test_hu001.py",
+        "test_hu007.py",
+        "test_requisitos.py",
+        "test_taller_s14.py",
+        "test_caja_blanca_reglas.py (si existe)"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "pytest test_hu005_hu006.py",
+          "dato": "",
+          "esperado": "Todas pasan",
+          "obtenido": "26 passed",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "pytest test_hu001.py",
+          "dato": "",
+          "esperado": "Todas pasan",
+          "obtenido": "21 passed",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "pytest test_hu007.py",
+          "dato": "",
+          "esperado": "Todas pasan",
+          "obtenido": "15 passed",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "pytest test_requisitos.py",
+          "dato": "",
+          "esperado": "Todas pasan",
+          "obtenido": "27 passed",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "pytest test_taller_s14.py",
+          "dato": "",
+          "esperado": "Todas pasan",
+          "obtenido": "42 passed",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 44.8,
+      "error": null
+    }
+  ]
+}

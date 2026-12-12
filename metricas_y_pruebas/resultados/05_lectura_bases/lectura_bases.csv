@@ -1,0 +1,27 @@
+﻿archivo,estado,fuente_seccion,paginas,paginas_ocr,tokens_documento,tokens_seccion,tokens_seccion_mas_contexto,segundos,detalle,reduccion_seccion_pct,reduccion_con_contexto_pct
+ocds-dgv273-seacev3-1247208.pdf,extraido,ocr,86,86,55321,1500,3528,78,,97.29,93.62
+ocds-dgv273-seacev3-1248982.rar,extraido,ocr,73,73,41359,1296,3324,64,,96.87,91.96
+ocds-dgv273-seacev3-1250704.pdf,extraido,texto,83,10,50821,1638,3666,12,,96.78,92.79
+ocds-dgv273-seacev3-1252020.pdf,extraido,texto,81,8,45753,1591,3619,8,,96.52,92.09
+ocds-dgv273-seacev3-1254606.pdf,extraido,ocr,89,89,48815,1446,3478,78,,97.04,92.88
+ocds-dgv273-seacev3-1254843.zip,extraido,texto,0,0,30880,435,2443,0,,98.59,92.09
+ocds-dgv273-seacev3-1255636.zip,extraido,texto,11,1,6558,1404,1992,1,,78.59,69.62
+ocds-dgv273-seacev3-1255657.zip,extraido,texto,0,0,34131,1364,3372,0,,96.0,90.12
+ocds-dgv273-seacev3-1255745.pdf,extraido,ocr,62,62,35730,715,2743,57,,98.0,92.32
+ocds-dgv273-seacev3-1256598.pdf,extraido,ocr,86,86,56700,1507,3535,81,,97.34,93.77
+ocds-dgv273-seacev3-1256729.pdf,extraido,texto,75,2,51516,1282,3310,4,,97.51,93.57
+ocds-dgv273-seacev3-1256883.docx,extraido,texto,0,0,30713,356,2364,0,,98.84,92.3
+ocds-dgv273-seacev3-1256947.pdf,seccion_no_encontrada,,0,0,0,0,0,102,se leyeron 1 documento(s) sin la sección,,
+ocds-dgv273-seacev3-1256984.zip,extraido,texto,9,0,5691,452,1042,2,,92.06,81.69
+ocds-dgv273-seacev3-1256996.pdf,extraido,texto,65,8,38791,322,2350,9,,99.17,93.94
+ocds-dgv273-seacev3-1256998.pdf,extraido,texto,70,16,40862,490,2518,14,,98.8,93.84
+ocds-dgv273-seacev3-1257008.pdf,extraido,ocr,68,12,38708,1275,3303,9,,96.71,91.47
+ocds-dgv273-seacev3-1257063.pdf,extraido,ocr,83,83,49473,3020,5048,78,,93.9,89.8
+ocds-dgv273-seacev3-1257132.pdf,extraido,texto,68,8,43834,584,2612,9,,98.67,94.04
+ocds-dgv273-seacev3-1257163.pdf,extraido,ocr,63,13,38694,1271,3299,11,,96.72,91.47
+ocds-dgv273-seacev3-1257868.pdf,extraido,ocr,64,17,35655,1437,3465,15,,95.97,90.28
+ocds-dgv273-seacev3-1258127.zip,extraido,texto,14,2,8338,280,574,2,,96.64,93.12
+ocds-dgv273-seacev3-1258420.pdf,extraido,ocr,142,14,74015,403,2431,15,,99.46,96.72
+ocds-dgv273-seacev3-2026-10046-13.pdf,extraido,ocr,82,82,50636,1494,3522,74,,97.05,93.04
+ocds-dgv273-seacev3-2026-1209-31.pdf,extraido,ocr,85,85,47139,1384,3416,75,,97.06,92.75
+ocds-dgv273-seacev3-2026-1894-9.pdf,extraido,ocr,81,81,43293,1951,3979,68,,95.49,90.81

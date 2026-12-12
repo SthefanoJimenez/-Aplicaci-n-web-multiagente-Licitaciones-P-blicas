@@ -1,0 +1,612 @@
+{
+  "tipo": "caja_negra",
+  "titulo": "Pruebas de caja negra",
+  "metodo_general": "Particiones de equivalencia, valores límite y tablas de decisión sobre la especificación.",
+  "fecha": "2026-12-05 03:30",
+  "entorno": {
+    "sistema": "Darwin 27.2.0 (arm64)",
+    "python": "3.13.16",
+    "commit": "0bb2a37",
+    "modelo_texto": "gemini-3.1-flash-lite",
+    "modelo_vectores": "gemini-embedding-001",
+    "gemini_configurado": "sí",
+    "base_convocatorias": "Neon (PostgreSQL)",
+    "base_cuentas_de_prueba": "SQLite temporal (se borra al terminar)",
+    "langsmith": "activo",
+    "ocr": "tesseract"
+  },
+  "casos": [
+    {
+      "id": "CN-01",
+      "nombre": "Registro de un nuevo usuario",
+      "caso_uso": "UC-06",
+      "area": "Cuenta y empresa",
+      "rol": "Visitante",
+      "metodo": "Partición de equivalencia",
+      "entorno": "Formulario de registro: correo, nombre de la empresa, contraseña y confirmación.",
+      "parametros": [
+        "Correo",
+        "Nombre de la empresa",
+        "Contraseña",
+        "Confirmación de contraseña"
+      ],
+      "modulos": [
+        "auth.py (register, password_errors)",
+        "services/accounts.py (create_user)"
+      ],
+      "dependencias": "Ninguna; es el primer paso para usar las funciones privadas.",
+      "procedimiento": "Ir a /registro, completar el formulario y presionar «Crear cuenta».",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Correo vacío",
+          "dato": "",
+          "esperado": "No registra la cuenta y muestra un error en «email» (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba un correo válido, por ejemplo: empresa@ejemplo.com. Revise los puntos y la terminación del dominio.",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Correo sin dominio válido: empresa@ejemplo",
+          "dato": "",
+          "esperado": "No registra la cuenta y muestra un error en «email» (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba un correo válido, por ejemplo: empresa@ejemplo.com. Revise los puntos y la terminación del dominio.",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Contraseña «abcd» (sin mayúscula, número ni símbolo)",
+          "dato": "",
+          "esperado": "No registra la cuenta y muestra un error en «password» (HTTP 400)",
+          "obtenido": "HTTP 400 · Use de 4 a 128 caracteres, con mayúscula, minúscula, número y símbolo.",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Contraseña «Abcd1234» (sin símbolo)",
+          "dato": "",
+          "esperado": "No registra la cuenta y muestra un error en «password» (HTTP 400)",
+          "obtenido": "HTTP 400 · Use de 4 a 128 caracteres, con mayúscula, minúscula, número y símbolo.",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Confirmación distinta de la contraseña",
+          "dato": "",
+          "esperado": "No registra la cuenta y muestra un error en «password_confirm» (HTTP 400)",
+          "obtenido": "HTTP 400 · Las contraseñas no coinciden.",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Nombre de empresa de 1 carácter",
+          "dato": "",
+          "esperado": "No registra la cuenta y muestra un error en «company_name» (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba el nombre de su empresa (de 2 a 200 caracteres).",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "Datos válidos (correo correcto y contraseña «Prueba#2026»)",
+          "dato": "",
+          "esperado": "Crea la cuenta, inicia sesión y lleva a /perfil (HTTP 302)",
+          "obtenido": "HTTP 302 → /perfil",
+          "estado": "PASE"
+        },
+        {
+          "n": 8,
+          "entrada": "El mismo correo por segunda vez",
+          "dato": "",
+          "esperado": "No crea otra cuenta y avisa que el correo ya existe",
+          "obtenido": "HTTP 400 · Ya existe una cuenta con ese correo.",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 1.8,
+      "error": null
+    },
+    {
+      "id": "CN-02",
+      "nombre": "RUC en el perfil de la empresa",
+      "caso_uso": "UC-07",
+      "area": "Cuenta y empresa",
+      "rol": "Representante de la pyme",
+      "metodo": "Partición de equivalencia y valores límite (10, 11 y 12 dígitos)",
+      "entorno": "Formulario «Mi empresa»: el RUC es obligatorio salvo para una empresa extranjera no domiciliada (Taller S14).",
+      "parametros": [
+        "RUC",
+        "Casilla «empresa extranjera no domiciliada»",
+        "Demás datos del perfil"
+      ],
+      "modulos": [
+        "auth.py (validate_profile)",
+        "services/accounts.py (valid_ruc, save_profile)"
+      ],
+      "dependencias": "CN-01: requiere una cuenta registrada.",
+      "procedimiento": "Con la sesión iniciada, ir a /perfil, escribir el RUC y guardar.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "RUC vacío, sin marcar extranjera no domiciliada",
+          "dato": "",
+          "esperado": "No guarda y muestra un error en el RUC (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba el RUC: se necesita para postular, tanto si es persona natural como jurídica. Solo una empresa extranjera no domiciliada en el Perú puede dejarlo vacío.",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "RUC de 10 dígitos: 1234567890",
+          "dato": "",
+          "esperado": "No guarda y muestra un error en el RUC (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba los 11 dígitos del RUC, sin espacios ni guiones.",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "RUC de 12 dígitos: 123456789012",
+          "dato": "",
+          "esperado": "No guarda y muestra un error en el RUC (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba los 11 dígitos del RUC, sin espacios ni guiones.",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "RUC con guion: 20-12345678",
+          "dato": "",
+          "esperado": "No guarda y muestra un error en el RUC (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba los 11 dígitos del RUC, sin espacios ni guiones.",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "RUC con una letra: 2012345678A",
+          "dato": "",
+          "esperado": "No guarda y muestra un error en el RUC (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba los 11 dígitos del RUC, sin espacios ni guiones.",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "RUC vacío y marcada «extranjera no domiciliada»",
+          "dato": "",
+          "esperado": "Guarda el perfil (HTTP 302)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "RUC de 11 dígitos: 20123456789",
+          "dato": "",
+          "esperado": "Guarda el perfil (HTTP 302)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.1,
+      "error": null
+    },
+    {
+      "id": "CN-03",
+      "nombre": "Costo unitario y veredicto de rentabilidad",
+      "caso_uso": "UC-11",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Partición de equivalencia y valores límite (P25 y P75)",
+      "entorno": "Bien con evidencia suficiente: cemento portland tipo I (código 12771).",
+      "parametros": [
+        "Costo unitario escrito por el usuario",
+        "Respuesta sobre el RNP"
+      ],
+      "modulos": [
+        "agents/evaluator.py (parse_cost, evaluate)",
+        "rules.py (verdict)",
+        "app.py (/costo, /veredicto)"
+      ],
+      "dependencias": "Requiere un bien confirmado con 10 o más adjudicaciones (UC-12, UC-13).",
+      "procedimiento": "Con un bien confirmado, ir a /costo, escribir el costo y presionar «Ver veredicto».",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Costo vacío",
+          "dato": "",
+          "esperado": "Rechaza el costo y pide un número válido (HTTP 400)",
+          "obtenido": "HTTP 400",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Texto «abc»",
+          "dato": "",
+          "esperado": "Rechaza el costo y pide un número válido (HTTP 400)",
+          "obtenido": "HTTP 400",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Cero",
+          "dato": "",
+          "esperado": "Rechaza el costo y pide un número válido (HTTP 400)",
+          "obtenido": "HTTP 400",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Negativo: -5",
+          "dato": "",
+          "esperado": "Rechaza el costo y pide un número válido (HTTP 400)",
+          "obtenido": "HTTP 400",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "P25 − 0.01 = 28.9900",
+          "dato": "",
+          "esperado": "Veredicto «Participa»",
+          "obtenido": "HTTP 200 · veredicto «Participa»",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Igual a P25 = 29.0000",
+          "dato": "",
+          "esperado": "Veredicto «Participa con cautela»",
+          "obtenido": "HTTP 200 · veredicto «Participa con cautela»",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "Igual a P75 = 33.9000",
+          "dato": "",
+          "esperado": "Veredicto «Participa con cautela»",
+          "obtenido": "HTTP 200 · veredicto «Participa con cautela»",
+          "estado": "PASE"
+        },
+        {
+          "n": 8,
+          "entrada": "P75 + 0.01 = 33.9100",
+          "dato": "",
+          "esperado": "Veredicto «No rentable»",
+          "obtenido": "HTTP 200 · veredicto «No rentable»",
+          "estado": "PASE"
+        },
+        {
+          "n": 9,
+          "entrada": "Con coma decimal: «31,10»",
+          "dato": "",
+          "esperado": "Acepta la coma decimal y muestra un veredicto",
+          "obtenido": "HTTP 200",
+          "estado": "PASE"
+        },
+        {
+          "n": 10,
+          "entrada": "Revisar la sesión después de enviar costos",
+          "dato": "",
+          "esperado": "El costo no queda guardado (privacidad)",
+          "obtenido": "no se encontró el costo",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/CN-03_veredicto.html"
+      ],
+      "notas": [
+        "Rango del bien: P25 = 29.0000 · mediana = 31.1000 · P75 = 33.9000 (1669 adjudicaciones)"
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 10.1,
+      "error": null
+    },
+    {
+      "id": "CN-04",
+      "nombre": "Subida de documentos de la empresa",
+      "caso_uso": "UC-08",
+      "area": "Cuenta y empresa",
+      "rol": "Representante de la pyme",
+      "metodo": "Partición de equivalencia y valor límite (5 MB)",
+      "entorno": "Sección «Documentos de mi empresa»: solo PDF de hasta 5 MB y 200 páginas.",
+      "parametros": [
+        "Archivo",
+        "Tipo de documento (RNP)",
+        "Fecha de vencimiento"
+      ],
+      "modulos": [
+        "documents.py",
+        "services/company_documents.py (read_pdf)",
+        "services/pdf_validation.py"
+      ],
+      "dependencias": "CN-01: requiere una cuenta registrada.",
+      "procedimiento": "Con la sesión iniciada, ir a /documentos, elegir el archivo y presionar «Subir».",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Archivo de texto con extensión .txt",
+          "dato": "",
+          "esperado": "Lo rechaza con un mensaje y no guarda nada",
+          "obtenido": "HTTP 400 · documentos: 0 → 0",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Archivo .pdf cuyo contenido no es PDF",
+          "dato": "",
+          "esperado": "Lo rechaza con un mensaje y no guarda nada",
+          "obtenido": "HTTP 400 · documentos: 0 → 0",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "PDF protegido con contraseña",
+          "dato": "",
+          "esperado": "Lo rechaza con un mensaje y no guarda nada",
+          "obtenido": "HTTP 400 · documentos: 0 → 0",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "PDF de más de 5 MB (5 MB + 1 KB)",
+          "dato": "",
+          "esperado": "Lo rechaza con un mensaje y no guarda nada",
+          "obtenido": "HTTP 400 · documentos: 0 → 0",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "PDF válido de 1 página",
+          "dato": "",
+          "esperado": "Lo guarda y vuelve a la lista (HTTP 302, un documento más)",
+          "obtenido": "HTTP 302 · documentos: 0 → 1",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/CN-04_documentos.html"
+      ],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.4,
+      "error": null
+    },
+    {
+      "id": "CN-05",
+      "nombre": "Descripción libre del bien a evaluar",
+      "caso_uso": "UC-11, UC-12",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Partición de equivalencia (descripción directa, coloquial, ajena al catálogo, vacía, demasiado larga)",
+      "entorno": "Pantalla «Evaluar mi producto»: el usuario describe el bien con sus palabras.",
+      "parametros": [
+        "Descripción del bien (hasta 300 caracteres)"
+      ],
+      "modulos": [
+        "orchestrator.py (identify_good)",
+        "agents/classifier.py",
+        "Google Gemini"
+      ],
+      "dependencias": "CN-01: requiere sesión. Usa Gemini.",
+      "procedimiento": "Con la sesión iniciada, ir a /evaluar, escribir la descripción y buscar.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Directa: «cemento portland tipo I bolsa de 42.5 kg»",
+          "dato": "",
+          "esperado": "Muestra de 1 a 3 bienes del catálogo para elegir",
+          "obtenido": "HTTP 200 · pantalla «candidatos» · códigos ['12771']",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Coloquial: «fierro de media para construcción»",
+          "dato": "",
+          "esperado": "Muestra de 1 a 3 bienes del catálogo para elegir",
+          "obtenido": "HTTP 200 · pantalla «candidatos» · códigos ['130019']",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Con detalle comercial: «guantes de nitrilo descartables talla M caja x 100»",
+          "dato": "",
+          "esperado": "Muestra de 1 a 3 bienes del catálogo para elegir",
+          "obtenido": "HTTP 200 · pantalla «candidatos» · códigos ['388621']",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Ajena al catálogo de bienes: «animación de fiestas infantiles con payasos»",
+          "dato": "",
+          "esperado": "Indica que no hay evidencia y pide describirlo de otra forma",
+          "obtenido": "HTTP 200 · pantalla «sin_evidencia»",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Vacía",
+          "dato": "",
+          "esperado": "No busca y pide corregir la descripción (HTTP 400)",
+          "obtenido": "HTTP 400 · pantalla «error»",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "De 301 caracteres",
+          "dato": "",
+          "esperado": "No busca y pide corregir la descripción (HTTP 400)",
+          "obtenido": "HTTP 400 · pantalla «error»",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/CN-05_candidatos.html"
+      ],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 8.7,
+      "error": null
+    },
+    {
+      "id": "CN-06",
+      "nombre": "Registro de un contrato de experiencia",
+      "caso_uso": "UC-18",
+      "area": "Cuenta y empresa",
+      "rol": "Representante de la pyme",
+      "metodo": "Partición de equivalencia",
+      "entorno": "Sección «Mi experiencia»: denominación, entidad, objeto, monto, fecha y sustento.",
+      "parametros": [
+        "Denominación del contrato",
+        "Entidad",
+        "Objeto (bienes, servicios u obras)",
+        "Monto facturado (S/)",
+        "Fecha del contrato",
+        "Tipo de sustento"
+      ],
+      "modulos": [
+        "experience_views.py",
+        "services/experience.py (validate, add_record)"
+      ],
+      "dependencias": "CN-01: requiere una cuenta registrada.",
+      "procedimiento": "Con la sesión iniciada, ir a /perfil/experiencia, completar y agregar.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Denominación sin objeto: «Contrato»",
+          "dato": "",
+          "esperado": "No lo agrega y marca el error en «description» (HTTP 400)",
+          "obtenido": "HTTP 400 · Describa qué vendió o prestó, no solo el tipo de contrato. Por ejemplo: «Instalación de sistema de videovigilancia con 40 cámaras IP».",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Monto con separador de miles: «1,200,000.00»",
+          "dato": "",
+          "esperado": "No lo agrega y marca el error en «amount» (HTTP 400)",
+          "obtenido": "HTTP 400 · Escriba el monto en soles, sin separadores de miles y con hasta dos decimales.",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Fecha futura: 2099-01-01",
+          "dato": "",
+          "esperado": "No lo agrega y marca el error en «contract_date» (HTTP 400)",
+          "obtenido": "HTTP 400 · La fecha del contrato no puede ser futura.",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Sin objeto (bienes, servicios u obras)",
+          "dato": "",
+          "esperado": "No lo agrega y marca el error en «category» (HTTP 400)",
+          "obtenido": "HTTP 400 · Elija si fue de bienes, servicios u obras.",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Sin tipo de sustento",
+          "dato": "",
+          "esperado": "No lo agrega y marca el error en «evidence_type» (HTTP 400)",
+          "obtenido": "HTTP 400 · Elija el documento que sustenta el contrato.",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "Contrato válido de bienes por S/ 185,000.50",
+          "dato": "",
+          "esperado": "Lo agrega a la lista (HTTP 302)",
+          "obtenido": "HTTP 302",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/CN-06_experiencia.html"
+      ],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.1,
+      "error": null
+    },
+    {
+      "id": "CN-07",
+      "nombre": "Preguntas al asistente de postulación",
+      "caso_uso": "UC-15",
+      "area": "Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Tabla de decisión (tipo de pregunta × RNP cargado o no)",
+      "entorno": "Widget del asistente con una empresa de prueba cuyo rubro es el de una convocatoria vigente real (base de convocatorias en solo lectura).",
+      "parametros": [
+        "Pregunta escrita por el usuario",
+        "RNP cargado o no en Documentos de mi empresa"
+      ],
+      "modulos": [
+        "app.py (/asistente/mensaje)",
+        "services/assistant.py",
+        "services/eligibility.py",
+        "Google Gemini (redacción)",
+        "Base de convocatorias"
+      ],
+      "dependencias": "CN-01, CN-02 y CN-04.",
+      "procedimiento": "Con la sesión iniciada y el perfil completo, abrir el asistente y enviar la pregunta.",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Mensaje vacío",
+          "dato": "",
+          "esperado": "No consulta y responde «vacío» (HTTP 400)",
+          "obtenido": "HTTP 400 · empty",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Saludo: «Hola»",
+          "dato": "",
+          "esperado": "Responde un saludo sin buscar convocatorias",
+          "obtenido": "HTTP 200 · greeting",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "«¿Qué documentos me faltan?»",
+          "dato": "",
+          "esperado": "Resume los documentos de la empresa, sin buscar convocatorias",
+          "obtenido": "HTTP 200 · documents",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "«¿A qué convocatorias puedo postular?» sin RNP cargado",
+          "dato": "",
+          "esperado": "Muestra convocatorias con su semáforo y advierte que falta el RNP, sin bloquear",
+          "obtenido": "HTTP 200 · answered · advertencia: sí",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "La misma pregunta con el RNP vigente cargado",
+          "dato": "",
+          "esperado": "Muestra convocatorias sin la advertencia del RNP",
+          "obtenido": "HTTP 200 · answered · advertencia: no",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [
+        "evidencias/CN-07_asistente_sin_rnp.html"
+      ],
+      "notas": [
+        "Perfil con el rubro 8110 de la convocatoria 1271726; perfil guardado: HTTP 302"
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 30.9,
+      "error": null
+    }
+  ]
+}

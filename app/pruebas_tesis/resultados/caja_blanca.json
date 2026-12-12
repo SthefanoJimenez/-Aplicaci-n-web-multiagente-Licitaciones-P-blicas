@@ -1,0 +1,573 @@
+{
+  "tipo": "caja_blanca",
+  "titulo": "Pruebas de caja blanca",
+  "metodo_general": "Cobertura de caminos, de decisiones y de sentencias/ramas, con casos diseñados sobre el código.",
+  "fecha": "2026-12-05 03:30",
+  "entorno": {
+    "sistema": "Darwin 27.2.0 (arm64)",
+    "python": "3.13.16",
+    "commit": "0bb2a37",
+    "modelo_texto": "gemini-3.1-flash-lite",
+    "modelo_vectores": "gemini-embedding-001",
+    "gemini_configurado": "sí",
+    "base_convocatorias": "Neon (PostgreSQL)",
+    "base_cuentas_de_prueba": "SQLite temporal (se borra al terminar)",
+    "langsmith": "activo",
+    "ocr": "tesseract"
+  },
+  "casos": [
+    {
+      "id": "CB-01",
+      "nombre": "Tabla de reglas del veredicto (rules.py)",
+      "caso_uso": "UC-11, UC-13",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de caminos (V(G) por función)",
+      "entorno": "Llamada directa a las funciones, sin red ni base de datos.",
+      "parametros": [],
+      "modulos": [
+        "rules.py: dispersion_level, confidence_level, evidence_result, verdict"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "dispersion_level · camino iqr ≤ 0.25 (límite) · iqr = 0.25",
+          "dato": "",
+          "esperado": "low",
+          "obtenido": "low",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "dispersion_level · camino 0.25 < iqr ≤ 0.50 · iqr = 0.26",
+          "dato": "",
+          "esperado": "medium",
+          "obtenido": "medium",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "dispersion_level · camino iqr = 0.50 (límite) · iqr = 0.5",
+          "dato": "",
+          "esperado": "medium",
+          "obtenido": "medium",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "dispersion_level · camino iqr > 0.50 · iqr = 0.51",
+          "dato": "",
+          "esperado": "high",
+          "obtenido": "high",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "confidence_level · rama n ≥ 30 · n = 30, iqr = 0.1",
+          "dato": "",
+          "esperado": "high",
+          "obtenido": "high",
+          "estado": "PASE"
+        },
+        {
+          "n": 6,
+          "entrada": "confidence_level · rama n ≥ 30 · n = 30, iqr = 0.4",
+          "dato": "",
+          "esperado": "medium",
+          "obtenido": "medium",
+          "estado": "PASE"
+        },
+        {
+          "n": 7,
+          "entrada": "confidence_level · rama n ≥ 30 · n = 30, iqr = 0.8",
+          "dato": "",
+          "esperado": "low",
+          "obtenido": "low",
+          "estado": "PASE"
+        },
+        {
+          "n": 8,
+          "entrada": "confidence_level · rama n < 30 · n = 29, iqr = 0.1",
+          "dato": "",
+          "esperado": "medium",
+          "obtenido": "medium",
+          "estado": "PASE"
+        },
+        {
+          "n": 9,
+          "entrada": "confidence_level · rama n < 30 · n = 29, iqr = 0.4",
+          "dato": "",
+          "esperado": "low",
+          "obtenido": "low",
+          "estado": "PASE"
+        },
+        {
+          "n": 10,
+          "entrada": "confidence_level · rama n < 30 · n = 29, iqr = 0.8",
+          "dato": "",
+          "esperado": "low",
+          "obtenido": "low",
+          "estado": "PASE"
+        },
+        {
+          "n": 11,
+          "entrada": "evidence_result · n = 4",
+          "dato": "",
+          "esperado": "no_evidence",
+          "obtenido": "no_evidence",
+          "estado": "PASE"
+        },
+        {
+          "n": 12,
+          "entrada": "evidence_result · n = 5",
+          "dato": "",
+          "esperado": "insufficient_evidence",
+          "obtenido": "insufficient_evidence",
+          "estado": "PASE"
+        },
+        {
+          "n": 13,
+          "entrada": "evidence_result · n = 9",
+          "dato": "",
+          "esperado": "insufficient_evidence",
+          "obtenido": "insufficient_evidence",
+          "estado": "PASE"
+        },
+        {
+          "n": 14,
+          "entrada": "evidence_result · n = 10",
+          "dato": "",
+          "esperado": "with_verdict",
+          "obtenido": "with_verdict",
+          "estado": "PASE"
+        },
+        {
+          "n": 15,
+          "entrada": "verdict · costo = 9.99 con P25 = 10 y P75 = 20",
+          "dato": "",
+          "esperado": "participate",
+          "obtenido": "participate",
+          "estado": "PASE"
+        },
+        {
+          "n": 16,
+          "entrada": "verdict · costo = 10 con P25 = 10 y P75 = 20",
+          "dato": "",
+          "esperado": "participate_with_caution",
+          "obtenido": "participate_with_caution",
+          "estado": "PASE"
+        },
+        {
+          "n": 17,
+          "entrada": "verdict · costo = 20 con P25 = 10 y P75 = 20",
+          "dato": "",
+          "esperado": "participate_with_caution",
+          "obtenido": "participate_with_caution",
+          "estado": "PASE"
+        },
+        {
+          "n": 18,
+          "entrada": "verdict · costo = 20.01 con P25 = 10 y P75 = 20",
+          "dato": "",
+          "esperado": "not_profitable",
+          "obtenido": "not_profitable",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [
+        "V(G): dispersion_level = 3, confidence_level = 2 (con 3 niveles de dispersión en cada rama), evidence_result = 3, verdict = 3."
+      ],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "CB-02",
+      "nombre": "Validación de los códigos que propone el modelo (classifier.validate)",
+      "caso_uso": "UC-12",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de caminos (V(G) = 5)",
+      "entorno": "Lista de códigos simulada; el catálogo CUBSO real del repositorio.",
+      "parametros": [],
+      "modulos": [
+        "agents/classifier.py: validate"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Camino 1: el código no es un número («texto») · entrada ['texto']",
+          "dato": "",
+          "esperado": "válidos [] · descartados ['texto']",
+          "obtenido": "válidos [] · descartados ['texto']",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Camino 2: el código no existe en el catálogo (1) · entrada [1]",
+          "dato": "",
+          "esperado": "válidos [] · descartados [1]",
+          "obtenido": "válidos [] · descartados [1]",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Camino 3: código válido repetido · entrada [1399, 1399]",
+          "dato": "",
+          "esperado": "válidos [1399] · descartados []",
+          "obtenido": "válidos [1399] · descartados []",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Camino 4: código válido · entrada [1399]",
+          "dato": "",
+          "esperado": "válidos [1399] · descartados []",
+          "obtenido": "válidos [1399] · descartados []",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Camino 5: más de 3 válidos (se recortan a 3) · entrada [1399, 1414, 1710, 1717]",
+          "dato": "",
+          "esperado": "válidos [1399, 1414, 1710] · descartados []",
+          "obtenido": "válidos [1399, 1414, 1710] · descartados []",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.1,
+      "error": null
+    },
+    {
+      "id": "CB-03",
+      "nombre": "Aristas condicionales del orquestador (LangGraph)",
+      "caso_uso": "UC-11",
+      "area": "Mercado",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de decisiones (cada arista del grafo)",
+      "entorno": "Estados del grafo simulados.",
+      "parametros": [],
+      "modulos": [
+        "orchestrator.py: has_candidates, evidence_level"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "has_candidates · {'candidates': [1]}",
+          "dato": "",
+          "esperado": "with_candidates",
+          "obtenido": "with_candidates",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "has_candidates · {'candidates': []}",
+          "dato": "",
+          "esperado": "without_candidates",
+          "obtenido": "without_candidates",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "evidence_level · evidencia «with_verdict»",
+          "dato": "",
+          "esperado": "sufficient",
+          "obtenido": "sufficient",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "evidence_level · evidencia «insufficient_evidence»",
+          "dato": "",
+          "esperado": "insufficient",
+          "obtenido": "insufficient",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "evidence_level · evidencia «no_evidence»",
+          "dato": "",
+          "esperado": "no_evidence",
+          "obtenido": "no_evidence",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "CB-04",
+      "nombre": "Estado de los requisitos de una convocatoria (requirements.from_chunks)",
+      "caso_uso": "UC-03",
+      "area": "Convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de caminos (V(G) = 4)",
+      "entorno": "Fragmentos de bases simulados.",
+      "parametros": [],
+      "modulos": [
+        "services/requirements.py: from_chunks"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Sin fragmentos y la entidad no publicó bases · estado «pendiente», publica bases: False",
+          "dato": "",
+          "esperado": "estado «sin_bases», disponible: False",
+          "obtenido": "estado «sin_bases», disponible: False",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Lectura terminada con fragmentos · estado «extraido», publica bases: True",
+          "dato": "",
+          "esperado": "estado «extraido», disponible: True",
+          "obtenido": "estado «extraido», disponible: True",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Marcada como leída pero sin fragmentos · estado «extraido», publica bases: True",
+          "dato": "",
+          "esperado": "estado «no_legible», disponible: False",
+          "obtenido": "estado «no_legible», disponible: False",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Bases publicadas y aún no leídas · estado «pendiente», publica bases: True",
+          "dato": "",
+          "esperado": "estado «pendiente», disponible: False",
+          "obtenido": "estado «pendiente», disponible: False",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Sección no encontrada · estado «seccion_no_encontrada», publica bases: True",
+          "dato": "",
+          "esperado": "estado «seccion_no_encontrada», disponible: False",
+          "obtenido": "estado «seccion_no_encontrada», disponible: False",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "CB-05",
+      "nombre": "Motivo del semáforo gris (eligibility._bases_reason)",
+      "caso_uso": "UC-14",
+      "area": "Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de caminos (V(G) = 5)",
+      "entorno": "Convocatorias simuladas en cada estado de lectura de bases.",
+      "parametros": [],
+      "modulos": [
+        "services/eligibility.py: _bases_reason"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Sin enlace de bases · {'bases_url': None}",
+          "dato": "",
+          "esperado": "El motivo dice «…todavía no publica las bases…»",
+          "obtenido": "La entidad todavía no publica las bases en el SEACE, así que aún no hay requisitos de calificación que compara…",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Bases pendientes de lectura · {'bases_url': 'x', 'requirements_status': 'pendiente'}",
+          "dato": "",
+          "esperado": "El motivo dice «…próxima actualización…»",
+          "obtenido": "Las bases ya están publicadas y se leerán en la próxima actualización diaria; entonces se compararán sus requi…",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Error de descarga · {'bases_url': 'x', 'requirements_status': 'error'}",
+          "dato": "",
+          "esperado": "El motivo dice «…No se pudieron descargar…»",
+          "obtenido": "No se pudieron descargar las bases en la última actualización; se volverá a intentar en la próxima. Este semáf…",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Bases ilegibles · {'bases_url': 'x', 'requirements_status': 'no_legible'}",
+          "dato": "",
+          "esperado": "El motivo dice «…no tienen texto…»",
+          "obtenido": "Las bases publicadas no tienen texto que se pueda leer (por ejemplo, un escaneo de mala calidad), así que sus …",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Sección no encontrada · {'bases_url': 'x', 'requirements_status': 'seccion_no_encontrada'}",
+          "dato": "",
+          "esperado": "El motivo dice «…no encontramos la sección…»",
+          "obtenido": "Leímos las bases, pero no encontramos la sección «Requisitos de calificación» (puede tener otro nombre o venir…",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "CB-06",
+      "nombre": "Validación de la redacción del modelo (assistant._valid_payload)",
+      "caso_uso": "UC-15",
+      "area": "Elegibilidad y asistente",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de caminos (V(G) = 6)",
+      "entorno": "Respuestas de Gemini simuladas; dos convocatorias evaluadas (2001 y 2002).",
+      "parametros": [],
+      "modulos": [
+        "services/assistant.py: _valid_payload, _wrong_count, _allowed_numbers"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "La respuesta no es un objeto JSON",
+          "dato": "",
+          "esperado": "rechazada",
+          "obtenido": "rechazada",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Cita solo una convocatoria que no se evaluó (9999)",
+          "dato": "",
+          "esperado": "rechazada",
+          "obtenido": "rechazada",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Escribe un número de 7 cifras que no está en los datos",
+          "dato": "",
+          "esperado": "rechazada",
+          "obtenido": "rechazada",
+          "estado": "PASE"
+        },
+        {
+          "n": 4,
+          "entrada": "Dice «5 convocatorias» cuando se muestran 2",
+          "dato": "",
+          "esperado": "aceptada sin la introducción",
+          "obtenido": "aceptada sin la introducción",
+          "estado": "PASE"
+        },
+        {
+          "n": 5,
+          "entrada": "Respuesta correcta",
+          "dato": "",
+          "esperado": "aceptada",
+          "obtenido": "aceptada",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "CB-07",
+      "nombre": "Verificación de cifras del análisis de bases (bases_facts.clean)",
+      "caso_uso": "UC-17",
+      "area": "Actualización de convocatorias",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de decisiones por campo",
+      "entorno": "Texto de bases y respuesta del modelo simulados.",
+      "parametros": [],
+      "modulos": [
+        "services/bases_facts.py: clean, numbers_in"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [
+        {
+          "n": 1,
+          "entrada": "Monto escrito en las bases (150000) y página existente (3)",
+          "dato": "",
+          "esperado": "monto 150000.0 · años 8 · página 3",
+          "obtenido": "monto 150000.0 · años 8 · página 3",
+          "estado": "PASE"
+        },
+        {
+          "n": 2,
+          "entrada": "Monto que no aparece en las bases (999999)",
+          "dato": "",
+          "esperado": "monto None · años 8 · página 3",
+          "obtenido": "monto None · años 8 · página 3",
+          "estado": "PASE"
+        },
+        {
+          "n": 3,
+          "entrada": "Años que no aparecen (15) y página inexistente (99)",
+          "dato": "",
+          "esperado": "monto 150000.0 · años None · página None",
+          "obtenido": "monto 150000.0 · años None · página None",
+          "estado": "PASE"
+        }
+      ],
+      "evidencias": [],
+      "notas": [],
+      "estado": "PASE",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": null
+    },
+    {
+      "id": "CB-08",
+      "nombre": "Cobertura de sentencias y ramas de la suite de pruebas",
+      "caso_uso": "",
+      "area": "Todo el sistema",
+      "rol": "Representante de la pyme",
+      "metodo": "Cobertura de sentencias y de ramas (pytest-cov)",
+      "entorno": "python -m pytest --cov --cov-branch sobre app/tests (bases SQLite temporales, Gemini simulado).",
+      "parametros": [],
+      "modulos": [
+        "Toda la carpeta app/, sin contar las pruebas"
+      ],
+      "dependencias": "",
+      "procedimiento": "",
+      "condiciones": [],
+      "evidencias": [],
+      "notas": [],
+      "estado": "NO EJECUTADO",
+      "severidad": null,
+      "segundos": 0.0,
+      "error": "Falta pytest-cov: instálelo con «pip install pytest-cov» y vuelva a ejecutar."
+    }
+  ]
+}

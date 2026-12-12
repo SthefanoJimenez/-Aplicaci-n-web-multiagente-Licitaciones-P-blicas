@@ -1,0 +1,6 @@
+﻿grupo,oraciones,respaldadas,no_respaldadas,sin_afirmacion,sin_juicio,refutadas_por_capa_determinista,fidelidad_pct,ic95_wilson,juez_unanime_pct,ic95_bootstrap_por_respuesta,llamadas_al_modelo,respuestas_distintas,fragmentos_descartados_por_el_asistente
+Todas,142,112,1,29,0,0,99.12,95.2-99.8,100.0,97.0-100.0,21,12,0
+parte: aviso,14,7,0,7,0,0,100.0,64.6-100.0,100.0,,,,
+parte: cierre,14,2,0,12,0,0,100.0,34.2-100.0,100.0,,,,
+parte: intro,14,14,0,0,0,0,100.0,78.5-100.0,100.0,,,,
+parte: item,100,89,1,10,0,0,98.89,94.0-99.8,100.0,,,,

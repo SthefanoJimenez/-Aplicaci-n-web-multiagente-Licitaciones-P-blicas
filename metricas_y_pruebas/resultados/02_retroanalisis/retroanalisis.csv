@@ -1,0 +1,5 @@
+﻿confianza,bienes,precios_2025,dentro_p25_p75_pct,ic95_cobertura,debajo_p25_pct,encima_p75_pct,bienes_con_5_precios_2025,error_mediana_pct,ic95_error,peor_10pct
+Confianza alta,66,4853,38.6,33.4-44.4,37.6,23.8,55,5.9,3.0-7.9,17.5
+Confianza media,135,1338,39.2,34.7-43.8,30.9,29.8,82,5.9,5.0-8.3,20.9
+Confianza baja,310,2643,46.8,43.5-49.8,28.3,24.9,179,18.6,14.9-23.3,72.0
+Todos,511,8834,41.1,37.5-44.7,33.8,25.0,316,12.1,9.5-14.0,49.2

@@ -1,0 +1,2 @@
+﻿bases,con_seccion,seccion_no_encontrada,no_legible,paginas_min_max,tokens_documento_mediana,tokens_seccion_mediana,reduccion_seccion_mediana_pct,reduccion_seccion_minima_pct,tokens_seccion_mas_contexto_mediana,reduccion_con_contexto_mediana_pct,reduccion_con_contexto_minima_pct,metodo
+26,25,1,0,0-142,41359,1296,97.04,78.59,3310,92.32,69.62,estimación caracteres/4; OCR tesseract
