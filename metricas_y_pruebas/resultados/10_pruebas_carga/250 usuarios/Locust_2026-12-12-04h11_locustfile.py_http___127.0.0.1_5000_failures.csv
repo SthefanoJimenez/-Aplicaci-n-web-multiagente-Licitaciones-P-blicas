@@ -1,0 +1,6 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,GET / (portada),"ConnectionRefusedError(10061, '[WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.')",1,2026-12-12T09:11:22Z,2026-12-12T09:11:22Z
+GET,GET /panorama,"ConnectionRefusedError(10061, '[WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.')",3,2026-12-12T09:11:22Z,2026-12-12T09:11:22Z
+GET,GET /convocatorias,"ConnectionRefusedError(10061, '[WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.')",1,2026-12-12T09:11:22Z,2026-12-12T09:11:22Z
+POST,POST /registro,CatchResponseError('No se pudo registrar (0)'),38,2026-12-12T09:11:22Z,2026-12-12T09:11:22Z
+GET,GET /rubros,"ConnectionRefusedError(10061, '[WinError 10061] No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión.')",1,2026-12-12T09:11:22Z,2026-12-12T09:11:22Z

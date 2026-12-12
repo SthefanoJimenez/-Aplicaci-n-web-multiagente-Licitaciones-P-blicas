@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Informe de dependencias · pip-audit · LicitaFácil</title>
+<style>
+ body{font-family:Segoe UI,Calibri,sans-serif;margin:32px auto;max-width:1100px;color:#222;line-height:1.5}
+ h1{color:#1F3864;margin-bottom:4px;font-size:24px} h2{color:#2E5496;margin-top:28px;font-size:18px}
+ .sub{color:#666;margin:0 0 20px}
+ .tarjetas{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0 24px}
+ .t{border:1px solid #d6d6d6;border-radius:6px;padding:12px 18px;min-width:150px}
+ .t b{display:block;font-size:26px;color:#1F3864} .t span{font-size:12px;color:#666}
+ table{border-collapse:collapse;width:100%;font-size:12.5px;margin-bottom:8px}
+ th{background:#1F3864;color:#fff;text-align:left;padding:7px 9px;font-weight:600}
+ td{border:1px solid #d9d9d9;padding:6px 9px;vertical-align:top}
+ tr:nth-child(even) td{background:#fafafa}
+ .paq{font-weight:600;font-family:Consolas,monospace} .id{font-family:Consolas,monospace;white-space:nowrap}
+ .fix{white-space:nowrap} .fix span,.nada{color:#c00;font-weight:600}
+ .num{text-align:center;font-weight:600}
+ .desc{color:#444} tr.sin-parche td{background:#fdeaea}
+ .nota{background:#f4f4f4;border-left:4px solid #1F3864;padding:10px 14px;margin:18px 0;font-size:13px}
+ @media print{body{margin:0;max-width:none} .t{break-inside:avoid} tr{break-inside:avoid}}
+</style></head><body>
+<h1>Informe de dependencias · pip-audit</h1>
+<p class="sub">LicitaFácil · generado el 12/12/2026 a partir de <code>pip_audit.json</code></p>
+
+<div class="tarjetas">
+  <div class="t"><b>68</b><span>dependencias auditadas</span></div>
+  <div class="t"><b>2</b><span>paquetes afectados</span></div>
+  <div class="t"><b>29</b><span>vulnerabilidades</span></div>
+  <div class="t"><b>1</b><span>sin parche disponible</span></div>
+</div>
+
+<h2>Resumen por paquete</h2>
+<table><tr><th>Paquete</th><th>Versión</th><th>Vulns.</th><th>Corrección más alta</th><th>Acción</th></tr>
+<tr>
+      <td class="paq">pypdf</td><td>6.17.0</td>
+      <td class="num">25</td>
+      <td>6.21.4</td>
+      <td>Actualizar a 6.21.4 o superior</td></tr><tr>
+      <td class="paq">orjson</td><td>3.13.0</td>
+      <td class="num">4</td>
+      <td><span class="nada">ninguna</span></td>
+      <td>Sin versión corregida publicada: registrar como riesgo aceptado</td></tr></table>
+
+<div class="nota"><b>Cómo leer la columna de corrección.</b> Una celda con versión significa que el
+problema se resuelve actualizando. Una celda marcada en rojo significa que no existe versión
+corregida publicada: actualizar no resuelve nada y corresponde registrar el riesgo como aceptado,
+con su justificación, y repetir la auditoría más adelante.</div>
+
+<h2>Detalle de las 29 vulnerabilidades</h2>
+<table><tr><th>Paquete</th><th>Versión</th><th>Identificador</th><th>Corregida en</th><th>Descripción</th></tr>
+<tr class="">
+      <td class="paq">pypdf</td>
+      <td>6.17.0</td>
+      <td class="id">PYSEC-2026-4153</td>
+      <td class="fix">6.18.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires reading a PDF document with long indirect object headers, not terminated by whitespace.  ### Patches  This has been fixed in [pypdf==6.18.0](https://github.com/py-pdf/pypdf/releases/tag/6.18.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4055](https://github.com/py-pdf/pypdf/pull/4055).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4154</td>
+      <td class="fix">6.18.1</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory consumption. This requires parsing the `/ToUnicode` entry of a font with unusually large values, for example during text extraction.  ### Patches  This has been fixed in [pypdf==6.18.1](https://github.com/py-pdf/pypdf/releases/tag/6.18.1).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4071](https://github.com/py-pdf/pypdf/pull/4071).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4160</td>
+      <td class="fix">6.19.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory consumption. This requires accessing the page labels of a document with large alphabetical labels.  ### Patches  This has been fixed in [pypdf==6.19.0](https://github.com/py-pdf/pypdf/releases/tag/6.19.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4096](https://github.com/py-pdf/pypdf/pull/4096).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4159</td>
+      <td class="fix">6.19.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires accessing the embedded files through the dictionary-based API.  ### Patches  This has been fixed in [pypdf==6.19.0](https://github.com/py-pdf/pypdf/releases/tag/6.19.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4081](https://github.com/py-pdf/pypdf/pull/4081).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4156</td>
+      <td class="fix">6.18.1</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires a partially malformed `/FlateDecode` stream, where the byte-by-byte decompression is used.  ### Patches  This has been fixed in [pypdf==6.18.1](https://github.com/py-pdf/pypdf/releases/tag/6.18.1).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4073](https://github.com/py-pdf/pypdf/pull/4073).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4155</td>
+      <td class="fix">6.18.1</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory consumption. This requires parsing the `/Widths` entry of a TrueType or Type1 fonts with unusually large values, for example during text extraction.  ### Patches  This has been fixed in [pypdf==6.18.1](https://github.com/py-pdf/pypdf/releases/tag/6.18.1).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4072](https://github.com/py-pdf/pypdf/pull/4072).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4157</td>
+      <td class="fix">6.19.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires updating form field values with flattening enabled, which triggers appearance stream generation.  ### Patches  This has been fixed in [pypdf==6.19.0](https://github.com/py-pdf/pypdf/releases/tag/6.19.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4087](https://github.com/py-pdf/pypdf/pull/4087).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113792</td>
+      <td class="fix">6.20.1</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires calling `find_outline_item` on a `PdfWriter`.  ### Patches  This has been fixed in [pypdf==6.20.1](https://github.com/py-pdf/pypdf/releases/tag/6.20.1).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4188](https://github.com/py-pdf/pypdf/pull/4188).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113795</td>
+      <td class="fix">6.20.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory consumption. This requires accessing any stream with a large amount of filters or multiple filters which pass around large amounts of data.  ### Patches  This has been fixed in [pypdf==6.20.0](https://github.com/py-pdf/pypdf/releases/tag/6.20.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4173](https://github.com/py-pdf/pypdf/pull/4173).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113793</td>
+      <td class="fix">6.20.1</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires removing an object from a tree, for example an outline item.  ### Patches  This has been fixed in [pypdf==6.20.1](https://github.com/py-pdf/pypdf/releases/tag/6.20.1).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4188](https://github.com/py-pdf/pypdf/pull/4188).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113794</td>
+      <td class="fix">6.20.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires an incomplete file which ends inside the xref table.  ### Patches  This has been fixed in [pypdf==6.20.0](https://github.com/py-pdf/pypdf/releases/tag/6.20.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4170](https://github.com/py-pdf/pypdf/pull/4170).  ### Notes  This has been reported through both the secure channel and as a public issue at [#4169](https://github.com/py-pdf/pypdf/issues/4169).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113786</td>
+      <td class="fix">6.21.1</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to arbitrary image parsers being called. This requires loading an image which claims to use the `/DCTDecode` filter (JPEG data).  Users which do not have the optional *Pillow* dependency installed in their environment are not affected.  ### Patches  This has been fixed in [pypdf==6.21.1](https://github.com/py-pdf/pypdf/releases/tag/6.21.1).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4222](https://github.com/py-pdf/pypdf/pull/4222).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113791</td>
+      <td class="fix">6.21.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires parsing content streams with many small operations.  ### Patches  This has been fixed in [pypdf==6.21.0](https://github.com/py-pdf/pypdf/releases/tag/6.21.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4218](https://github.com/py-pdf/pypdf/pull/4218).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113790</td>
+      <td class="fix">6.21.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires parsing arrays and/or dictionaries with lots of elements.  ### Patches  This has been fixed in [pypdf==6.21.0](https://github.com/py-pdf/pypdf/releases/tag/6.21.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4218](https://github.com/py-pdf/pypdf/pull/4218).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-113789</td>
+      <td class="fix">6.21.0</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory usage and/or long runtimes. This requires retrieving the form fields of a document.  ### Patches  This has been fixed in [pypdf==6.21.0](https://github.com/py-pdf/pypdf/releases/tag/6.21.0).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4219](https://github.com/py-pdf/pypdf/pull/4219).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-115572</td>
+      <td class="fix">6.21.2</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires loading relevant parts of a file (like their pages) where the same, but non-existent indirect object is referenced multiple times.  ### Patches  This has been fixed in [pypdf==6.21.2](https://github.com/py-pdf/pypdf/releases/tag/6.21.2).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4240](https://github.com/py-pdf/pypdf/pull/4240).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-115585</td>
+      <td class="fix">6.21.2</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires cross-reference streams with repeated malformed cross-reference streams.  ### Patches  This has been fixed in [pypdf==6.21.2](https://github.com/py-pdf/pypdf/releases/tag/6.21.2).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4240](https://github.com/py-pdf/pypdf/pull/4240).  ### Notes  This is a follow-up to https://github.com/py-pdf/pypdf/security/advisories/GHSA-55h5-xmcq-c37v, which had the side-effect of still loading the whole stream again despite the cache being present.</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-115580</td>
+      <td class="fix">6.21.2</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to long runtimes. This requires opening a file with large/wrong upper limits in the xref table.  ### Patches  This has been fixed in [pypdf==6.21.2](https://github.com/py-pdf/pypdf/releases/tag/6.21.2).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4239](https://github.com/py-pdf/pypdf/pull/4239).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119208</td>
+      <td class="fix">6.21.3</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large runtimes/memory usage. This requires accessing the page count of an encrypted PDF file, which itself declares a wrong `/Count` value.  ### Patches  This has been fixed in [pypdf==6.21.3](https://github.com/py-pdf/pypdf/releases/tag/6.21.3).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4270](https://github.com/py-pdf/pypdf/pull/4270).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119206</td>
+      <td class="fix">6.21.3</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large runtimes. This requires retrieving the page labels of a file.  ### Patches  This has been fixed in [pypdf==6.21.3](https://github.com/py-pdf/pypdf/releases/tag/6.21.3).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4251](https://github.com/py-pdf/pypdf/pull/4251).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119209</td>
+      <td class="fix">6.21.3</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires opening a file with cross-reference streams.  ### Patches  This has been fixed in [pypdf==6.21.3](https://github.com/py-pdf/pypdf/releases/tag/6.21.3).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4269](https://github.com/py-pdf/pypdf/pull/4269).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119207</td>
+      <td class="fix">6.21.3</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires loading an invalid dictionary.  ### Patches  This has been fixed in [pypdf==6.21.3](https://github.com/py-pdf/pypdf/releases/tag/6.21.3).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4265](https://github.com/py-pdf/pypdf/pull/4265).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119203</td>
+      <td class="fix">6.21.4</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires opening an incomplete file without a `trailer`.  ### Patches  This has been fixed in [pypdf==6.21.4](https://github.com/py-pdf/pypdf/releases/tag/6.21.4).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4289](https://github.com/py-pdf/pypdf/pull/4289).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119205</td>
+      <td class="fix">6.21.4</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to an infinite loop. This requires cloning/duplicating a `DictionaryObject`.  ### Patches  This has been fixed in [pypdf==6.21.4](https://github.com/py-pdf/pypdf/releases/tag/6.21.4).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4288](https://github.com/py-pdf/pypdf/pull/4288).</td>
+    </tr><tr class="">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">CVE-2026-119204</td>
+      <td class="fix">6.21.4</td>
+      <td class="desc">### Impact  An attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires parsing the page tree with many shared resources.  ### Patches  This has been fixed in [pypdf==6.21.4](https://github.com/py-pdf/pypdf/releases/tag/6.21.4).  ### Workarounds  If you cannot upgrade yet, consider applying the changes from PR [#4290](https://github.com/py-pdf/pypdf/pull/4290).</td>
+    </tr><tr class="sin-parche">
+      <td class="paq">orjson</td>
+      <td>3.13.0</td>
+      <td class="id">PYSEC-2026-4404</td>
+      <td class="fix"><span>sin parche</span></td>
+      <td class="desc">When `orjson.dumps()` serializes a list or tuple in its default compact format, strings can consume the space reserved for subsequent numbers. In release builds, the serializer writes those numbers without checking how much space remains in the output buffer.  An attacker who controls the contents of the list or tuple can trigger a heap buffer overflow that crashes the process or exposes data from an earlier request in the returned JSON. Depending on the heap layout, subsequent use of a corrupted object can allow arbitrary code execution.</td>
+    </tr><tr class="sin-parche">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4405</td>
+      <td class="fix"><span>sin parche</span></td>
+      <td class="desc">`orjson.loads()` reads the buffer address and length of a C-contiguous `memoryview` without checking whether the view has been released. If an application passes a released view after its backing storage has been freed, the decoder reads from freed memory. This can crash the process or expose data from another request if the allocator has reused the memory for that request.</td>
+    </tr><tr class="sin-parche">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4403</td>
+      <td class="fix"><span>sin parche</span></td>
+      <td class="desc">`orjson.loads()` caches JSON object keys by a 64-bit hash. When two keys have the same hash, the decoder reuses the cached key without comparing the strings.  An attacker can supply a colliding key to make the decoder assign a value to the wrong field in the same document or in a later request handled by the same process. This can hide or overwrite a field used for authorization and bypass access controls, even if the application verifies a signature over the original JSON bytes.</td>
+    </tr><tr class="sin-parche">
+      <td class="paq"></td>
+      <td></td>
+      <td class="id">PYSEC-2026-4406</td>
+      <td class="fix"><span>sin parche</span></td>
+      <td class="desc">When `orjson.dumps()` serializes nested arrays in its default compact format, the array contents can exhaust the space reserved for the closing brackets. In release builds, the serializer can then write `]` past the end of the output buffer and corrupt the heap.  Versions 3.10.6 through 3.13.0 are affected on all platforms. In the 3.8.x series, only the following PyPI wheels are affected.  - macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.9 - musl-based Linux (musllinux), 3.8.4 through 3.8.6 - Windows, 3.8.4 and 3.8.6</td>
+    </tr></table>
+
+<div class="nota">Generado con pip-audit sobre <code>app/requirements.txt</code>. Los resultados
+dependen de la fecha, porque la base de avisos de seguridad de Python se actualiza de forma continua.</div>
+</body></html>

@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "LicitaFácil: app local (puerto 5000)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "flask",
+      "cwd": "${workspaceFolder}/app",
+      "args": ["--app", "app", "run", "--port", "5000", "--no-debugger", "--no-reload", "--with-threads"],
+      "env": {"LANGSMITH_TRACING": "false"},
+      "justMyCode": true
+    },
+    {
+      "name": "Locust: interfaz web (http://localhost:8089)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "locust",
+      "cwd": "${workspaceFolder}",
+      "args": ["-f", "pruebas_carga/locustfile.py", "--host", "http://127.0.0.1:5000"],
+      "justMyCode": true
+    },
+    {
+      "name": "Locust: 50 usuarios, 2 min, guarda evidencia (sin interfaz)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "locust",
+      "cwd": "${workspaceFolder}",
+      "args": [
+        "-f", "pruebas_carga/locustfile.py", "--host", "http://127.0.0.1:5000",
+        "--headless", "-u", "50", "-r", "5", "-t", "2m",
+        "--csv", "pruebas_carga/resultados/carga_50u",
+        "--html", "pruebas_carga/resultados/carga_50u.html"
+      ],
+      "justMyCode": true
+    }
+  ]
+}

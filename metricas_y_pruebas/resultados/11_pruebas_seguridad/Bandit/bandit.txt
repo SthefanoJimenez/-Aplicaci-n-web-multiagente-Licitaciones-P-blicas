@@ -1,0 +1,255 @@
+Run started:2026-12-12 09:59:42.134297+00:00
+
+Test results:
+>> Issue: [B201:flask_debug_true] A Flask app appears to be run with debug=True, which exposes the Werkzeug debugger and allows the execution of arbitrary code.
+   Severity: High   Confidence: Medium
+   CWE: CWE-94 (https://cwe.mitre.org/data/definitions/94.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b201_flask_debug_true.html
+   Location: app/app.py:748:4
+747	if __name__ == "__main__":
+748	    app.run(debug=True)
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Use de 4 a 128 caracteres, con mayúscula, minúscula, número y símbolo.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/auth.py:37:15
+36	                                               (r"[A-Z]", r"[a-z]", r"[0-9]", r"[^\w\s]|_"))):
+37	        errors["password"] = "Use de 4 a 128 caracteres, con mayúscula, minúscula, número y símbolo."
+38	    if password != confirmation:
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Las contraseñas no coinciden.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/auth.py:39:15
+38	    if password != confirmation:
+39	        errors["password_confirm"] = "Las contraseñas no coinciden."
+40	    return errors
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'solo-para-desarrollo-local'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/auth.py:107:47
+106	    # una clave persistente; Render ya genera SECRET_KEY en render.yaml.
+107	    if not app.secret_key or app.secret_key == "solo-para-desarrollo-local":
+108	        if os.environ.get("RENDER"):
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'La contraseña actual no es correcta.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/auth.py:318:19
+317	        if len(previous) > 128:
+318	            errors["current_password"] = "La contraseña actual no es correcta."
+319	        if not errors:
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'Espere 15 minutos antes de volver a intentar.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/auth.py:323:27
+322	                if not accounts.record_attempt(factory, accounts.digest("change|" + str(g.current_user["id"]))):
+323	                    errors["current_password"] = "Espere 15 minutos antes de volver a intentar."
+324	                    return render_template("auth/change_password.html", errors=errors), 429
+
+--------------------------------------------------
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'La contraseña actual no es correcta.'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: app/auth.py:330:23
+329	                    return redirect(url_for("auth.login"))
+330	                errors["current_password"] = "La contraseña actual no es correcta."
+331	            except SQLAlchemyError:
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: app/ingest_job.py:562:4
+561	    """Qué OCR encuentra la app en esta computadora (para las bases escaneadas). No usa la base de datos."""
+562	    import subprocess
+563	    from services import bases_reader
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/ingest_job.py:569:18
+568	        try:
+569	            out = subprocess.run([tesseract, "--list-langs"], capture_output=True, text=True, timeout=30)
+570	            lines = (out.stdout + out.stderr).splitlines()
+
+--------------------------------------------------
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.
+   Severity: Medium   Confidence: Low
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html
+   Location: app/ingest_job.py:673:18
+672	            size, rows = conn.execute(text(
+673	                f"SELECT pg_total_relation_size('{table}'), (SELECT count(*) FROM {table})")).one()
+674	            total += size
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: app/services/bases_reader.py:9:0
+8	import shutil
+9	import subprocess
+10	import tempfile
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: app/services/bases_reader.py:102:22
+101	        try:
+102	            version = subprocess.run(["tar", "--version"], capture_output=True, text=True, timeout=10).stdout.lower()
+103	        except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:102:22
+101	        try:
+102	            version = subprocess.run(["tar", "--version"], capture_output=True, text=True, timeout=10).stdout.lower()
+103	        except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:122:16
+121	            try:
+122	                subprocess.run(command(str(source), str(out)), capture_output=True, timeout=300)
+123	            except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:219:21
+218	        try:
+219	            result = subprocess.run([tool, "-enc", "UTF-8", "-q", path, "-"], capture_output=True, timeout=120)
+220	        except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:391:16
+390	    try:
+391	        langs = subprocess.run([tesseract, "--list-langs"], capture_output=True, text=True, timeout=30)
+392	    except (OSError, subprocess.SubprocessError):
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:413:13
+412	def _tesseract(image, psm):
+413	    result = subprocess.run([tool_path("tesseract") or "tesseract", str(image), "stdout", "-l", "spa", "--psm", psm],
+414	                            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+415	    return clean_ocr(OCR_ORDINAL.sub("o", result.stdout)) if result.returncode == 0 else ""
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:520:12
+519	            prefix = Path(tmp) / f"p{n:04d}"
+520	            subprocess.run([tool_path("pdftoppm") or "pdftoppm", "-r", str(OCR_DPI), "-gray", "-f", str(n), "-l", str(n),
+521	                            str(pdf), str(prefix)],
+522	                           capture_output=True, timeout=300)
+523	            images = sorted(Path(tmp).glob(f"{prefix.name}*.pgm"))
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/bases_reader.py:665:23
+664	            try:
+665	                done = subprocess.run(command, capture_output=True, timeout=120)
+666	            except (OSError, subprocess.TimeoutExpired):
+
+--------------------------------------------------
+>> Issue: [B704:markupsafe_markup_xss] Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.
+   Severity: Medium   Confidence: High
+   CWE: CWE-79 (https://cwe.mitre.org/data/definitions/79.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b704_markupsafe_markup_xss.html
+   Location: app/services/chat_formatting.py:76:11
+75	    close_list()
+76	    return Markup("\n".join(output))
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: app/services/company_documents.py:6:0
+5	import re
+6	import subprocess
+7	import sys
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/company_documents.py:132:17
+131	    try:
+132	        result = subprocess.run([sys.executable, str(Path(__file__).with_name("pdf_validation.py"))],
+133	                                input=content, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+134	                                timeout=8, check=False)
+135	    except subprocess.TimeoutExpired:
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/services/company_documents.py:235:17
+234	    try:
+235	        result = subprocess.run([sys.executable, str(Path(__file__).with_name("pdf_text.py"))], input=content,
+236	                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=15, check=False)
+237	    except (subprocess.TimeoutExpired, OSError):
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 12378
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 20
+		Medium: 2
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 1
+		Medium: 7
+		High: 15
+Files skipped (0):
