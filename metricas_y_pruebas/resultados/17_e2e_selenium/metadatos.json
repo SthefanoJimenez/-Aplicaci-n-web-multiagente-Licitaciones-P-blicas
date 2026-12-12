@@ -1,0 +1,27 @@
+{
+  "script": "metricas_y_pruebas/scripts/17_e2e_selenium.py",
+  "fecha": "2026-12-12T10:19:09-05:00",
+  "commit": "e0ac5d8",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
+  },
+  "entradas": {},
+  "casos": 29,
+  "aprobados": 28,
+  "chrome": "158.0.8127.108",
+  "selenium": "4.55.0",
+  "headless": false,
+  "pausa_s": 0.8,
+  "duracion_total_s": 95.8,
+  "momento_utc": "2026-12-12T15:19:09+00:00"
+}
