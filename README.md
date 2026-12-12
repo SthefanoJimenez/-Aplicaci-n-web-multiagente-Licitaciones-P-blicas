@@ -91,6 +91,8 @@ El sistema está construido sobre **Flask**, orquestado con **LangGraph** (`Stat
    pytest
    ```
 
+   [Pruebas unitarias, escenarios y evidencia de ejecución](docs/evidencias/unitarias/README.md).
+
 ---
 
 ## Guía de Despliegue en Render (Recomendado)
