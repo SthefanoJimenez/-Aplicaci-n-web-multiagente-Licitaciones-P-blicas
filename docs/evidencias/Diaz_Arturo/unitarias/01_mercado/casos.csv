@@ -50,4 +50,4 @@ UT-035,app/tests/test_panorama.py::test_overview_totals_match_filters,APROBADO,0
 UT-036,app/tests/test_rn002.py::test_invalid_key_does_not_use_fallback,APROBADO,0.001
 UT-037,app/tests/test_rn002.py::test_retries_and_reports_the_code_without_fallback,APROBADO,0.011
 UT-038,app/tests/test_rn002.py::test_uses_fallback_model_when_primary_is_unavailable,APROBADO,0.008
-UT-039,app/tests/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado,APROBADO,0.000
+UT-039,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado,APROBADO,0.000

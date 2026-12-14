@@ -36,4 +36,4 @@ app/tests/test_panorama.py::test_overview_totals_match_filters
 app/tests/test_rn002.py::test_invalid_key_does_not_use_fallback
 app/tests/test_rn002.py::test_retries_and_reports_the_code_without_fallback
 app/tests/test_rn002.py::test_uses_fallback_model_when_primary_is_unavailable
-app/tests/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado

@@ -10,13 +10,13 @@ UT-054,app/tests/test_hu012_consorcio.py::test_sin_requisitos_no_hay_evaluacion_
 UT-055,app/tests/test_hu012_consorcio.py::test_suma_ventas_facturado_y_personal_pero_toma_el_mayor_de_los_anios,APROBADO,0.008
 UT-056,app/tests/test_hu012_consorcio.py::test_una_integrante_sin_perfil_no_se_suma_y_se_avisa,APROBADO,0.000
 UT-057,app/tests/test_hu012_consorcio.py::test_valida_los_requisitos_escritos_por_el_usuario,APROBADO,0.000
-UT-058,app/tests/test_miapi_ruc_unitario.py::test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil,APROBADO,0.001
-UT-059,app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[sin-registro],APROBADO,0.001
-UT-059,app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[no-encontrado],APROBADO,0.013
-UT-059,app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[cuota],APROBADO,0.001
-UT-059,app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[credencial-rechazada],APROBADO,0.001
-UT-060,app/tests/test_miapi_ruc_unitario.py::test_respuesta_con_otro_ruc_se_descarta,APROBADO,0.000
-UT-061,app/tests/test_miapi_ruc_unitario.py::test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor,APROBADO,0.000
+UT-058,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil,APROBADO,0.001
+UT-059,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[sin-registro],APROBADO,0.001
+UT-059,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[no-encontrado],APROBADO,0.013
+UT-059,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[cuota],APROBADO,0.001
+UT-059,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[credencial-rechazada],APROBADO,0.001
+UT-060,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_respuesta_con_otro_ruc_se_descarta,APROBADO,0.000
+UT-061,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor,APROBADO,0.000
 UT-062,app/tests/test_password_recovery.py::test_https_email_transport_for_render_free,APROBADO,0.024
 UT-063,app/tests/test_password_recovery.py::test_https_transport_requires_key_and_does_not_fall_back_to_smtp,APROBADO,0.000
 UT-064,app/tests/test_password_recovery.py::test_smtp_tls_and_fixed_fragment_link,APROBADO,0.010
@@ -33,17 +33,17 @@ UT-074,app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_rejec
 UT-075,app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_uses_an_inclusive_integer_range,APROBADO,0.002
 UT-076,app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_accepts_names_codes_and_mixed_comma_lists,APROBADO,0.009
 UT-077,app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_rejects_invalid_list_items_even_with_a_valid_neighbor,APROBADO,0.001
-UT-078,"app/tests/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1234,50-expected0]",APROBADO,0.001
-UT-078,"app/tests/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1,234.50-None]",APROBADO,0.000
-UT-079,app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[0-24],APROBADO,0.013
-UT-079,app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[11-35],APROBADO,0.000
-UT-079,app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[12-None],APROBADO,0.000
-UT-080,app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[once-cifras],APROBADO,0.000
-UT-080,app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[diez-cifras],APROBADO,0.001
-UT-080,app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[doce-cifras],APROBADO,0.008
-UT-080,app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[espacio],APROBADO,0.000
-UT-080,app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[digitos-unicode],APROBADO,0.000
-UT-080,app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[entero],APROBADO,0.000
+UT-078,"docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1234,50-expected0]",APROBADO,0.001
+UT-078,"docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1,234.50-None]",APROBADO,0.000
+UT-079,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[0-24],APROBADO,0.013
+UT-079,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[11-35],APROBADO,0.000
+UT-079,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[12-None],APROBADO,0.000
+UT-080,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[once-cifras],APROBADO,0.000
+UT-080,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[diez-cifras],APROBADO,0.001
+UT-080,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[doce-cifras],APROBADO,0.008
+UT-080,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[espacio],APROBADO,0.000
+UT-080,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[digitos-unicode],APROBADO,0.000
+UT-080,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[entero],APROBADO,0.000
 UT-081,app/tests/test_taller_s14.py::test_la_busqueda_por_palabras_clave,APROBADO,0.000
 UT-082,app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Suscripci\xf3n de una licencia de gestor de contenido y sus extensiones para 180 usuarios por 12 meses-None],APROBADO,0.000
 UT-082,app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n e implementaci\xf3n de un sistema inform\xe1tico de gesti\xf3n de recetas e insumos-None],APROBADO,0.009
@@ -56,11 +56,11 @@ UT-082,app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias
 UT-082,app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de servidores tipo rack-experiencia],APROBADO,0.000
 UT-082,app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de c\xe1maras de videovigilancia para la municipalidad-palabra clave],APROBADO,0.000
 UT-083,app/tests/test_taller_s14.py::test_solo_suman_los_contratos_parecidos_y_del_mismo_objeto,APROBADO,0.000
-UT-084,app/tests/test_validaciones_empresa_unitarias.py::test_fecha_de_vencimiento_anterior_al_inicio_es_invalida,APROBADO,0.000
-UT-085,app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[limite-valido],APROBADO,0.009
-UT-085,app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[sin-simbolo],APROBADO,0.000
-UT-085,app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[confirmacion-distinta],APROBADO,0.000
-UT-086,app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[antes-del-inicio],APROBADO,0.000
-UT-086,app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[inicio],APROBADO,0.000
-UT-086,app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[dia-del-vencimiento],APROBADO,0.000
-UT-086,app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[despues-del-vencimiento],APROBADO,0.000
+UT-084,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_fecha_de_vencimiento_anterior_al_inicio_es_invalida,APROBADO,0.000
+UT-085,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[limite-valido],APROBADO,0.009
+UT-085,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[sin-simbolo],APROBADO,0.000
+UT-085,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[confirmacion-distinta],APROBADO,0.000
+UT-086,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[antes-del-inicio],APROBADO,0.000
+UT-086,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[inicio],APROBADO,0.000
+UT-086,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[dia-del-vencimiento],APROBADO,0.000
+UT-086,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[despues-del-vencimiento],APROBADO,0.000

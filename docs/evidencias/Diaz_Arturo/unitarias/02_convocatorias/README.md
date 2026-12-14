@@ -54,7 +54,7 @@ Abrir «Convocatorias vigentes». Revisar las filas marcadas y comparar la colum
 | UT-048 | [test_hu018_etapa_cronograma.py#L97](../../../../../app/tests/test_hu018_etapa_cronograma.py#L97-L110) | 1 |
 | UT-049 | [test_hu018_etapa_cronograma.py#L86](../../../../../app/tests/test_hu018_etapa_cronograma.py#L86-L91) | 1 |
 | UT-050 | [test_hu018_etapa_cronograma.py#L120](../../../../../app/tests/test_hu018_etapa_cronograma.py#L120-L126) | 1 |
-| UT-051 | [test_servicios_unitarios.py#L24](../../../../../app/tests/test_servicios_unitarios.py#L24-L31) | 1 |
+| UT-051 | [test_servicios_unitarios.py#L24](../pruebas/test_servicios_unitarios.py#L24-L31) | 1 |
 
 ### UT-040 Calendar dates and instants
 
@@ -179,8 +179,8 @@ Abrir «Convocatorias vigentes». Revisar las filas marcadas y comparar la colum
 
 ### UT-051 Alcance deduplica el rubro y filtra por categoria
 
-**Código.** [test_servicios_unitarios.py#L24](../../../../../app/tests/test_servicios_unitarios.py#L24-L31)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria`
+**Código.** [test_servicios_unitarios.py#L24](../pruebas/test_servicios_unitarios.py#L24-L31)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria`
 
 1. **Preparación.** Prepare un perfil de bienes con el rubro 3011 repetido y tres convocatorias que varían por categoría o rubro.
 2. **Ejecución.** Construya el alcance del perfil y filtre los candidatos.

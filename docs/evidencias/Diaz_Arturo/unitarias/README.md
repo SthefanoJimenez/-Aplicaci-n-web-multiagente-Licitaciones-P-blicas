@@ -31,7 +31,7 @@ $pythonPruebas = ".\.venv\Scripts\python.exe"
 $env:PYTHON_DOTENV_DISABLED = '1'
 ```
 
-3. Ejecute la selección consolidada. Para un módulo, cambie la ruta por el archivo de selección que indica su README. El ejecutor prepara bases SQLite temporales y deja en blanco las credenciales de servicios externos.
+3. Pegue las dos líneas siguientes en PowerShell para ejecutar los cinco módulos. El prefijo `@` indica que pytest debe leer la lista de casos desde el archivo. Para ejecutar un solo módulo, use el archivo de selección indicado en su README. El ejecutor prepara bases SQLite temporales y deja en blanco las credenciales de servicios externos.
 
 ```powershell
 $seleccion = '@docs/evidencias/Diaz_Arturo/unitarias/seleccion.txt'
@@ -47,6 +47,8 @@ $caso = 'app/tests/test_panorama.py::test_overview_totals_match_filters'
 
 5. Compruebe el estado `PASSED` y el resumen. Para ver los identificadores parametrizados antes de ejecutarlos, agregue `--collect-only`. Puede copiar la ruta completa de cualquier variante desde la matriz CSV de su módulo. En Windows se omite UT-065 por la dependencia del módulo `resource`.
 
+Para ejecutar este paso en una terminal nueva, vuelva a asignar `$pythonPruebas = ".\.venv\Scripts\python.exe"` desde la raíz del proyecto. El reporte JUnit se genera en esa carpeta.
+
 En Linux o macOS, cree el entorno con `python3.12 -m venv .venv`, actívelo con `source .venv/bin/activate` y use `python` en lugar de `& $pythonPruebas`. Antes de ejecutar pytest, defina `export PYTHON_DOTENV_DISABLED=1`. Puede pasar el selector o el argumento `'@docs/evidencias/Diaz_Arturo/unitarias/seleccion.txt'` directamente entre comillas.
 
 ## Resultados consolidados
@@ -56,6 +58,6 @@ El 13 de diciembre de 2026 se ejecutaron **281 casos y 35 subpruebas** en Linux,
 - [Salida de pytest](salida.txt).
 - [Resultado consolidado JUnit](resultado.xml).
 - [Lista de selectores](seleccion.txt).
-- [Pruebas de consulta de RUC con un proveedor simulado](../../../../app/tests/test_miapi_ruc_unitario.py).
+- [Pruebas de consulta de RUC con un proveedor simulado](pruebas/test_miapi_ruc_unitario.py).
 
-El [registro histórico de 142 casos y 35 subpruebas](https://github.com/SthefanoJimenez/-Aplicaci-n-web-multiagente-Licitaciones-P-blicas/blob/391b6871e4af3ceb7cd6391361ba954f0cb36d8e/docs/evidencias/unitarias/README.md) corresponde a la selección inicial publicada el 12 de diciembre. Las capturas de interfaz incluidas en esta entrega provienen de las comprobaciones manuales indicadas en cada módulo.
+Las salidas y los reportes JUnit de la ejecución original conservan los nombres de archivo registrados ese día. Los archivos de selección indican las rutas que se usan actualmente. Las capturas corresponden a las comprobaciones manuales descritas en cada módulo.

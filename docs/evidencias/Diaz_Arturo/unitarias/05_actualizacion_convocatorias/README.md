@@ -86,7 +86,7 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 | UT-174 | [test_requisitos_analizados.py#L72](../../../../../app/tests/test_requisitos_analizados.py#L72-L76) | 1 |
 | UT-175 | [test_requisitos_analizados.py#L61](../../../../../app/tests/test_requisitos_analizados.py#L61-L69) | 1 |
 | UT-176 | [test_requisitos_analizados.py#L92](../../../../../app/tests/test_requisitos_analizados.py#L92-L99) | 1 |
-| UT-177 | [test_servicios_unitarios.py#L34](../../../../../app/tests/test_servicios_unitarios.py#L34-L43) | 1 |
+| UT-177 | [test_servicios_unitarios.py#L34](../pruebas/test_servicios_unitarios.py#L34-L43) | 1 |
 
 ### UT-134 Categoria de la fuente
 
@@ -563,8 +563,8 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 ### UT-177 Prioridad de lectura respeta la actividad y la categoria
 
-**Código.** [test_servicios_unitarios.py#L34](../../../../../app/tests/test_servicios_unitarios.py#L34-L43)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_prioridad_de_lectura_respeta_la_actividad_y_la_categoria`
+**Código.** [test_servicios_unitarios.py#L34](../pruebas/test_servicios_unitarios.py#L34-L43)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_prioridad_de_lectura_respeta_la_actividad_y_la_categoria`
 
 1. **Preparación.** Prepare un perfil de servicios interesado en videovigilancia y tres convocatorias: cámara afín, transporte y cámara de bienes.
 2. **Ejecución.** Evalúe cuáles convocatorias deben priorizarse para lectura.

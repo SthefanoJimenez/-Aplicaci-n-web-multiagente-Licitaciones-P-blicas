@@ -57,10 +57,10 @@ Abrir el formulario de empresa y escribir una cadena extensa en el campo «Nombr
 | UT-055 | [test_hu012_consorcio.py#L66](../../../../../app/tests/test_hu012_consorcio.py#L66-L71) | 1 |
 | UT-056 | [test_hu012_consorcio.py#L74](../../../../../app/tests/test_hu012_consorcio.py#L74-L79) | 1 |
 | UT-057 | [test_hu012_consorcio.py#L114](../../../../../app/tests/test_hu012_consorcio.py#L114-L120) | 1 |
-| UT-058 | [test_miapi_ruc_unitario.py#L16](../../../../../app/tests/test_miapi_ruc_unitario.py#L16-L35) | 1 |
-| UT-059 | [test_miapi_ruc_unitario.py#L64](../../../../../app/tests/test_miapi_ruc_unitario.py#L64-L73) | 4 |
-| UT-060 | [test_miapi_ruc_unitario.py#L48](../../../../../app/tests/test_miapi_ruc_unitario.py#L48-L55) | 1 |
-| UT-061 | [test_miapi_ruc_unitario.py#L38](../../../../../app/tests/test_miapi_ruc_unitario.py#L38-L45) | 1 |
+| UT-058 | [test_miapi_ruc_unitario.py#L16](../pruebas/test_miapi_ruc_unitario.py#L16-L35) | 1 |
+| UT-059 | [test_miapi_ruc_unitario.py#L64](../pruebas/test_miapi_ruc_unitario.py#L64-L73) | 4 |
+| UT-060 | [test_miapi_ruc_unitario.py#L48](../pruebas/test_miapi_ruc_unitario.py#L48-L55) | 1 |
+| UT-061 | [test_miapi_ruc_unitario.py#L38](../pruebas/test_miapi_ruc_unitario.py#L38-L45) | 1 |
 | UT-062 | [test_password_recovery.py#L189](../../../../../app/tests/test_password_recovery.py#L189-L209) | 1 |
 | UT-063 | [test_password_recovery.py#L226](../../../../../app/tests/test_password_recovery.py#L226-L228) | 1 |
 | UT-064 | [test_password_recovery.py#L165](../../../../../app/tests/test_password_recovery.py#L165-L179) | 1 |
@@ -77,15 +77,15 @@ Abrir el formulario de empresa y escribir una cadena extensa en el campo «Nombr
 | UT-075 | [test_profile_fields.py#L7](../../../../../app/tests/test_profile_fields.py#L7-L13) | 1 |
 | UT-076 | [test_profile_fields.py#L20](../../../../../app/tests/test_profile_fields.py#L20-L23) | 1 |
 | UT-077 | [test_profile_fields.py#L25](../../../../../app/tests/test_profile_fields.py#L25-L29) | 1 |
-| UT-078 | [test_servicios_unitarios.py#L72](../../../../../app/tests/test_servicios_unitarios.py#L72-L85) | 2 |
-| UT-079 | [test_servicios_unitarios.py#L64](../../../../../app/tests/test_servicios_unitarios.py#L64-L68) | 3 |
-| UT-080 | [test_servicios_unitarios.py#L20](../../../../../app/tests/test_servicios_unitarios.py#L20-L21) | 6 |
+| UT-078 | [test_servicios_unitarios.py#L72](../pruebas/test_servicios_unitarios.py#L72-L85) | 2 |
+| UT-079 | [test_servicios_unitarios.py#L64](../pruebas/test_servicios_unitarios.py#L64-L68) | 3 |
+| UT-080 | [test_servicios_unitarios.py#L20](../pruebas/test_servicios_unitarios.py#L20-L21) | 6 |
 | UT-081 | [test_taller_s14.py#L53](../../../../../app/tests/test_taller_s14.py#L53-L58) | 1 |
 | UT-082 | [test_taller_s14.py#L47](../../../../../app/tests/test_taller_s14.py#L47-L50) | 10 |
 | UT-083 | [test_taller_s14.py#L61](../../../../../app/tests/test_taller_s14.py#L61-L64) | 1 |
-| UT-084 | [test_validaciones_empresa_unitarias.py#L21](../../../../../app/tests/test_validaciones_empresa_unitarias.py#L21-L28) | 1 |
-| UT-085 | [test_validaciones_empresa_unitarias.py#L17](../../../../../app/tests/test_validaciones_empresa_unitarias.py#L17-L18) | 3 |
-| UT-086 | [test_validaciones_empresa_unitarias.py#L37](../../../../../app/tests/test_validaciones_empresa_unitarias.py#L37-L39) | 4 |
+| UT-084 | [test_validaciones_empresa_unitarias.py#L21](../pruebas/test_validaciones_empresa_unitarias.py#L21-L28) | 1 |
+| UT-085 | [test_validaciones_empresa_unitarias.py#L17](../pruebas/test_validaciones_empresa_unitarias.py#L17-L18) | 3 |
+| UT-086 | [test_validaciones_empresa_unitarias.py#L37](../pruebas/test_validaciones_empresa_unitarias.py#L37-L39) | 4 |
 
 ### UT-052 Caso de aceptacion 30 30 y 50 mil cubren una base de 100 mil
 
@@ -155,8 +155,8 @@ Abrir el formulario de empresa y escribir una cadena extensa en el campo «Nombr
 
 ### UT-058 Consulta envia bearer y devuelve los campos del perfil
 
-**Código.** [test_miapi_ruc_unitario.py#L16](../../../../../app/tests/test_miapi_ruc_unitario.py#L16-L35)
-**Selector.** `app/tests/test_miapi_ruc_unitario.py::test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil`
+**Código.** [test_miapi_ruc_unitario.py#L16](../pruebas/test_miapi_ruc_unitario.py#L16-L35)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil`
 
 1. **Preparación.** Simule el proveedor de RUC con un JSON de una empresa ficticia y configure un token de prueba.
 2. **Ejecución.** Ejecute la consulta del RUC interceptando el GET y su tiempo de espera.
@@ -166,8 +166,8 @@ Abrir el formulario de empresa y escribir una cadena extensa en el campo «Nombr
 
 ### UT-059 Error del proveedor se convierte en un mensaje para el perfil
 
-**Código.** [test_miapi_ruc_unitario.py#L64](../../../../../app/tests/test_miapi_ruc_unitario.py#L64-L73)
-**Selector.** `app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil`
+**Código.** [test_miapi_ruc_unitario.py#L64](../pruebas/test_miapi_ruc_unitario.py#L64-L73)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil`
 
 1. **Preparación.** Simule cuatro respuestas de error del proveedor: 404, 422, 429 y 401.
 2. **Ejecución.** Ejecute la consulta por separado con cada error remoto.
@@ -177,8 +177,8 @@ Abrir el formulario de empresa y escribir una cadena extensa en el campo «Nombr
 
 ### UT-060 Respuesta con otro ruc se descarta
 
-**Código.** [test_miapi_ruc_unitario.py#L48](../../../../../app/tests/test_miapi_ruc_unitario.py#L48-L55)
-**Selector.** `app/tests/test_miapi_ruc_unitario.py::test_respuesta_con_otro_ruc_se_descarta`
+**Código.** [test_miapi_ruc_unitario.py#L48](../pruebas/test_miapi_ruc_unitario.py#L48-L55)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_respuesta_con_otro_ruc_se_descarta`
 
 1. **Preparación.** Haga que el proveedor simulado devuelva un RUC diferente del solicitado.
 2. **Ejecución.** Consulte el identificador de prueba.
@@ -188,8 +188,8 @@ Abrir el formulario de empresa y escribir una cadena extensa en el campo «Nombr
 
 ### UT-061 Ruc incompleto se rechaza sin llamar al proveedor
 
-**Código.** [test_miapi_ruc_unitario.py#L38](../../../../../app/tests/test_miapi_ruc_unitario.py#L38-L45)
-**Selector.** `app/tests/test_miapi_ruc_unitario.py::test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor`
+**Código.** [test_miapi_ruc_unitario.py#L38](../pruebas/test_miapi_ruc_unitario.py#L38-L45)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor`
 
 1. **Preparación.** Use un RUC de diez cifras y una función que detecta llamadas inesperadas al proveedor.
 2. **Ejecución.** Ejecute la consulta de RUC.
@@ -377,8 +377,8 @@ Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
 ### UT-078 Experiencia de empresa valida y normaliza monto
 
-**Código.** [test_servicios_unitarios.py#L72](../../../../../app/tests/test_servicios_unitarios.py#L72-L85)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto`
+**Código.** [test_servicios_unitarios.py#L72](../pruebas/test_servicios_unitarios.py#L72-L85)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto`
 
 1. **Preparación.** Prepare un contrato de servicio con fecha fija y dos formatos de importe, uno válido y otro con separador de miles.
 2. **Ejecución.** Valide ambos registros de experiencia.
@@ -388,8 +388,8 @@ Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
 ### UT-079 Experiencia del personal se convierte a meses
 
-**Código.** [test_servicios_unitarios.py#L64](../../../../../app/tests/test_servicios_unitarios.py#L64-L68)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses`
+**Código.** [test_servicios_unitarios.py#L64](../pruebas/test_servicios_unitarios.py#L64-L68)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses`
 
 1. **Preparación.** Prepare un perfil profesional con dos años y 0, 11 o 12 meses.
 2. **Ejecución.** Valide por separado los tres valores.
@@ -399,8 +399,8 @@ Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
 ### UT-080 Ruc valida el formato del perfil
 
-**Código.** [test_servicios_unitarios.py#L20](../../../../../app/tests/test_servicios_unitarios.py#L20-L21)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil`
+**Código.** [test_servicios_unitarios.py#L20](../pruebas/test_servicios_unitarios.py#L20-L21)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil`
 
 1. **Preparación.** Prepare seis variantes de RUC, incluida una cadena de once cifras, otras longitudes, espacio, dígitos de ancho completo y un número entero.
 2. **Ejecución.** Valide el formato de cada entrada.
@@ -443,8 +443,8 @@ Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
 ### UT-084 Fecha de vencimiento anterior al inicio es invalida
 
-**Código.** [test_validaciones_empresa_unitarias.py#L21](../../../../../app/tests/test_validaciones_empresa_unitarias.py#L21-L28)
-**Selector.** `app/tests/test_validaciones_empresa_unitarias.py::test_fecha_de_vencimiento_anterior_al_inicio_es_invalida`
+**Código.** [test_validaciones_empresa_unitarias.py#L21](../pruebas/test_validaciones_empresa_unitarias.py#L21-L28)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_fecha_de_vencimiento_anterior_al_inicio_es_invalida`
 
 1. **Preparación.** Prepare una ficha con inicio el 1 de noviembre y vencimiento el 31 de octubre.
 2. **Ejecución.** Valide los metadatos del documento.
@@ -454,8 +454,8 @@ Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
 ### UT-085 Politica de contrasena del registro
 
-**Código.** [test_validaciones_empresa_unitarias.py#L17](../../../../../app/tests/test_validaciones_empresa_unitarias.py#L17-L18)
-**Selector.** `app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro`
+**Código.** [test_validaciones_empresa_unitarias.py#L17](../pruebas/test_validaciones_empresa_unitarias.py#L17-L18)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro`
 
 1. **Preparación.** Prepare contraseñas ficticias en tres variantes: válida, sin símbolo y con confirmación distinta.
 2. **Ejecución.** Aplique la validación de registro a cada variante.
@@ -465,8 +465,8 @@ Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
 ### UT-086 Vigencia del documento incluye el ultimo dia
 
-**Código.** [test_validaciones_empresa_unitarias.py#L37](../../../../../app/tests/test_validaciones_empresa_unitarias.py#L37-L39)
-**Selector.** `app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia`
+**Código.** [test_validaciones_empresa_unitarias.py#L37](../pruebas/test_validaciones_empresa_unitarias.py#L37-L39)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia`
 
 1. **Preparación.** Prepare un documento vigente del 1 al 30 de noviembre y cuatro fechas de evaluación.
 2. **Ejecución.** Calcule su estado antes del inicio, al inicio, al vencer y al día siguiente.

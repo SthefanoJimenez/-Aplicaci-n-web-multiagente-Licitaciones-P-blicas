@@ -57,4 +57,4 @@ UT-173,app/tests/test_requisitos_analizados.py::test_el_texto_que_se_envia_lleva
 UT-174,app/tests/test_requisitos_analizados.py::test_lee_los_montos_con_separadores_de_miles,APROBADO,0.001
 UT-175,app/tests/test_requisitos_analizados.py::test_se_guardan_solo_los_numeros_que_estan_escritos_en_las_bases,APROBADO,0.001
 UT-176,app/tests/test_requisitos_analizados.py::test_toma_de_las_bases_la_cuantia_el_consorcio_y_el_personal_clave,APROBADO,0.001
-UT-177,app/tests/test_servicios_unitarios.py::test_prioridad_de_lectura_respeta_la_actividad_y_la_categoria,APROBADO,0.001
+UT-177,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_prioridad_de_lectura_respeta_la_actividad_y_la_categoria,APROBADO,0.001

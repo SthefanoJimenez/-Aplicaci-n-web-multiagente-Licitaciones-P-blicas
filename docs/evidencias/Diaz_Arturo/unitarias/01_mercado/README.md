@@ -81,7 +81,7 @@ Abrir «Evaluar mi producto» con el perfil de prueba guardado. Leer los código
 | UT-036 | [test_rn002.py#L49](../../../../../app/tests/test_rn002.py#L49-L60) | 1 |
 | UT-037 | [test_rn002.py#L35](../../../../../app/tests/test_rn002.py#L35-L40) | 1 |
 | UT-038 | [test_rn002.py#L43](../../../../../app/tests/test_rn002.py#L43-L46) | 1 |
-| UT-039 | [test_servicios_unitarios.py#L88](../../../../../app/tests/test_servicios_unitarios.py#L88-L97) | 1 |
+| UT-039 | [test_servicios_unitarios.py#L88](../pruebas/test_servicios_unitarios.py#L88-L97) | 1 |
 
 ### UT-001 Local profile search rejects empty generic and no overlap
 
@@ -503,8 +503,8 @@ Abrir «Evaluar mi producto» con el perfil de prueba guardado. Leer los código
 
 ### UT-039 Grafico mensual conserva el pico y el mes seleccionado
 
-**Código.** [test_servicios_unitarios.py#L88](../../../../../app/tests/test_servicios_unitarios.py#L88-L97)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado`
+**Código.** [test_servicios_unitarios.py#L88](../pruebas/test_servicios_unitarios.py#L88-L97)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado`
 
 1. **Preparación.** Prepare dos meses con 4 y 11 convocatorias, con enero seleccionado. Incluya una lista vacía.
 2. **Ejecución.** Genere ambos gráficos y revise su geometría.

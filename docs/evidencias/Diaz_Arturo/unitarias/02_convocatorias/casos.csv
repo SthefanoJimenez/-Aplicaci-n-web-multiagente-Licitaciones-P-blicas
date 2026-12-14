@@ -35,4 +35,4 @@ UT-047,app/tests/test_hu018_etapa_cronograma.py::test_las_bases_reales_remiten_a
 UT-048,app/tests/test_hu018_etapa_cronograma.py::test_lee_las_fechas_del_cronograma_con_su_pagina,APROBADO,0.073
 UT-049,app/tests/test_hu018_etapa_cronograma.py::test_pasos_de_la_etapa,APROBADO,0.000
 UT-050,app/tests/test_hu018_etapa_cronograma.py::test_sin_seccion_del_cronograma_o_sin_texto,APROBADO,0.127
-UT-051,app/tests/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria,APROBADO,0.016
+UT-051,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria,APROBADO,0.016

@@ -89,7 +89,7 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 | UT-130 | [test_requisitos_analizados.py#L201](../../../../../app/tests/test_requisitos_analizados.py#L201-L203) | 1 |
 | UT-131 | [test_requisitos_analizados.py#L122](../../../../../app/tests/test_requisitos_analizados.py#L122-L125) | 1 |
 | UT-132 | [test_requisitos_analizados.py#L193](../../../../../app/tests/test_requisitos_analizados.py#L193-L198) | 1 |
-| UT-133 | [test_servicios_unitarios.py#L54](../../../../../app/tests/test_servicios_unitarios.py#L54-L60) | 6 |
+| UT-133 | [test_servicios_unitarios.py#L54](../pruebas/test_servicios_unitarios.py#L54-L60) | 6 |
 
 ### UT-087 Preparation question answers without needing database
 
@@ -599,8 +599,8 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 ### UT-133 Datos del asistente conservan el perfil de entrada
 
-**Código.** [test_servicios_unitarios.py#L54](../../../../../app/tests/test_servicios_unitarios.py#L54-L60)
-**Selector.** `app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada`
+**Código.** [test_servicios_unitarios.py#L54](../pruebas/test_servicios_unitarios.py#L54-L60)
+**Selector.** `docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada`
 
 1. **Preparación.** Prepare un perfil ficticio y seis mensajes sobre RNP, ventas al Estado, rubro y experiencia declarada.
 2. **Ejecución.** Extraiga actualizaciones de cada mensaje y compare el perfil original.

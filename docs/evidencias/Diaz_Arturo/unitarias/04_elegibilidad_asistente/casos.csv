@@ -61,9 +61,9 @@ UT-129,app/tests/test_requisitos_analizados.py::test_si_no_alcanza_la_experienci
 UT-130,app/tests/test_requisitos_analizados.py::test_sin_analisis_se_mantiene_la_lectura_anterior,APROBADO,0.000
 UT-131,app/tests/test_requisitos_analizados.py::test_sin_consorcio_la_experiencia_que_no_alcanza_es_rojo,APROBADO,0.001
 UT-132,app/tests/test_requisitos_analizados.py::test_sin_monto_sugiere_preguntarlo_en_consultas_mientras_haya_plazo,APROBADO,0.000
-UT-133,app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-rnp],APROBADO,0.021
-UT-133,app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[rnp-vigente],APROBADO,0.001
-UT-133,app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-ventas],APROBADO,0.000
-UT-133,app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[con-ventas],APROBADO,0.000
-UT-133,app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[rubro],APROBADO,0.000
-UT-133,app/tests/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[monto-declarado],APROBADO,0.013
+UT-133,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-rnp],APROBADO,0.021
+UT-133,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[rnp-vigente],APROBADO,0.001
+UT-133,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-ventas],APROBADO,0.000
+UT-133,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[con-ventas],APROBADO,0.000
+UT-133,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[rubro],APROBADO,0.000
+UT-133,docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[monto-declarado],APROBADO,0.013
