@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="100" time="14.192" timestamp="2026-12-13T18:37:54.673184-05:00">
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_caso_de_aceptacion_30_30_y_50_mil_cubren_una_base_de_100_mil" time="0.010" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_montos_de_las_bases_en_distintos_formatos[150,000.00-150000.00]" time="0.001" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_montos_de_las_bases_en_distintos_formatos[150 000,00-150000.00]" time="0.000" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_montos_de_las_bases_en_distintos_formatos[150.000-150000]" time="0.022" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_montos_de_las_bases_en_distintos_formatos[1,250,000-1250000]" time="0.000" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_montos_de_las_bases_en_distintos_formatos[98500-98500]" time="0.000" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_montos_de_las_bases_en_distintos_formatos[75,5-75.5]" time="0.000" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_sin_requisitos_no_hay_evaluacion_y_cuando_la_empresa_sola_cumple_se_indica" time="0.000" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_suma_ventas_facturado_y_personal_pero_toma_el_mayor_de_los_anios" time="0.008" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_una_integrante_sin_perfil_no_se_suma_y_se_avisa" time="0.000" />
+    <testcase classname="app.tests.test_hu012_consorcio" name="test_valida_los_requisitos_escritos_por_el_usuario" time="0.000" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil" time="0.001" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[sin-registro]" time="0.001" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[no-encontrado]" time="0.013" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[cuota]" time="0.001" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[credencial-rechazada]" time="0.001" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_respuesta_con_otro_ruc_se_descarta" time="0.000" />
+    <testcase classname="app.tests.test_miapi_ruc_unitario" name="test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor" time="0.000" />
+    <testcase classname="app.tests.test_password_recovery" name="test_https_email_transport_for_render_free" time="0.024" />
+    <testcase classname="app.tests.test_password_recovery" name="test_https_transport_requires_key_and_does_not_fall_back_to_smtp" time="0.000" />
+    <testcase classname="app.tests.test_password_recovery" name="test_smtp_tls_and_fixed_fragment_link" time="0.010" />
+    <testcase classname="app.tests.test_pdf_validation_plataformas" name="test_el_validador_cuenta_paginas_aunque_setrlimit_falle_como_en_macos" time="0.583" />
+    <testcase classname="app.tests.test_pdf_validation_plataformas" name="test_el_validador_cuenta_paginas_sin_resource_como_en_windows" time="0.384" />
+    <testcase classname="app.tests.test_pdf_validation_plataformas" name="test_en_linux_limita_memoria_y_cpu" time="0.000" />
+    <testcase classname="app.tests.test_pdf_validation_plataformas" name="test_en_macos_no_limita_la_memoria_y_si_el_cpu" time="0.000" />
+    <testcase classname="app.tests.test_pdf_validation_plataformas" name="test_si_el_sistema_rechaza_un_limite_se_aplican_los_demas" time="0.000" />
+    <testcase classname="app.tests.test_personal_fichas" name="test_con_curriculum_y_constancia_vigente_el_cargo_queda_sustentado" time="0.016" />
+    <testcase classname="app.tests.test_personal_fichas" name="test_sin_sustento_el_cargo_queda_por_sustentar" time="0.001" />
+    <testcase classname="app.tests.test_personal_fichas" name="test_un_documento_que_no_coincide_se_avisa" time="0.001" />
+    <testcase classname="app.tests.test_personal_fichas" name="test_una_constancia_vencida_se_pide_vigente" time="0.000" />
+    <testcase classname="app.tests.test_profile_fields.ProfileRulesTest" name="test_experience_rejects_fractions_negative_values_and_letters" time="0.022" />
+    <testcase classname="app.tests.test_profile_fields.ProfileRulesTest" name="test_experience_uses_an_inclusive_integer_range" time="0.002" />
+    <testcase classname="app.tests.test_profile_fields.ProfileRulesTest" name="test_rubros_accepts_names_codes_and_mixed_comma_lists" time="0.009" />
+    <testcase classname="app.tests.test_profile_fields.ProfileRulesTest" name="test_rubros_rejects_invalid_list_items_even_with_a_valid_neighbor" time="0.001" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_experiencia_de_empresa_valida_y_normaliza_monto[1234,50-expected0]" time="0.001" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_experiencia_de_empresa_valida_y_normaliza_monto[1,234.50-None]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_experiencia_del_personal_se_convierte_a_meses[0-24]" time="0.013" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_experiencia_del_personal_se_convierte_a_meses[11-35]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_experiencia_del_personal_se_convierte_a_meses[12-None]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_ruc_valida_el_formato_del_perfil[once-cifras]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_ruc_valida_el_formato_del_perfil[diez-cifras]" time="0.001" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_ruc_valida_el_formato_del_perfil[doce-cifras]" time="0.008" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_ruc_valida_el_formato_del_perfil[espacio]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_ruc_valida_el_formato_del_perfil[digitos-unicode]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_ruc_valida_el_formato_del_perfil[entero]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_busqueda_por_palabras_clave" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Suscripci\xf3n de una licencia de gestor de contenido y sus extensiones para 180 usuarios por 12 meses-None]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n e implementaci\xf3n de un sistema inform\xe1tico de gesti\xf3n de recetas e insumos-None]" time="0.009" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Licencia de software Autodesk AutoCAD-None]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Servicio de mantenimiento de veh\xedculos-None]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de mobiliario para instituciones educativas-None]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Servicio de atenci\xf3n al ciudadano en plataforma presencial-None]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de paneles solares y sistemas fotovoltaicos-experiencia]" time="0.008" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Contrataci\xf3n del servicio de call center-experiencia]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de servidores tipo rack-experiencia]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de c\xe1maras de videovigilancia para la municipalidad-palabra clave]" time="0.000" />
+    <testcase classname="app.tests.test_taller_s14" name="test_solo_suman_los_contratos_parecidos_y_del_mismo_objeto" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_fecha_de_vencimiento_anterior_al_inicio_es_invalida" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_politica_de_contrasena_del_registro[limite-valido]" time="0.009" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_politica_de_contrasena_del_registro[sin-simbolo]" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_politica_de_contrasena_del_registro[confirmacion-distinta]" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_vigencia_del_documento_incluye_el_ultimo_dia[antes-del-inicio]" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_vigencia_del_documento_incluye_el_ultimo_dia[inicio]" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_vigencia_del_documento_incluye_el_ultimo_dia[dia-del-vencimiento]" time="0.000" />
+    <testcase classname="app.tests.test_validaciones_empresa_unitarias" name="test_vigencia_del_documento_incluye_el_ultimo_dia[despues-del-vencimiento]" time="0.000" />
+  </testsuite>
+</testsuites>

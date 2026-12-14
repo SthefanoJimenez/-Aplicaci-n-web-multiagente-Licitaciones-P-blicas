@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="68" time="16.066" timestamp="2026-12-13T18:38:17.122664-05:00">
+    <testcase classname="app.tests.test_assistant_presentation" name="test_preparation_question_answers_without_needing_database[\xbfQu\xe9 informaci\xf3n debo tener lista para evaluar una convocatoria?]" time="0.002" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_preparation_question_answers_without_needing_database[Que informacion necesito para postular?]" time="0.001" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_preparation_question_answers_without_needing_database[\xbfQu\xe9 documentos necesito preparar?]" time="0.000" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_preparation_question_answers_without_needing_database[\xbfQu\xe9 datos debo tener antes de revisar las bases?]" time="0.000" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_content_cannot_introduce_active_html[&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;]" time="0.013" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_content_cannot_introduce_active_html[&lt;img src=x onerror=&quot;alert(1)&quot;&gt;]" time="0.001" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_content_cannot_introduce_active_html[**&lt;svg onload=&quot;alert(1)&quot;&gt;**]" time="0.000" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_content_cannot_introduce_active_html[`&lt;iframe src=&quot;javascript:alert(1)&quot;&gt;&lt;/iframe&gt;`]" time="0.000" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_content_cannot_introduce_active_html[[abrir](javascript:alert(1))]" time="0.000" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_content_cannot_introduce_active_html[&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;]" time="0.021" />
+    <testcase classname="app.tests.test_assistant_presentation" name="test_response_formats_headings_emphasis_lists_and_paragraphs" time="0.001" />
+    <testcase classname="app.tests.test_capacitaciones" name="test_basta_con_una_de_las_alternativas_que_dan_las_bases" time="0.015" />
+    <testcase classname="app.tests.test_capacitaciones" name="test_el_analisis_guarda_tema_y_horas_solo_si_estan_escritos" time="0.002" />
+    <testcase classname="app.tests.test_capacitaciones" name="test_las_horas_de_certificados_del_mismo_tema_se_suman" time="0.001" />
+    <testcase classname="app.tests.test_capacitaciones" name="test_otro_tema_queda_por_revisar_con_ambos_textos" time="0.001" />
+    <testcase classname="app.tests.test_capacitaciones" name="test_si_no_alcanzan_las_horas_dice_cuantas_tiene" time="0.001" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_el_registro_del_rnp_y_la_categoria_se_contrastan_con_el_perfil" time="0.016" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_la_consultoria_de_obras_pide_el_registro_de_consultor" time="0.013" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_sin_valor_publicado_servicios_y_obras_no_se_estiman_con_precios_de_bienes" time="0.001" />
+    <testcase classname="app.tests.test_elegibilidad_sin_pedir_datos" name="test_con_monto_publicado_la_garantia_se_calcula_sin_preguntar" time="0.000" />
+    <testcase classname="app.tests.test_elegibilidad_sin_pedir_datos" name="test_el_monto_no_publicado_no_cambia_el_color" time="0.000" />
+    <testcase classname="app.tests.test_elegibilidad_sin_pedir_datos" name="test_el_regimen_se_deduce_de_las_bases" time="0.001" />
+    <testcase classname="app.tests.test_elegibilidad_sin_pedir_datos" name="test_el_rnp_sale_de_los_registros_de_mi_empresa" time="0.029" />
+    <testcase classname="app.tests.test_elegibilidad_sin_pedir_datos" name="test_mype_sale_de_mi_empresa" time="0.001" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_con_un_solo_objeto_vale_el_total" time="0.000" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_con_varios_objetos_el_total_no_basta_para_dar_verde" time="0.000" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_el_monto_de_cada_objeto_decide" time="0.001" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_en_consorcio_solo_suma_lo_facturado_en_ese_objeto" time="0.001" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_si_declaro_los_otros_objetos_este_es_lo_que_queda_del_total" time="0.001" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_si_las_bases_no_admiten_consorcio_no_cuenta" time="0.000" />
+    <testcase classname="app.tests.test_empresa_frente_a_convocatorias" name="test_una_mype_se_compara_con_el_monto_para_mype" time="0.001" />
+    <testcase classname="app.tests.test_experience_query_codes" name="test_own_amount_is_preserved_alongside_process_reference" time="0.001" />
+    <testcase classname="app.tests.test_experience_query_codes" name="test_process_reference_is_not_declared_experience[\xbfQu\xe9 experiencia exige la convocatoria 9100103?]" time="0.000" />
+    <testcase classname="app.tests.test_experience_query_codes" name="test_process_reference_is_not_declared_experience[Qu\xe9 facturaci\xf3n exige el proceso 9100101]" time="0.000" />
+    <testcase classname="app.tests.test_experience_query_codes" name="test_process_reference_is_not_declared_experience[Experiencia del c\xf3digo 9100102]" time="0.000" />
+    <testcase classname="app.tests.test_habilitaciones" name="test_las_formas_de_escribirlas_en_las_bases_caen_en_su_grupo" time="0.013" />
+    <testcase classname="app.tests.test_habilitaciones" name="test_para_el_contrato_se_avisa" time="0.000" />
+    <testcase classname="app.tests.test_habilitaciones" name="test_se_reconoce_por_lo_que_la_empresa_dijo_aunque_el_archivo_se_llame_cualquier_cosa" time="0.001" />
+    <testcase classname="app.tests.test_habilitaciones" name="test_si_piden_dos_habilitaciones_falta_la_que_no_tiene" time="0.002" />
+    <testcase classname="app.tests.test_hu010" name="test_accessory_and_advance_guarantees_are_separate_and_configurable" time="0.000" />
+    <testcase classname="app.tests.test_hu010" name="test_amount_estimate_uses_quantity_exact_code_unit_and_median" time="0.002" />
+    <testcase classname="app.tests.test_hu010" name="test_guarantees_exemption_boundary_and_mype_retention" time="0.001" />
+    <testcase classname="app.tests.test_hu010" name="test_guarantees_wait_only_for_another_regime_or_another_year" time="0.000" />
+    <testcase classname="app.tests.test_hu010" name="test_missing_or_incompatible_estimate_input_does_not_invent_amount[item0]" time="0.001" />
+    <testcase classname="app.tests.test_hu010" name="test_missing_or_incompatible_estimate_input_does_not_invent_amount[item1]" time="0.001" />
+    <testcase classname="app.tests.test_hu010" name="test_missing_or_incompatible_estimate_input_does_not_invent_amount[item2]" time="0.021" />
+    <testcase classname="app.tests.test_hu010" name="test_missing_or_incompatible_estimate_input_does_not_invent_amount[item3]" time="0.001" />
+    <testcase classname="app.tests.test_hu010" name="test_missing_or_incompatible_estimate_input_does_not_invent_amount[item4]" time="0.001" />
+    <testcase classname="app.tests.test_hu010_personal" name="test_referencia_a_reglamento_tecnico_no_inventa_documentos_de_personal[Reglamento T\xe9cnico]" time="0.001" />
+    <testcase classname="app.tests.test_hu010_personal" name="test_referencia_a_reglamento_tecnico_no_inventa_documentos_de_personal[Reglamentos T\xe9cnicos]" time="0.001" />
+    <testcase classname="app.tests.test_hu010_personal" name="test_referencia_a_reglamento_tecnico_no_inventa_documentos_de_personal[Reglamento\nT\xe9cnico]" time="0.013" />
+    <testcase classname="app.tests.test_hu010_personal" name="test_reglamento_tecnico_no_oculta_un_requisito_real_de_personal" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_con_los_requisitos_analizados_la_ficha_no_sale_toda_amarilla" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_experiencia_en_veces_el_valor_estimado" time="0.013" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_la_respuesta_de_la_empresa_manda_sobre_lo_calculado" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_personal_que_falta_y_personal_que_se_pide_para_el_contrato" time="0.014" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_requisito_en_dolares_se_compara_con_el_tipo_de_cambio_de_referencia" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_rnp_y_habilitaciones_se_comparan_con_mi_empresa_y_mis_documentos" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_si_no_alcanza_la_experiencia_dice_cuanto_falta_y_que_un_socio_puede_sumar" time="0.013" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_sin_analisis_se_mantiene_la_lectura_anterior" time="0.000" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_sin_consorcio_la_experiencia_que_no_alcanza_es_rojo" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_sin_monto_sugiere_preguntarlo_en_consultas_mientras_haya_plazo" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-rnp]" time="0.021" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_datos_del_asistente_conservan_el_perfil_de_entrada[rnp-vigente]" time="0.001" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-ventas]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_datos_del_asistente_conservan_el_perfil_de_entrada[con-ventas]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_datos_del_asistente_conservan_el_perfil_de_entrada[rubro]" time="0.000" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_datos_del_asistente_conservan_el_perfil_de_entrada[monto-declarado]" time="0.013" />
+  </testsuite>
+</testsuites>

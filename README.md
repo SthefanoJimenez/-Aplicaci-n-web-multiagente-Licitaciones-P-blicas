@@ -193,6 +193,8 @@ La lista completa está en `app/config.py`.
 
 ## Pruebas
 
+**Díaz Arturo · aporte de pruebas unitarias.** Abra el [README del integrante](docs/evidencias/Diaz_Arturo/README.md) para elegir un módulo, ejecutar sus pruebas y consultar los resultados.
+
 **Pruebas automatizadas.** Desde la raíz del repositorio:
 ```bash
 pytest

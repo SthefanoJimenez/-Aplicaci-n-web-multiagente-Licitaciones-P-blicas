@@ -1,5 +1,7 @@
 # Pruebas unitarias de LicitaFácil · G16
 
+La entrega por módulos está en [Díaz Arturo › Pruebas unitarias](../Diaz_Arturo/unitarias/README.md). Este directorio conserva la ejecución inicial publicada.
+
 ## Ejecución y resultados
 
 El 12 de diciembre de 2026 se ejecutaron **142 casos y 35 subpruebas**, todos aprobados, sin fallos ni omisiones. Una segunda ejecución obtuvo los mismos casos, estados y totales. Las duraciones fueron 3,67 s y 3,25 s. El reporte JUnit cuenta los casos y subpruebas en el total de 177.

@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- .venv/bin/python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.14.4
+collecting ... collected 65 items
+
+app/tests/test_hu012_consorcio.py::test_caso_de_aceptacion_30_30_y_50_mil_cubren_una_base_de_100_mil PASSED [  1%]
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[150,000.00-150000.00] PASSED [  3%]
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[150 000,00-150000.00] PASSED [  4%]
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[150.000-150000] PASSED [  6%]
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[1,250,000-1250000] PASSED [  7%]
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[98500-98500] PASSED [  9%]
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[75,5-75.5] PASSED [ 10%]
+app/tests/test_hu012_consorcio.py::test_sin_requisitos_no_hay_evaluacion_y_cuando_la_empresa_sola_cumple_se_indica PASSED [ 12%]
+app/tests/test_hu012_consorcio.py::test_suma_ventas_facturado_y_personal_pero_toma_el_mayor_de_los_anios PASSED [ 13%]
+app/tests/test_hu012_consorcio.py::test_una_integrante_sin_perfil_no_se_suma_y_se_avisa PASSED [ 15%]
+app/tests/test_hu012_consorcio.py::test_valida_los_requisitos_escritos_por_el_usuario PASSED [ 16%]
+app/tests/test_miapi_ruc_unitario.py::test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil PASSED [ 18%]
+app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[sin-registro] PASSED [ 20%]
+app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[no-encontrado] PASSED [ 21%]
+app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[cuota] PASSED [ 23%]
+app/tests/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[credencial-rechazada] PASSED [ 24%]
+app/tests/test_miapi_ruc_unitario.py::test_respuesta_con_otro_ruc_se_descarta PASSED [ 26%]
+app/tests/test_miapi_ruc_unitario.py::test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor PASSED [ 27%]
+app/tests/test_password_recovery.py::test_https_email_transport_for_render_free PASSED [ 29%]
+app/tests/test_password_recovery.py::test_https_transport_requires_key_and_does_not_fall_back_to_smtp PASSED [ 30%]
+app/tests/test_password_recovery.py::test_smtp_tls_and_fixed_fragment_link PASSED [ 32%]
+app/tests/test_pdf_validation_plataformas.py::test_el_validador_cuenta_paginas_aunque_setrlimit_falle_como_en_macos PASSED [ 33%]
+app/tests/test_pdf_validation_plataformas.py::test_el_validador_cuenta_paginas_sin_resource_como_en_windows PASSED [ 35%]
+app/tests/test_pdf_validation_plataformas.py::test_en_linux_limita_memoria_y_cpu PASSED [ 36%]
+app/tests/test_pdf_validation_plataformas.py::test_en_macos_no_limita_la_memoria_y_si_el_cpu PASSED [ 38%]
+app/tests/test_pdf_validation_plataformas.py::test_si_el_sistema_rechaza_un_limite_se_aplican_los_demas PASSED [ 40%]
+app/tests/test_personal_fichas.py::test_con_curriculum_y_constancia_vigente_el_cargo_queda_sustentado PASSED [ 41%]
+app/tests/test_personal_fichas.py::test_sin_sustento_el_cargo_queda_por_sustentar PASSED [ 43%]
+app/tests/test_personal_fichas.py::test_un_documento_que_no_coincide_se_avisa PASSED [ 44%]
+app/tests/test_personal_fichas.py::test_una_constancia_vencida_se_pide_vigente PASSED [ 46%]
+app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_rejects_fractions_negative_values_and_letters
+app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_rejects_fractions_negative_values_and_letters PASSED [ 47%]
+app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_uses_an_inclusive_integer_range
+app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_uses_an_inclusive_integer_range PASSED [ 49%]
+app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_accepts_names_codes_and_mixed_comma_lists
+app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_accepts_names_codes_and_mixed_comma_lists PASSED [ 50%]
+app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_rejects_invalid_list_items_even_with_a_valid_neighbor
+app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_rejects_invalid_list_items_even_with_a_valid_neighbor PASSED [ 52%]
+app/tests/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1234,50-expected0] PASSED [ 53%]
+app/tests/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1,234.50-None] PASSED [ 55%]
+app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[0-24] PASSED [ 56%]
+app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[11-35] PASSED [ 58%]
+app/tests/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[12-None] PASSED [ 60%]
+app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[once-cifras] PASSED [ 61%]
+app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[diez-cifras] PASSED [ 63%]
+app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[doce-cifras] PASSED [ 64%]
+app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[espacio] PASSED [ 66%]
+app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[digitos-unicode] PASSED [ 67%]
+app/tests/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[entero] PASSED [ 69%]
+app/tests/test_taller_s14.py::test_la_busqueda_por_palabras_clave PASSED [ 70%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Suscripci\xf3n de una licencia de gestor de contenido y sus extensiones para 180 usuarios por 12 meses-None] PASSED [ 72%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n e implementaci\xf3n de un sistema inform\xe1tico de gesti\xf3n de recetas e insumos-None] PASSED [ 73%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Licencia de software Autodesk AutoCAD-None] PASSED [ 75%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Servicio de mantenimiento de veh\xedculos-None] PASSED [ 76%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de mobiliario para instituciones educativas-None] PASSED [ 78%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Servicio de atenci\xf3n al ciudadano en plataforma presencial-None] PASSED [ 80%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de paneles solares y sistemas fotovoltaicos-experiencia] PASSED [ 81%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Contrataci\xf3n del servicio de call center-experiencia] PASSED [ 83%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de servidores tipo rack-experiencia] PASSED [ 84%]
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de c\xe1maras de videovigilancia para la municipalidad-palabra clave] PASSED [ 86%]
+app/tests/test_taller_s14.py::test_solo_suman_los_contratos_parecidos_y_del_mismo_objeto PASSED [ 87%]
+app/tests/test_validaciones_empresa_unitarias.py::test_fecha_de_vencimiento_anterior_al_inicio_es_invalida PASSED [ 89%]
+app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[limite-valido] PASSED [ 90%]
+app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[sin-simbolo] PASSED [ 92%]
+app/tests/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[confirmacion-distinta] PASSED [ 93%]
+app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[antes-del-inicio] PASSED [ 95%]
+app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[inicio] PASSED [ 96%]
+app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[dia-del-vencimiento] PASSED [ 98%]
+app/tests/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[despues-del-vencimiento] PASSED [100%]
+
+- generated xml file: docs/evidencias/unitarias/03_cuenta_empresa/resultado.xml -
+=================== 65 passed, 35 subtests passed in 14.19s ====================

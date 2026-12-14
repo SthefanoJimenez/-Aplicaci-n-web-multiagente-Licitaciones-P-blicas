@@ -1,0 +1,38 @@
+Ficha,Caso de pytest,Resultado,Duración en segundos
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value0-26 nov 2026],APROBADO,0.001
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value1-27 nov 2026],APROBADO,0.001
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value2-31 dic 2025],APROBADO,0.017
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value3-26 nov 2026],APROBADO,0.000
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value4-27 nov 2026],APROBADO,0.000
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value5-27 nov 2026],APROBADO,0.010
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[2026-11-27-27 nov 2026],APROBADO,0.001
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[None-\u2014],APROBADO,0.001
+UT-040,app/tests/test_dates_lima.py::test_calendar_dates_and_instants[inv\xe1lido-\u2014],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contrataci\xf3n Directa-False],APROBADO,0.001
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[CONTRATACION DIRECTA-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Comparaci\xf3n de Precios-False],APROBADO,0.009
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Subasta Inversa Electr\xf3nica-True],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica Abreviada-True],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[None-True],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Convenio-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Reg\xedmen Especial-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contrataci\xf3n Internacional-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n para Contrato Marco-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Simplificada-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Simplificada-Homologaci\xf3n-False],APROBADO,0.005
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Selectiva-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Abreviada-False],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contratos Estandarizados-False],APROBADO,0.004
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica Abreviada Homologaci\xf3n-True],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Concurso P\xfablico Abreviado-True],APROBADO,0.000
+UT-041,app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica-True],APROBADO,0.000
+UT-042,app/tests/test_hu007.py::test_detects_the_real_format_from_the_first_bytes,APROBADO,0.000
+UT-043,app/tests/test_hu012.py::test_catalog_name_never_uses_the_item_description,APROBADO,0.001
+UT-044,app/tests/test_hu018_etapa_cronograma.py::test_etapa_con_los_documentos_reales_de_la_api,APROBADO,0.043
+UT-045,app/tests/test_hu018_etapa_cronograma.py::test_etapa_segun_los_documentos_publicados,APROBADO,0.005
+UT-046,app/tests/test_hu018_etapa_cronograma.py::test_fechas_validas_en_varios_formatos,APROBADO,0.000
+UT-047,app/tests/test_hu018_etapa_cronograma.py::test_las_bases_reales_remiten_al_seace_y_no_se_inventan_fechas,APROBADO,0.297
+UT-048,app/tests/test_hu018_etapa_cronograma.py::test_lee_las_fechas_del_cronograma_con_su_pagina,APROBADO,0.073
+UT-049,app/tests/test_hu018_etapa_cronograma.py::test_pasos_de_la_etapa,APROBADO,0.000
+UT-050,app/tests/test_hu018_etapa_cronograma.py::test_sin_seccion_del_cronograma_o_sin_texto,APROBADO,0.127
+UT-051,app/tests/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria,APROBADO,0.016

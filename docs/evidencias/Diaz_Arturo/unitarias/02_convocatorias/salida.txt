@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- .venv/bin/python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pytest.ini
+plugins: anyio-4.16.0, langsmith-0.14.4
+collecting ... collected 37 items
+
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value0-26 nov 2026] PASSED [  2%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value1-27 nov 2026] PASSED [  5%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value2-31 dic 2025] PASSED [  8%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value3-26 nov 2026] PASSED [ 10%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value4-27 nov 2026] PASSED [ 13%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value5-27 nov 2026] PASSED [ 16%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[2026-11-27-27 nov 2026] PASSED [ 18%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[None-\u2014] PASSED [ 21%]
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[inv\xe1lido-\u2014] PASSED [ 24%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contrataci\xf3n Directa-False] PASSED [ 27%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[CONTRATACION DIRECTA-False] PASSED [ 29%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Comparaci\xf3n de Precios-False] PASSED [ 32%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Subasta Inversa Electr\xf3nica-True] PASSED [ 35%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica Abreviada-True] PASSED [ 37%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[None-True] PASSED [ 40%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Convenio-False] PASSED [ 43%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Reg\xedmen Especial-False] PASSED [ 45%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contrataci\xf3n Internacional-False] PASSED [ 48%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n para Contrato Marco-False] PASSED [ 51%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Simplificada-False] PASSED [ 54%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Simplificada-Homologaci\xf3n-False] PASSED [ 56%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Selectiva-False] PASSED [ 59%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Abreviada-False] PASSED [ 62%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contratos Estandarizados-False] PASSED [ 64%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica Abreviada Homologaci\xf3n-True] PASSED [ 67%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Concurso P\xfablico Abreviado-True] PASSED [ 70%]
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica-True] PASSED [ 72%]
+app/tests/test_hu007.py::test_detects_the_real_format_from_the_first_bytes PASSED [ 75%]
+app/tests/test_hu012.py::test_catalog_name_never_uses_the_item_description PASSED [ 78%]
+app/tests/test_hu018_etapa_cronograma.py::test_etapa_con_los_documentos_reales_de_la_api PASSED [ 81%]
+app/tests/test_hu018_etapa_cronograma.py::test_etapa_segun_los_documentos_publicados PASSED [ 83%]
+app/tests/test_hu018_etapa_cronograma.py::test_fechas_validas_en_varios_formatos PASSED [ 86%]
+app/tests/test_hu018_etapa_cronograma.py::test_las_bases_reales_remiten_al_seace_y_no_se_inventan_fechas PASSED [ 89%]
+app/tests/test_hu018_etapa_cronograma.py::test_lee_las_fechas_del_cronograma_con_su_pagina PASSED [ 91%]
+app/tests/test_hu018_etapa_cronograma.py::test_pasos_de_la_etapa PASSED  [ 94%]
+app/tests/test_hu018_etapa_cronograma.py::test_sin_seccion_del_cronograma_o_sin_texto PASSED [ 97%]
+app/tests/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria PASSED [100%]
+
+- generated xml file: docs/evidencias/unitarias/02_convocatorias/resultado.xml -
+============================= 37 passed in 17.07s ==============================

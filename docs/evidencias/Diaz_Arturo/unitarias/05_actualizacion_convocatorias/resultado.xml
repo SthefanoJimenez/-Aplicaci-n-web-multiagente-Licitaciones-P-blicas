@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="59" time="13.743" timestamp="2026-12-13T18:38:41.565721-05:00">
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[goods-bienes]" time="0.001" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[services-servicios]" time="0.001" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[works-obras]" time="0.000" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[consultingServices-servicios]" time="0.024" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[Obras-obras]" time="0.002" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[None-None]" time="0.000" />
+    <testcase classname="app.tests.test_categorias_servicios_obras" name="test_categoria_de_la_fuente[otra cosa-None]" time="0.009" />
+    <testcase classname="app.tests.test_en007" name="test_merges_releases_of_the_same_process_keeping_the_latest" time="0.001" />
+    <testcase classname="app.tests.test_en007" name="test_open_rule_rubro_and_bases_priority" time="0.001" />
+    <testcase classname="app.tests.test_en007" name="test_reads_zip_gzip_and_jsonl" time="0.021" />
+    <testcase classname="app.tests.test_en011" name="test_rubro_codes_are_normalized_and_invalid_ones_rejected" time="0.002" />
+    <testcase classname="app.tests.test_en012" name="test_chunks_overlap_and_carry_their_page" time="0.009" />
+    <testcase classname="app.tests.test_en012" name="test_explain_says_why_each_line_was_discarded" time="0.001" />
+    <testcase classname="app.tests.test_en012" name="test_finds_the_heading_section_and_skips_mentions_and_index_lines" time="0.010" />
+    <testcase classname="app.tests.test_en012" name="test_habilitaciones_heading_of_reverse_auctions" time="0.002" />
+    <testcase classname="app.tests.test_en012" name="test_heading_with_propuesta_de_prefix_is_recognized" time="0.010" />
+    <testcase classname="app.tests.test_en012" name="test_ocr_numbering_with_comma_is_recognized" time="0.154" />
+    <testcase classname="app.tests.test_en012" name="test_opens_pdfs_inside_a_zip" time="0.163" />
+    <testcase classname="app.tests.test_en012" name="test_pdf_section_keeps_the_page_of_each_part" time="0.072" />
+    <testcase classname="app.tests.test_extraccion_texto_pdf" name="test_se_prefiere_pdftotext_y_una_pagina_vacia_queda_con_pypdf" time="0.006" />
+    <testcase classname="app.tests.test_extraccion_texto_pdf" name="test_si_pdftotext_da_otro_numero_de_paginas_se_usa_pypdf" time="0.000" />
+    <testcase classname="app.tests.test_extraccion_texto_pdf" name="test_si_pdftotext_falla_se_usa_pypdf" time="0.001" />
+    <testcase classname="app.tests.test_extraccion_texto_pdf" name="test_sin_poppler_se_usa_pypdf" time="0.026" />
+    <testcase classname="app.tests.test_lectura_paralela" name="test_con_un_429_el_tope_baja_a_lo_que_gemini_acepto_y_luego_sube" time="0.000" />
+    <testcase classname="app.tests.test_lectura_paralela" name="test_el_tope_inicial_se_puede_fijar_en_el_env" time="0.000" />
+    <testcase classname="app.tests.test_lectura_paralela" name="test_el_tope_por_minuto_se_respeta_entre_todos_los_hilos" time="0.317" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_anexo_dentro_de_la_seccion_no_la_corta" time="0.001" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_las_menciones_en_un_parrafo_siguen_sin_ser_titulo[b. Revisi\xf3n de los requisitos de calificaci\xf3n: los evaluadores verifican]" time="0.001" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_las_menciones_en_un_parrafo_siguen_sin_ser_titulo[de los requisitos de calificaci\xf3n que se detallan en el cap\xedtulo]" time="0.001" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_las_menciones_en_un_parrafo_siguen_sin_ser_titulo[Documentos para acreditar los requisitos de calificaci\xf3n]" time="0.001" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_seccion_breve_que_termina_en_el_capitulo_siguiente_se_usa" time="0.009" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_tildes_de_un_word_antiguo" time="0.000" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_tildes_mezcladas_se_corrigen_solo_en_las_palabras_danadas" time="0.000" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_titulos_reales_se_reconocen[3.4.1 REQUISITO DE CALIFICACI\xd3N ADICIONAL]" time="0.000" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_titulos_reales_se_reconocen[EREQUISITOS DE CALIFICACI\xd3N]" time="0.000" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_titulos_reales_se_reconocen[ye Las REQUISITOS DE CALIFICACI\xd3N OBLIGATORIOS]" time="0.000" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_titulos_reales_se_reconocen[A 3.5.2 REQUISITOS DE CALIFICACI\xd3N ADICIONAL]" time="0.009" />
+    <testcase classname="app.tests.test_lectura_por_demanda" name="test_titulos_reales_se_reconocen[3.6 REQUISITOS DE CALIFICACI\xd3N]" time="0.000" />
+    <testcase classname="app.tests.test_motor_ingesta" name="test_origin_comes_from_the_scheduled_task_then_github_then_local" time="0.000" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_cuando_se_usa_gemini[auto-clave-True]" time="0.000" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_cuando_se_usa_gemini[auto-None-False]" time="0.000" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_cuando_se_usa_gemini[gemini-None-True]" time="0.009" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_cuando_se_usa_gemini[tesseract-clave-False]" time="0.000" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_envia_las_paginas_escaneadas_en_grupos_y_suma_los_tokens" time="0.213" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_que_errores_son_de_cuota_agotada" time="0.001" />
+    <testcase classname="app.tests.test_ocr_gemini" name="test_separa_la_respuesta_por_pagina" time="0.000" />
+    <testcase classname="app.tests.test_requisitos" name="test_a_last_page_with_real_requirements_is_kept" time="0.001" />
+    <testcase classname="app.tests.test_requisitos" name="test_headings_are_marked_and_page_footers_and_repeated_headers_removed" time="0.000" />
+    <testcase classname="app.tests.test_requisitos" name="test_merging_the_stored_chunks_gives_back_the_section_without_repeating_text" time="0.022" />
+    <testcase classname="app.tests.test_requisitos" name="test_no_chunk_adds_text_from_two_pages" time="0.001" />
+    <testcase classname="app.tests.test_requisitos" name="test_overlap_finds_the_repeated_text_between_two_chunks" time="0.000" />
+    <testcase classname="app.tests.test_requisitos" name="test_page_headers_read_differently_by_ocr_are_still_removed" time="0.001" />
+    <testcase classname="app.tests.test_requisitos" name="test_word_titles_without_letters_and_loose_page_numbers" time="0.000" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_descarta_tipos_desconocidos_y_respuestas_raras" time="0.002" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_el_texto_que_se_envia_lleva_las_paginas_y_las_otras_partes" time="0.000" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_lee_los_montos_con_separadores_de_miles" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_se_guardan_solo_los_numeros_que_estan_escritos_en_las_bases" time="0.001" />
+    <testcase classname="app.tests.test_requisitos_analizados" name="test_toma_de_las_bases_la_cuantia_el_consorcio_y_el_personal_clave" time="0.001" />
+    <testcase classname="app.tests.test_servicios_unitarios" name="test_prioridad_de_lectura_respeta_la_actividad_y_la_categoria" time="0.001" />
+  </testsuite>
+</testsuites>
