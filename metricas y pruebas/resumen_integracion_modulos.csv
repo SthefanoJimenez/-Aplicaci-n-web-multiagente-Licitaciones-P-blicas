@@ -1,0 +1,7 @@
+﻿metrica,valor
+total_pruebas_integracion,12
+pruebas_aprobadas,6
+pruebas_fallidas,6
+tasa_exito_pct,50.0
+latencia_promedio_ms,102.28
+fecha_ejecucion,2026-12-14 22:57:23

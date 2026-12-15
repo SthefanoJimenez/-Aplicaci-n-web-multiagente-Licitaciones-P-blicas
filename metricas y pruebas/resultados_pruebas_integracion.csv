@@ -1,0 +1,13 @@
+﻿id_prueba,escenario,modulos_integrados,endpoint_o_flujo,resultado_esperado,resultado_obtenido,estado,tiempo_ms,fecha_ejecucion,observaciones
+INT-01,Carga de portada y métricas agregadas OECE,Flask (app.py) <-> Data Service (data.py) <-> Jinja2,GET /,HTTP 200 con métricas OECE,HTTP 200,APROBADO,901.83,2026-12-14 22:57:23,
+INT-02,Control de acceso a /perfil sin sesión activa,Flask (app.py) <-> Auth (auth.py),GET /perfil (anónimo),Redirección 302 a /ingresar o 401,HTTP 302,APROBADO,0.81,2026-12-14 22:57:23,
+INT-03,Registro de empresa y persistencia de sesión,Flask <-> Auth (auth.py) <-> SQLite/DB,POST /registro,HTTP 200 y sesión iniciada,HTTP 400,FALLIDO,14.26,2026-12-14 22:57:23,Usuario: integracion_1797307042@licitafacil.pe
+INT-04,Lectura de perfil empresarial autenticado,Flask <-> Auth <-> Experience/Profile,GET /perfil,HTTP 200 con datos de empresa,HTTP 302,FALLIDO,0.69,2026-12-14 22:57:23,
+INT-05,Clasificación directa TF-IDF sobre catálogo CUBSO,Flask <-> Classifier (TF-IDF) <-> catalog.csv,GET /candidatos/directo?description=cemento...,HTTP 200 con candidato CUBSO 12771,HTTP 200,APROBADO,45.39,2026-12-14 22:57:23,
+INT-06,Integración con LLM Gemini (o fallback controlado 503),Flask <-> Orchestrator <-> Classifier <-> LLM (Gemini),POST /candidatos,HTTP 200/302 (con API) o 503 (fallback sin API),HTTP 302,APROBADO,2.2,2026-12-14 22:57:23,
+INT-07,Análisis de mercado histórico OECE para CUBSO 12771,Flask <-> Market Analyst <-> Rules <-> awards.csv,GET /mercado?cubso=12771,HTTP 200 con cuartiles P25/P50/P75 y competencia,HTTP 302,FALLIDO,1.64,2026-12-14 22:57:23,
+INT-08,Panorama del mercado filtrado por La Libertad y año,Flask <-> Data Service <-> GeoJSON (peru_departamentos.json),GET /panorama?departamento=LA+LIBERTAD&anio=2024,HTTP 200 con KPIs filtrados,HTTP 200,APROBADO,179.9,2026-12-14 22:57:23,
+INT-09,Consulta de convocatorias vigentes,Flask <-> Tenders/Ingest <-> DB,GET /convocatorias,HTTP 200 con listado o aviso de BD no configurada,HTTP 200,APROBADO,76.57,2026-12-14 22:57:23,
+INT-10,Acceso a bóveda de documentos PDF empresariales,Flask <-> Documents (documents.py) <-> DB,GET /documentos,HTTP 200 con cuota y formulario de carga,HTTP 302,FALLIDO,0.99,2026-12-14 22:57:23,
+INT-11,Acceso a módulo de consorcios,Flask <-> Consortium (consortium.py) <-> DB,GET /consorcio,HTTP 200 con estado de consorcios y formulario,HTTP 302,FALLIDO,1.03,2026-12-14 22:57:23,
+INT-12,Cierre de sesión y revocación de acceso a rutas privadas,Flask <-> Auth (auth.py),GET /salir -> GET /perfil,Redirección tras salir y bloqueo en /perfil,"Salir: 405, Perfil: 302",FALLIDO,2.07,2026-12-14 22:57:23,
