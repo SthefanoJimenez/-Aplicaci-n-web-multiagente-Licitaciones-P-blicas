@@ -1,0 +1,47 @@
+{
+  "script": "metricas_y_pruebas/scripts/18_agentes_langsmith.py",
+  "fecha": "2026-12-15T00:25:35-05:00",
+  "commit": "9691f78",
+  "equipo": {
+    "sistema": "Darwin 27.2.0",
+    "procesador": "arm",
+    "nucleos": 8,
+    "python": "3.13.16"
+  },
+  "versiones": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "sklearn": "1.8.0",
+    "tesseract": "tesseract 5.5.4"
+  },
+  "entradas": {
+    "app/tests/queries_hu001.csv": "bbe328c8d4d50bbc0980fb43806af7999a791f13154248d9aeb4c49606d98152",
+    "app/tests/control_hu002.csv": "8e1e23eedf58425553cb2e67145772a72fafc7d5df50bae8d3c4c3b8f3380fd7",
+    "app/data/awards.csv": "d31067e0097f47f53ab7ea7064955c1d3e71677289fefc45c31b4b43cb8dc10a",
+    "metricas_y_pruebas/scripts/fidelidad/casos.csv": "58fe0803d8cafc3c4de5946559f590767263465fc9acf95d5e82df2cfecd920c"
+  },
+  "modelo": "gemini-3.1-flash-lite",
+  "agentes": [
+    "clasificador",
+    "mercado",
+    "asistente"
+  ],
+  "repeticiones": 3,
+  "pausa_s": 4.0,
+  "local": false,
+  "experimentos": {
+    "clasificador": {
+      "experimento": "clasificador-9691f78-e54decf1",
+      "url": "https://smith.langchain.com/o/00b9ffd8-895b-439f-bcaf-b59eb1ace091/datasets/0444eed9-f892-401e-a447-545fb6bed0fd/compare?selectedSessions=b008c444-91d1-4051-ac61-9dbe22b58879"
+    },
+    "mercado": {
+      "experimento": "mercado-9691f78-8fcbe3e9",
+      "url": "https://smith.langchain.com/o/00b9ffd8-895b-439f-bcaf-b59eb1ace091/datasets/bdbe0cdf-df94-493b-abca-c96093a988cf/compare?selectedSessions=09c6a070-e4da-4b04-b3c7-de97eb820a90"
+    },
+    "asistente": {
+      "experimento": "asistente-9691f78-19c11837",
+      "url": "https://smith.langchain.com/o/00b9ffd8-895b-439f-bcaf-b59eb1ace091/datasets/7aa71435-62dd-4e5b-86e3-981e9e686b9f/compare?selectedSessions=f5872300-b6f0-47a8-bb7a-d9a17cc52d13"
+    }
+  }
+}
