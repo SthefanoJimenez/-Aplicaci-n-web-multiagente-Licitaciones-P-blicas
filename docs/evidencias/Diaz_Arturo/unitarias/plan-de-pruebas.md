@@ -39,6 +39,8 @@ La [salida de la nueva ejecución](salida-2026-12-16.txt) y el [reporte JUnit](r
 - **UT-087, Orientación del asistente.** Una consulta general recibe orientación sin necesidad de consultar la base de datos ni evaluar convocatorias.
 - **UT-135, Actualización de un proceso.** La consolidación conserva la publicación más reciente del mismo proceso.
 
+[Galería de evidencias por módulo](galeria-de-evidencias.md). Incluye 248 capturas de la web, del recorrido de prueba y de PowerShell, con acceso al resultado de las 177 fichas.
+
 ## Capturas de ejecución y de la web por módulo
 
 Las imágenes de pytest reproducen líneas del registro de ejecución consolidado. Las capturas de la web oficial muestran los recorridos asociados a los módulos.
