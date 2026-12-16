@@ -1,5 +1,7 @@
 # Pruebas unitarias de Cuenta y empresa
 
+[Ver las capturas y los resultados por ficha](galeria.md).
+
 **Responsable.** Arturo Díaz Pretell, grupo 16, Taller Integrador I.
 
 ## Descripción del caso de prueba
