@@ -1,6 +1,6 @@
 # Pruebas unitarias de Actualización de convocatorias
 
-[Ver las capturas y los resultados por ficha](galeria.md).
+Las capturas se muestran junto a cada ficha. La pantalla de la aplicación ilustra el recorrido y el registro de pytest acredita la ejecución de la prueba. [Ir a las fichas](#fichas-por-función-de-prueba) · [Ver la galería del módulo](galeria.md).
 
 **Responsable.** Arturo Díaz Pretell, grupo 16, Taller Integrador I.
 
@@ -29,66 +29,62 @@ El 13 de diciembre de 2026 pasaron 59 casos, con 0 subpruebas y sin fallos ni om
 
 [Selección](seleccion.txt) · [Matriz de resultados](casos.csv) · [Salida de pytest](salida.txt) · [JUnit](resultado.xml).
 
-## Evidencias visuales de la aplicación
+## Evidencia de la ejecución del módulo
 
-Capturas aportadas por Arturo Díaz. Ilustran la operación o la fuente que motivó la prueba. El registro de pytest documenta la ejecución automatizada.
+Extracto del registro de pytest del 16 de diciembre de 2026.
 
-### Cronograma consultado en la ficha pública del SEACE
-
-**Fecha de la evidencia.** 28 de noviembre de 2026.
-
-Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y leer la fila de registro y presentación de propuestas. El recuadro señala las etapas de la fuente. El periodo marcado termina el 20/11/2026 a las 23:59. Sirve como referencia documental para las reglas de fechas e ingesta.
-
-![Cronograma consultado en la ficha pública del SEACE](capturas/cronograma-fuente-seace.png)
+![Ejecución consolidada de Actualización de convocatorias](pytest-05-actualizacion-convocatorias.png)
 
 ## Fichas por función de prueba
 
 | Caso | Código | Casos aprobados |
 | --- | --- | ---: |
-| UT-134 | [test_categorias_servicios_obras.py#L32](../../../../../app/tests/test_categorias_servicios_obras.py#L32-L33) | 7 |
-| UT-135 | [test_en007.py#L118](../../../../../app/tests/test_en007.py#L118-L122) | 1 |
-| UT-136 | [test_en007.py#L125](../../../../../app/tests/test_en007.py#L125-L142) | 1 |
-| UT-137 | [test_en007.py#L103](../../../../../app/tests/test_en007.py#L103-L115) | 1 |
-| UT-138 | [test_en011.py#L89](../../../../../app/tests/test_en011.py#L89-L95) | 1 |
-| UT-139 | [test_en012.py#L162](../../../../../app/tests/test_en012.py#L162-L171) | 1 |
-| UT-140 | [test_en012.py#L477](../../../../../app/tests/test_en012.py#L477-L486) | 1 |
-| UT-141 | [test_en012.py#L129](../../../../../app/tests/test_en012.py#L129-L135) | 1 |
-| UT-142 | [test_en012.py#L464](../../../../../app/tests/test_en012.py#L464-L474) | 1 |
-| UT-143 | [test_en012.py#L360](../../../../../app/tests/test_en012.py#L360-L365) | 1 |
-| UT-144 | [test_en012.py#L368](../../../../../app/tests/test_en012.py#L368-L374) | 1 |
-| UT-145 | [test_en012.py#L156](../../../../../app/tests/test_en012.py#L156-L159) | 1 |
-| UT-146 | [test_en012.py#L138](../../../../../app/tests/test_en012.py#L138-L145) | 1 |
-| UT-147 | [test_extraccion_texto_pdf.py#L39](../../../../../app/tests/test_extraccion_texto_pdf.py#L39-L44) | 1 |
-| UT-148 | [test_extraccion_texto_pdf.py#L29](../../../../../app/tests/test_extraccion_texto_pdf.py#L29-L36) | 1 |
-| UT-149 | [test_extraccion_texto_pdf.py#L47](../../../../../app/tests/test_extraccion_texto_pdf.py#L47-L56) | 1 |
-| UT-150 | [test_extraccion_texto_pdf.py#L23](../../../../../app/tests/test_extraccion_texto_pdf.py#L23-L26) | 1 |
-| UT-151 | [test_lectura_paralela.py#L180](../../../../../app/tests/test_lectura_paralela.py#L180-L187) | 1 |
-| UT-152 | [test_lectura_paralela.py#L209](../../../../../app/tests/test_lectura_paralela.py#L209-L211) | 1 |
-| UT-153 | [test_lectura_paralela.py#L190](../../../../../app/tests/test_lectura_paralela.py#L190-L206) | 1 |
-| UT-154 | [test_lectura_por_demanda.py#L163](../../../../../app/tests/test_lectura_por_demanda.py#L163-L171) | 1 |
-| UT-155 | [test_lectura_por_demanda.py#L159](../../../../../app/tests/test_lectura_por_demanda.py#L159-L160) | 3 |
-| UT-156 | [test_lectura_por_demanda.py#L218](../../../../../app/tests/test_lectura_por_demanda.py#L218-L233) | 1 |
-| UT-157 | [test_lectura_por_demanda.py#L174](../../../../../app/tests/test_lectura_por_demanda.py#L174-L180) | 1 |
-| UT-158 | [test_lectura_por_demanda.py#L209](../../../../../app/tests/test_lectura_por_demanda.py#L209-L215) | 1 |
-| UT-159 | [test_lectura_por_demanda.py#L150](../../../../../app/tests/test_lectura_por_demanda.py#L150-L151) | 5 |
-| UT-160 | [test_motor_ingesta.py#L56](../../../../../app/tests/test_motor_ingesta.py#L56-L64) | 1 |
-| UT-161 | [test_ocr_gemini.py#L88](../../../../../app/tests/test_ocr_gemini.py#L88-L91) | 4 |
-| UT-162 | [test_ocr_gemini.py#L46](../../../../../app/tests/test_ocr_gemini.py#L46-L56) | 1 |
-| UT-163 | [test_ocr_gemini.py#L237](../../../../../app/tests/test_ocr_gemini.py#L237-L242) | 1 |
-| UT-164 | [test_ocr_gemini.py#L40](../../../../../app/tests/test_ocr_gemini.py#L40-L43) | 1 |
-| UT-165 | [test_requisitos.py#L102](../../../../../app/tests/test_requisitos.py#L102-L105) | 1 |
-| UT-166 | [test_requisitos.py#L78](../../../../../app/tests/test_requisitos.py#L78-L86) | 1 |
-| UT-167 | [test_requisitos.py#L49](../../../../../app/tests/test_requisitos.py#L49-L62) | 1 |
-| UT-168 | [test_requisitos.py#L65](../../../../../app/tests/test_requisitos.py#L65-L75) | 1 |
-| UT-169 | [test_requisitos.py#L43](../../../../../app/tests/test_requisitos.py#L43-L46) | 1 |
-| UT-170 | [test_requisitos.py#L89](../../../../../app/tests/test_requisitos.py#L89-L99) | 1 |
-| UT-171 | [test_requisitos.py#L108](../../../../../app/tests/test_requisitos.py#L108-L116) | 1 |
-| UT-172 | [test_requisitos_analizados.py#L79](../../../../../app/tests/test_requisitos_analizados.py#L79-L82) | 1 |
-| UT-173 | [test_requisitos_analizados.py#L85](../../../../../app/tests/test_requisitos_analizados.py#L85-L89) | 1 |
-| UT-174 | [test_requisitos_analizados.py#L72](../../../../../app/tests/test_requisitos_analizados.py#L72-L76) | 1 |
-| UT-175 | [test_requisitos_analizados.py#L61](../../../../../app/tests/test_requisitos_analizados.py#L61-L69) | 1 |
-| UT-176 | [test_requisitos_analizados.py#L92](../../../../../app/tests/test_requisitos_analizados.py#L92-L99) | 1 |
-| UT-177 | [test_servicios_unitarios.py#L34](../pruebas/test_servicios_unitarios.py#L34-L43) | 1 |
+| [UT-134](#ut-134) | [test_categorias_servicios_obras.py#L32](../../../../../app/tests/test_categorias_servicios_obras.py#L32-L33) | 7 |
+| [UT-135](#ut-135) | [test_en007.py#L118](../../../../../app/tests/test_en007.py#L118-L122) | 1 |
+| [UT-136](#ut-136) | [test_en007.py#L125](../../../../../app/tests/test_en007.py#L125-L142) | 1 |
+| [UT-137](#ut-137) | [test_en007.py#L103](../../../../../app/tests/test_en007.py#L103-L115) | 1 |
+| [UT-138](#ut-138) | [test_en011.py#L89](../../../../../app/tests/test_en011.py#L89-L95) | 1 |
+| [UT-139](#ut-139) | [test_en012.py#L162](../../../../../app/tests/test_en012.py#L162-L171) | 1 |
+| [UT-140](#ut-140) | [test_en012.py#L477](../../../../../app/tests/test_en012.py#L477-L486) | 1 |
+| [UT-141](#ut-141) | [test_en012.py#L129](../../../../../app/tests/test_en012.py#L129-L135) | 1 |
+| [UT-142](#ut-142) | [test_en012.py#L464](../../../../../app/tests/test_en012.py#L464-L474) | 1 |
+| [UT-143](#ut-143) | [test_en012.py#L360](../../../../../app/tests/test_en012.py#L360-L365) | 1 |
+| [UT-144](#ut-144) | [test_en012.py#L368](../../../../../app/tests/test_en012.py#L368-L374) | 1 |
+| [UT-145](#ut-145) | [test_en012.py#L156](../../../../../app/tests/test_en012.py#L156-L159) | 1 |
+| [UT-146](#ut-146) | [test_en012.py#L138](../../../../../app/tests/test_en012.py#L138-L145) | 1 |
+| [UT-147](#ut-147) | [test_extraccion_texto_pdf.py#L39](../../../../../app/tests/test_extraccion_texto_pdf.py#L39-L44) | 1 |
+| [UT-148](#ut-148) | [test_extraccion_texto_pdf.py#L29](../../../../../app/tests/test_extraccion_texto_pdf.py#L29-L36) | 1 |
+| [UT-149](#ut-149) | [test_extraccion_texto_pdf.py#L47](../../../../../app/tests/test_extraccion_texto_pdf.py#L47-L56) | 1 |
+| [UT-150](#ut-150) | [test_extraccion_texto_pdf.py#L23](../../../../../app/tests/test_extraccion_texto_pdf.py#L23-L26) | 1 |
+| [UT-151](#ut-151) | [test_lectura_paralela.py#L180](../../../../../app/tests/test_lectura_paralela.py#L180-L187) | 1 |
+| [UT-152](#ut-152) | [test_lectura_paralela.py#L209](../../../../../app/tests/test_lectura_paralela.py#L209-L211) | 1 |
+| [UT-153](#ut-153) | [test_lectura_paralela.py#L190](../../../../../app/tests/test_lectura_paralela.py#L190-L206) | 1 |
+| [UT-154](#ut-154) | [test_lectura_por_demanda.py#L163](../../../../../app/tests/test_lectura_por_demanda.py#L163-L171) | 1 |
+| [UT-155](#ut-155) | [test_lectura_por_demanda.py#L159](../../../../../app/tests/test_lectura_por_demanda.py#L159-L160) | 3 |
+| [UT-156](#ut-156) | [test_lectura_por_demanda.py#L218](../../../../../app/tests/test_lectura_por_demanda.py#L218-L233) | 1 |
+| [UT-157](#ut-157) | [test_lectura_por_demanda.py#L174](../../../../../app/tests/test_lectura_por_demanda.py#L174-L180) | 1 |
+| [UT-158](#ut-158) | [test_lectura_por_demanda.py#L209](../../../../../app/tests/test_lectura_por_demanda.py#L209-L215) | 1 |
+| [UT-159](#ut-159) | [test_lectura_por_demanda.py#L150](../../../../../app/tests/test_lectura_por_demanda.py#L150-L151) | 5 |
+| [UT-160](#ut-160) | [test_motor_ingesta.py#L56](../../../../../app/tests/test_motor_ingesta.py#L56-L64) | 1 |
+| [UT-161](#ut-161) | [test_ocr_gemini.py#L88](../../../../../app/tests/test_ocr_gemini.py#L88-L91) | 4 |
+| [UT-162](#ut-162) | [test_ocr_gemini.py#L46](../../../../../app/tests/test_ocr_gemini.py#L46-L56) | 1 |
+| [UT-163](#ut-163) | [test_ocr_gemini.py#L237](../../../../../app/tests/test_ocr_gemini.py#L237-L242) | 1 |
+| [UT-164](#ut-164) | [test_ocr_gemini.py#L40](../../../../../app/tests/test_ocr_gemini.py#L40-L43) | 1 |
+| [UT-165](#ut-165) | [test_requisitos.py#L102](../../../../../app/tests/test_requisitos.py#L102-L105) | 1 |
+| [UT-166](#ut-166) | [test_requisitos.py#L78](../../../../../app/tests/test_requisitos.py#L78-L86) | 1 |
+| [UT-167](#ut-167) | [test_requisitos.py#L49](../../../../../app/tests/test_requisitos.py#L49-L62) | 1 |
+| [UT-168](#ut-168) | [test_requisitos.py#L65](../../../../../app/tests/test_requisitos.py#L65-L75) | 1 |
+| [UT-169](#ut-169) | [test_requisitos.py#L43](../../../../../app/tests/test_requisitos.py#L43-L46) | 1 |
+| [UT-170](#ut-170) | [test_requisitos.py#L89](../../../../../app/tests/test_requisitos.py#L89-L99) | 1 |
+| [UT-171](#ut-171) | [test_requisitos.py#L108](../../../../../app/tests/test_requisitos.py#L108-L116) | 1 |
+| [UT-172](#ut-172) | [test_requisitos_analizados.py#L79](../../../../../app/tests/test_requisitos_analizados.py#L79-L82) | 1 |
+| [UT-173](#ut-173) | [test_requisitos_analizados.py#L85](../../../../../app/tests/test_requisitos_analizados.py#L85-L89) | 1 |
+| [UT-174](#ut-174) | [test_requisitos_analizados.py#L72](../../../../../app/tests/test_requisitos_analizados.py#L72-L76) | 1 |
+| [UT-175](#ut-175) | [test_requisitos_analizados.py#L61](../../../../../app/tests/test_requisitos_analizados.py#L61-L69) | 1 |
+| [UT-176](#ut-176) | [test_requisitos_analizados.py#L92](../../../../../app/tests/test_requisitos_analizados.py#L92-L99) | 1 |
+| [UT-177](#ut-177) | [test_servicios_unitarios.py#L34](../pruebas/test_servicios_unitarios.py#L34-L43) | 1 |
+
+<a name="ut-134"></a>
 
 ### UT-134 Categoria de la fuente
 
@@ -101,6 +97,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 7 casos aprobados.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-134 · Extracto del resultado de pytest](capturas/ut-134-resultado-pytest.webp)
+
+<a name="ut-135"></a>
+
 ### UT-135 Merges releases of the same process keeping the latest
 
 **Código.** [test_en007.py#L118](../../../../../app/tests/test_en007.py#L118-L122)
@@ -111,6 +113,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Queda una sola convocatoria con el título de la publicación más reciente.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-135 · Extracto del resultado de pytest](capturas/ut-135-resultado-pytest.webp)
+
+<a name="ut-136"></a>
 
 ### UT-136 Open rule rubro and bases priority
 
@@ -123,6 +131,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-136 · Extracto del resultado de pytest](capturas/ut-136-resultado-pytest.webp)
+
+<a name="ut-137"></a>
+
 ### UT-137 Reads zip gzip and jsonl
 
 **Código.** [test_en007.py#L103](../../../../../app/tests/test_en007.py#L103-L115)
@@ -133,6 +147,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Los válidos entregan una, una y dos publicaciones, respectivamente. El dañado provoca SourceError.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-137 · Extracto del resultado de pytest](capturas/ut-137-resultado-pytest.webp)
+
+<a name="ut-138"></a>
 
 ### UT-138 Rubro codes are normalized and invalid ones rejected
 
@@ -145,6 +165,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-138 · Extracto del resultado de pytest](capturas/ut-138-resultado-pytest.webp)
+
+<a name="ut-139"></a>
+
 ### UT-139 Chunks overlap and carry their page
 
 **Código.** [test_en012.py#L162](../../../../../app/tests/test_en012.py#L162-L171)
@@ -155,6 +181,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se respetan el tamaño máximo y las páginas de origen. Se conservan nombres y montos al unir las piezas.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-139 · Extracto del resultado de pytest](capturas/ut-139-resultado-pytest.webp)
+
+<a name="ut-140"></a>
 
 ### UT-140 Explain says why each line was discarded
 
@@ -167,6 +199,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-140 · Extracto del resultado de pytest](capturas/ut-140-resultado-pytest.webp)
+
+<a name="ut-141"></a>
+
 ### UT-141 Finds the heading section and skips mentions and index lines
 
 **Código.** [test_en012.py#L129](../../../../../app/tests/test_en012.py#L129-L135)
@@ -177,6 +215,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se extrae la sección real con el monto de facturación, sin copiar el índice. El Word queda sin número de página.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-141 · Extracto del resultado de pytest](capturas/ut-141-resultado-pytest.webp)
+
+<a name="ut-142"></a>
 
 ### UT-142 Habilitaciones heading of reverse auctions
 
@@ -189,6 +233,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-142 · Extracto del resultado de pytest](capturas/ut-142-resultado-pytest.webp)
+
+<a name="ut-143"></a>
+
 ### UT-143 Heading with propuesta de prefix is recognized
 
 **Código.** [test_en012.py#L360](../../../../../app/tests/test_en012.py#L360-L365)
@@ -199,6 +249,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** El encabezado se reconoce y aparece el monto facturado acumulado.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-143 · Extracto del resultado de pytest](capturas/ut-143-resultado-pytest.webp)
+
+<a name="ut-144"></a>
 
 ### UT-144 Ocr numbering with comma is recognized
 
@@ -211,6 +267,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-144 · Extracto del resultado de pytest](capturas/ut-144-resultado-pytest.webp)
+
+<a name="ut-145"></a>
+
 ### UT-145 Opens pdfs inside a zip
 
 **Código.** [test_en012.py#L156](../../../../../app/tests/test_en012.py#L156-L159)
@@ -221,6 +283,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se extrae la sección desde bases integradas.pdf.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-145 · Extracto del resultado de pytest](capturas/ut-145-resultado-pytest.webp)
+
+<a name="ut-146"></a>
 
 ### UT-146 Pdf section keeps the page of each part
 
@@ -233,6 +301,18 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto en la aplicación o en los datos.**
+
+Requisitos extraídos con páginas.
+
+![UT-146 · Requisitos extraídos con páginas](capturas/ut-146-web-01.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-146 · Extracto del resultado de pytest](capturas/ut-146-resultado-pytest.webp)
+
+<a name="ut-147"></a>
+
 ### UT-147 Se prefiere pdftotext y una pagina vacia queda con pypdf
 
 **Código.** [test_extraccion_texto_pdf.py#L39](../../../../../app/tests/test_extraccion_texto_pdf.py#L39-L44)
@@ -243,6 +323,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** La primera usa la salida simulada de Poppler y la segunda usa el texto de pypdf.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-147 · Extracto del resultado de pytest](capturas/ut-147-resultado-pytest.webp)
+
+<a name="ut-148"></a>
 
 ### UT-148 Si pdftotext da otro numero de paginas se usa pypdf
 
@@ -255,6 +341,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-148 · Extracto del resultado de pytest](capturas/ut-148-resultado-pytest.webp)
+
+<a name="ut-149"></a>
+
 ### UT-149 Si pdftotext falla se usa pypdf
 
 **Código.** [test_extraccion_texto_pdf.py#L47](../../../../../app/tests/test_extraccion_texto_pdf.py#L47-L56)
@@ -265,6 +357,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Poppler queda sin resultado y pypdf recupera «Hola mundo».
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-149 · Extracto del resultado de pytest](capturas/ut-149-resultado-pytest.webp)
+
+<a name="ut-150"></a>
 
 ### UT-150 Sin poppler se usa pypdf
 
@@ -277,6 +375,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-150 · Extracto del resultado de pytest](capturas/ut-150-resultado-pytest.webp)
+
+<a name="ut-151"></a>
+
 ### UT-151 Con un 429 el tope baja a lo que gemini acepto y luego sube
 
 **Código.** [test_lectura_paralela.py#L180](../../../../../app/tests/test_lectura_paralela.py#L180-L187)
@@ -287,6 +391,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** El tope baja a 40, el aviso repetido no lo reduce de nuevo y el siguiente éxito lo sube a 41.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-151 · Extracto del resultado de pytest](capturas/ut-151-resultado-pytest.webp)
+
+<a name="ut-152"></a>
 
 ### UT-152 El tope inicial se puede fijar en el env
 
@@ -299,6 +409,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-152 · Extracto del resultado de pytest](capturas/ut-152-resultado-pytest.webp)
+
+<a name="ut-153"></a>
+
 ### UT-153 El tope por minuto se respeta entre todos los hilos
 
 **Código.** [test_lectura_paralela.py#L190](../../../../../app/tests/test_lectura_paralela.py#L190-L206)
@@ -309,6 +425,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Dos hilos entran en la ventana inicial. El tercero y el cuarto esperan a que se libere disponibilidad.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-153 · Extracto del resultado de pytest](capturas/ut-153-resultado-pytest.webp)
+
+<a name="ut-154"></a>
 
 ### UT-154 Anexo dentro de la seccion no la corta
 
@@ -321,6 +443,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-154 · Extracto del resultado de pytest](capturas/ut-154-resultado-pytest.webp)
+
+<a name="ut-155"></a>
+
 ### UT-155 Las menciones en un parrafo siguen sin ser titulo
 
 **Código.** [test_lectura_por_demanda.py#L159](../../../../../app/tests/test_lectura_por_demanda.py#L159-L160)
@@ -331,6 +459,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Las tres se clasifican como menciones.
 
 **Resultado.** 3 casos aprobados.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-155 · Extracto del resultado de pytest](capturas/ut-155-resultado-pytest.webp)
+
+<a name="ut-156"></a>
 
 ### UT-156 Seccion breve que termina en el capitulo siguiente se usa
 
@@ -343,6 +477,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-156 · Extracto del resultado de pytest](capturas/ut-156-resultado-pytest.webp)
+
+<a name="ut-157"></a>
+
 ### UT-157 Tildes de un word antiguo
 
 **Código.** [test_lectura_por_demanda.py#L174](../../../../../app/tests/test_lectura_por_demanda.py#L174-L180)
@@ -353,6 +493,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** El primer texto recupera sus caracteres. El segundo conserva su escritura.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-157 · Extracto del resultado de pytest](capturas/ut-157-resultado-pytest.webp)
+
+<a name="ut-158"></a>
 
 ### UT-158 Tildes mezcladas se corrigen solo en las palabras danadas
 
@@ -365,6 +511,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-158 · Extracto del resultado de pytest](capturas/ut-158-resultado-pytest.webp)
+
+<a name="ut-159"></a>
+
 ### UT-159 Titulos reales se reconocen
 
 **Código.** [test_lectura_por_demanda.py#L150](../../../../../app/tests/test_lectura_por_demanda.py#L150-L151)
@@ -375,6 +527,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Las cinco se reconocen como secciones de calificación.
 
 **Resultado.** 5 casos aprobados.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-159 · Extracto del resultado de pytest](capturas/ut-159-resultado-pytest.webp)
+
+<a name="ut-160"></a>
 
 ### UT-160 Origin comes from the scheduled task then github then local
 
@@ -387,6 +545,34 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto en la aplicación o en los datos.**
+
+#### Cronograma consultado en la ficha pública del SEACE
+
+**Fecha de la evidencia.** 28 de noviembre de 2026.
+
+Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y leer la fila de registro y presentación de propuestas. El recuadro señala las etapas de la fuente. El periodo marcado termina el 20/11/2026 a las 23:59. Sirve como referencia documental para las reglas de fechas e ingesta.
+
+![Cronograma consultado en la ficha pública del SEACE](capturas/cronograma-fuente-seace.png)
+
+Actualización - LicitaFácil - Fecha de actualización OECE.
+
+![UT-160 · Actualización - LicitaFácil - Fecha de actualización OECE](capturas/ut-160-web-01.webp)
+
+Actualización - Cronograma de la fuente oficial SEACE.
+
+![UT-160 · Actualización - Cronograma de la fuente oficial SEACE](capturas/ut-160-web-02.webp)
+
+Cómo preparamos los datos.
+
+![UT-160 · Cómo preparamos los datos](capturas/ut-160-web-03.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-160 · Extracto del resultado de pytest](capturas/ut-160-resultado-pytest.webp)
+
+<a name="ut-161"></a>
+
 ### UT-161 Cuando se usa gemini
 
 **Código.** [test_ocr_gemini.py#L88](../../../../../app/tests/test_ocr_gemini.py#L88-L91)
@@ -397,6 +583,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se habilita en automático con clave y en modo Gemini explícito. Los otros casos lo dejan deshabilitado.
 
 **Resultado.** 4 casos aprobados.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-161 · Extracto del resultado de pytest](capturas/ut-161-resultado-pytest.webp)
+
+<a name="ut-162"></a>
 
 ### UT-162 Envia las paginas escaneadas en grupos y suma los tokens
 
@@ -409,6 +601,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-162 · Extracto del resultado de pytest](capturas/ut-162-resultado-pytest.webp)
+
+<a name="ut-163"></a>
+
 ### UT-163 Que errores son de cuota agotada
 
 **Código.** [test_ocr_gemini.py#L237](../../../../../app/tests/test_ocr_gemini.py#L237-L242)
@@ -419,6 +617,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se reconocen pago y límites de consumo permanentes. Se distinguen el límite por minuto y el error 503.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-163 · Extracto del resultado de pytest](capturas/ut-163-resultado-pytest.webp)
+
+<a name="ut-164"></a>
 
 ### UT-164 Separa la respuesta por pagina
 
@@ -431,6 +635,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-164 · Extracto del resultado de pytest](capturas/ut-164-resultado-pytest.webp)
+
+<a name="ut-165"></a>
+
 ### UT-165 A last page with real requirements is kept
 
 **Código.** [test_requisitos.py#L102](../../../../../app/tests/test_requisitos.py#L102-L105)
@@ -441,6 +651,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se conservan las dos páginas, incluida la última con contenido válido.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-165 · Extracto del resultado de pytest](capturas/ut-165-resultado-pytest.webp)
+
+<a name="ut-166"></a>
 
 ### UT-166 Headings are marked and page footers and repeated headers removed
 
@@ -453,6 +669,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-166 · Extracto del resultado de pytest](capturas/ut-166-resultado-pytest.webp)
+
+<a name="ut-167"></a>
+
 ### UT-167 Merging the stored chunks gives back the section without repeating text
 
 **Código.** [test_requisitos.py#L49](../../../../../app/tests/test_requisitos.py#L49-L62)
@@ -463,6 +685,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** El texto reconstruido coincide sin pérdidas ni repeticiones. Se conserva el límite correcto entre páginas.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-167 · Extracto del resultado de pytest](capturas/ut-167-resultado-pytest.webp)
+
+<a name="ut-168"></a>
 
 ### UT-168 No chunk adds text from two pages
 
@@ -475,6 +703,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-168 · Extracto del resultado de pytest](capturas/ut-168-resultado-pytest.webp)
+
+<a name="ut-169"></a>
+
 ### UT-169 Overlap finds the repeated text between two chunks
 
 **Código.** [test_requisitos.py#L43](../../../../../app/tests/test_requisitos.py#L43-L46)
@@ -485,6 +719,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se detectan 26 caracteres en el primer par y cero en los otros dos.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-169 · Extracto del resultado de pytest](capturas/ut-169-resultado-pytest.webp)
+
+<a name="ut-170"></a>
 
 ### UT-170 Page headers read differently by ocr are still removed
 
@@ -497,6 +737,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-170 · Extracto del resultado de pytest](capturas/ut-170-resultado-pytest.webp)
+
+<a name="ut-171"></a>
+
 ### UT-171 Word titles without letters and loose page numbers
 
 **Código.** [test_requisitos.py#L108](../../../../../app/tests/test_requisitos.py#L108-L116)
@@ -507,6 +753,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se mantienen títulos, importe y texto, y se retira el número aislado.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-171 · Extracto del resultado de pytest](capturas/ut-171-resultado-pytest.webp)
+
+<a name="ut-172"></a>
 
 ### UT-172 Descarta tipos desconocidos y respuestas raras
 
@@ -519,6 +771,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-172 · Extracto del resultado de pytest](capturas/ut-172-resultado-pytest.webp)
+
+<a name="ut-173"></a>
+
 ### UT-173 El texto que se envia lleva las paginas y las otras partes
 
 **Código.** [test_requisitos_analizados.py#L85](../../../../../app/tests/test_requisitos_analizados.py#L85-L89)
@@ -529,6 +787,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** El texto conserva las marcas de las páginas 7 y 8. La instrucción incluye sección, contexto y categoría.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-173 · Extracto del resultado de pytest](capturas/ut-173-resultado-pytest.webp)
+
+<a name="ut-174"></a>
 
 ### UT-174 Lee los montos con separadores de miles
 
@@ -541,6 +805,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-174 · Extracto del resultado de pytest](capturas/ut-174-resultado-pytest.webp)
+
+<a name="ut-175"></a>
+
 ### UT-175 Se guardan solo los numeros que estan escritos en las bases
 
 **Código.** [test_requisitos_analizados.py#L61](../../../../../app/tests/test_requisitos_analizados.py#L61-L69)
@@ -551,6 +821,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Se conservan los 24 meses y se descartan los montos y la página sin respaldo.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-175 · Extracto del resultado de pytest](capturas/ut-175-resultado-pytest.webp)
+
+<a name="ut-176"></a>
 
 ### UT-176 Toma de las bases la cuantia el consorcio y el personal clave
 
@@ -563,6 +839,12 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-176 · Extracto del resultado de pytest](capturas/ut-176-resultado-pytest.webp)
+
+<a name="ut-177"></a>
+
 ### UT-177 Prioridad de lectura respeta la actividad y la categoria
 
 **Código.** [test_servicios_unitarios.py#L34](../pruebas/test_servicios_unitarios.py#L34-L43)
@@ -573,3 +855,7 @@ Consultar la ficha de selección SIE-SIE-31-2026-MPA-1. Abrir el cronograma y le
 3. **Comprobación.** Solo se prioriza el servicio de cámaras, aunque su rubro difiera. Se excluyen el transporte y la convocatoria de bienes.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-177 · Extracto del resultado de pytest](capturas/ut-177-resultado-pytest.webp)
