@@ -5,6 +5,7 @@
 ## Entrega del 16 de diciembre de 2026
 
 - [Plan de pruebas unitarias](plan-de-pruebas.md).
+- [Capturas de ejecución y de la web por módulo](plan-de-pruebas.md#capturas-de-ejecución-y-de-la-web-por-módulo).
 - [Guía HTML con resultados de las 177 fichas](guia.html).
 - [Salida de la revisión `5f8c57f`](salida-2026-12-16.txt).
 - [Reporte JUnit de la revisión `5f8c57f`](resultado-2026-12-16.xml).
