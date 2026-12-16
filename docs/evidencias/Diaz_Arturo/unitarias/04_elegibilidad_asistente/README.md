@@ -1,6 +1,6 @@
 # Pruebas unitarias de Elegibilidad y asistente
 
-[Ver las capturas y los resultados por ficha](galeria.md).
+Las capturas se muestran junto a cada ficha. La pantalla de la aplicación ilustra el recorrido y el registro de pytest acredita la ejecución de la prueba. [Ir a las fichas](#fichas-por-función-de-prueba) · [Ver la galería del módulo](galeria.md).
 
 **Responsable.** Arturo Díaz Pretell, grupo 16, Taller Integrador I.
 
@@ -29,69 +29,65 @@ El 13 de diciembre de 2026 pasaron 68 casos, con 0 subpruebas y sin fallos ni om
 
 [Selección](seleccion.txt) · [Matriz de resultados](casos.csv) · [Salida de pytest](salida.txt) · [JUnit](resultado.xml).
 
-## Evidencias visuales de la aplicación
+## Evidencia de la ejecución del módulo
 
-Capturas aportadas por Arturo Díaz. Ilustran la operación o la fuente que motivó la prueba. El registro de pytest documenta la ejecución automatizada.
+Extracto del registro de pytest del 16 de diciembre de 2026.
 
-### Consulta al asistente por la convocatoria 1271726
-
-**Fecha de la evidencia.** 4 de diciembre de 2026.
-
-Abrir el asistente, enviar la consulta con el código de la convocatoria y leer el resumen antes de abrir «Ver detalle». La respuesta identifica una convocatoria que requiere atención y recomienda revisar el rubro y el personal clave.
-
-![Consulta al asistente por la convocatoria 1271726](capturas/respuesta-del-asistente.webp)
+![Ejecución consolidada de Elegibilidad y asistente](pytest-04-elegibilidad-asistente.png)
 
 ## Fichas por función de prueba
 
 | Caso | Código | Casos aprobados |
 | --- | --- | ---: |
-| UT-087 | [test_assistant_presentation.py#L16](../../../../../app/tests/test_assistant_presentation.py#L16-L27) | 4 |
-| UT-088 | [test_assistant_presentation.py#L75](../../../../../app/tests/test_assistant_presentation.py#L75-L79) | 6 |
-| UT-089 | [test_assistant_presentation.py#L52](../../../../../app/tests/test_assistant_presentation.py#L52-L64) | 1 |
-| UT-090 | [test_capacitaciones.py#L115](../../../../../app/tests/test_capacitaciones.py#L115-L130) | 1 |
-| UT-091 | [test_capacitaciones.py#L28](../../../../../app/tests/test_capacitaciones.py#L28-L35) | 1 |
-| UT-092 | [test_capacitaciones.py#L52](../../../../../app/tests/test_capacitaciones.py#L52-L55) | 1 |
-| UT-093 | [test_capacitaciones.py#L63](../../../../../app/tests/test_capacitaciones.py#L63-L65) | 1 |
-| UT-094 | [test_capacitaciones.py#L58](../../../../../app/tests/test_capacitaciones.py#L58-L60) | 1 |
-| UT-095 | [test_categorias_servicios_obras.py#L288](../../../../../app/tests/test_categorias_servicios_obras.py#L288-L296) | 1 |
-| UT-096 | [test_categorias_servicios_obras.py#L299](../../../../../app/tests/test_categorias_servicios_obras.py#L299-L303) | 1 |
-| UT-097 | [test_categorias_servicios_obras.py#L306](../../../../../app/tests/test_categorias_servicios_obras.py#L306-L309) | 1 |
-| UT-098 | [test_elegibilidad_sin_pedir_datos.py#L35](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L35-L38) | 1 |
-| UT-099 | [test_elegibilidad_sin_pedir_datos.py#L28](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L28-L32) | 1 |
-| UT-100 | [test_elegibilidad_sin_pedir_datos.py#L58](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L58-L63) | 1 |
-| UT-101 | [test_elegibilidad_sin_pedir_datos.py#L49](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L49-L55) | 1 |
-| UT-102 | [test_elegibilidad_sin_pedir_datos.py#L41](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L41-L46) | 1 |
-| UT-103 | [test_empresa_frente_a_convocatorias.py#L175](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L175-L177) | 1 |
-| UT-104 | [test_empresa_frente_a_convocatorias.py#L137](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L137-L140) | 1 |
-| UT-105 | [test_empresa_frente_a_convocatorias.py#L143](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L143-L150) | 1 |
-| UT-106 | [test_empresa_frente_a_convocatorias.py#L236](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L236-L250) | 1 |
-| UT-107 | [test_empresa_frente_a_convocatorias.py#L153](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L153-L167) | 1 |
-| UT-108 | [test_empresa_frente_a_convocatorias.py#L75](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L75-L78) | 1 |
-| UT-109 | [test_empresa_frente_a_convocatorias.py#L36](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L36-L42) | 1 |
-| UT-110 | [test_experience_query_codes.py#L15](../../../../../app/tests/test_experience_query_codes.py#L15-L16) | 1 |
-| UT-111 | [test_experience_query_codes.py#L11](../../../../../app/tests/test_experience_query_codes.py#L11-L12) | 3 |
-| UT-112 | [test_habilitaciones.py#L32](../../../../../app/tests/test_habilitaciones.py#L32-L43) | 1 |
-| UT-113 | [test_habilitaciones.py#L85](../../../../../app/tests/test_habilitaciones.py#L85-L88) | 1 |
-| UT-114 | [test_habilitaciones.py#L46](../../../../../app/tests/test_habilitaciones.py#L46-L54) | 1 |
-| UT-115 | [test_habilitaciones.py#L62](../../../../../app/tests/test_habilitaciones.py#L62-L68) | 1 |
-| UT-116 | [test_hu010.py#L256](../../../../../app/tests/test_hu010.py#L256-L264) | 1 |
-| UT-117 | [test_hu010.py#L195](../../../../../app/tests/test_hu010.py#L195-L200) | 1 |
-| UT-118 | [test_hu010.py#L243](../../../../../app/tests/test_hu010.py#L243-L253) | 1 |
-| UT-119 | [test_hu010.py#L267](../../../../../app/tests/test_hu010.py#L267-L271) | 1 |
-| UT-120 | [test_hu010.py#L210](../../../../../app/tests/test_hu010.py#L210-L211) | 5 |
-| UT-121 | [test_hu010_personal.py#L23](../../../../../app/tests/test_hu010_personal.py#L23-L33) | 3 |
-| UT-122 | [test_hu010_personal.py#L36](../../../../../app/tests/test_hu010_personal.py#L36-L41) | 1 |
-| UT-123 | [test_requisitos_analizados.py#L103](../../../../../app/tests/test_requisitos_analizados.py#L103-L111) | 1 |
-| UT-124 | [test_requisitos_analizados.py#L128](../../../../../app/tests/test_requisitos_analizados.py#L128-L139) | 1 |
-| UT-125 | [test_requisitos_analizados.py#L184](../../../../../app/tests/test_requisitos_analizados.py#L184-L190) | 1 |
-| UT-126 | [test_requisitos_analizados.py#L153](../../../../../app/tests/test_requisitos_analizados.py#L153-L163) | 1 |
-| UT-127 | [test_requisitos_analizados.py#L142](../../../../../app/tests/test_requisitos_analizados.py#L142-L150) | 1 |
-| UT-128 | [test_requisitos_analizados.py#L166](../../../../../app/tests/test_requisitos_analizados.py#L166-L181) | 1 |
-| UT-129 | [test_requisitos_analizados.py#L114](../../../../../app/tests/test_requisitos_analizados.py#L114-L119) | 1 |
-| UT-130 | [test_requisitos_analizados.py#L201](../../../../../app/tests/test_requisitos_analizados.py#L201-L203) | 1 |
-| UT-131 | [test_requisitos_analizados.py#L122](../../../../../app/tests/test_requisitos_analizados.py#L122-L125) | 1 |
-| UT-132 | [test_requisitos_analizados.py#L193](../../../../../app/tests/test_requisitos_analizados.py#L193-L198) | 1 |
-| UT-133 | [test_servicios_unitarios.py#L54](../pruebas/test_servicios_unitarios.py#L54-L60) | 6 |
+| [UT-087](#ut-087) | [test_assistant_presentation.py#L16](../../../../../app/tests/test_assistant_presentation.py#L16-L27) | 4 |
+| [UT-088](#ut-088) | [test_assistant_presentation.py#L75](../../../../../app/tests/test_assistant_presentation.py#L75-L79) | 6 |
+| [UT-089](#ut-089) | [test_assistant_presentation.py#L52](../../../../../app/tests/test_assistant_presentation.py#L52-L64) | 1 |
+| [UT-090](#ut-090) | [test_capacitaciones.py#L115](../../../../../app/tests/test_capacitaciones.py#L115-L130) | 1 |
+| [UT-091](#ut-091) | [test_capacitaciones.py#L28](../../../../../app/tests/test_capacitaciones.py#L28-L35) | 1 |
+| [UT-092](#ut-092) | [test_capacitaciones.py#L52](../../../../../app/tests/test_capacitaciones.py#L52-L55) | 1 |
+| [UT-093](#ut-093) | [test_capacitaciones.py#L63](../../../../../app/tests/test_capacitaciones.py#L63-L65) | 1 |
+| [UT-094](#ut-094) | [test_capacitaciones.py#L58](../../../../../app/tests/test_capacitaciones.py#L58-L60) | 1 |
+| [UT-095](#ut-095) | [test_categorias_servicios_obras.py#L288](../../../../../app/tests/test_categorias_servicios_obras.py#L288-L296) | 1 |
+| [UT-096](#ut-096) | [test_categorias_servicios_obras.py#L299](../../../../../app/tests/test_categorias_servicios_obras.py#L299-L303) | 1 |
+| [UT-097](#ut-097) | [test_categorias_servicios_obras.py#L306](../../../../../app/tests/test_categorias_servicios_obras.py#L306-L309) | 1 |
+| [UT-098](#ut-098) | [test_elegibilidad_sin_pedir_datos.py#L35](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L35-L38) | 1 |
+| [UT-099](#ut-099) | [test_elegibilidad_sin_pedir_datos.py#L28](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L28-L32) | 1 |
+| [UT-100](#ut-100) | [test_elegibilidad_sin_pedir_datos.py#L58](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L58-L63) | 1 |
+| [UT-101](#ut-101) | [test_elegibilidad_sin_pedir_datos.py#L49](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L49-L55) | 1 |
+| [UT-102](#ut-102) | [test_elegibilidad_sin_pedir_datos.py#L41](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L41-L46) | 1 |
+| [UT-103](#ut-103) | [test_empresa_frente_a_convocatorias.py#L175](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L175-L177) | 1 |
+| [UT-104](#ut-104) | [test_empresa_frente_a_convocatorias.py#L137](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L137-L140) | 1 |
+| [UT-105](#ut-105) | [test_empresa_frente_a_convocatorias.py#L143](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L143-L150) | 1 |
+| [UT-106](#ut-106) | [test_empresa_frente_a_convocatorias.py#L236](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L236-L250) | 1 |
+| [UT-107](#ut-107) | [test_empresa_frente_a_convocatorias.py#L153](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L153-L167) | 1 |
+| [UT-108](#ut-108) | [test_empresa_frente_a_convocatorias.py#L75](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L75-L78) | 1 |
+| [UT-109](#ut-109) | [test_empresa_frente_a_convocatorias.py#L36](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L36-L42) | 1 |
+| [UT-110](#ut-110) | [test_experience_query_codes.py#L15](../../../../../app/tests/test_experience_query_codes.py#L15-L16) | 1 |
+| [UT-111](#ut-111) | [test_experience_query_codes.py#L11](../../../../../app/tests/test_experience_query_codes.py#L11-L12) | 3 |
+| [UT-112](#ut-112) | [test_habilitaciones.py#L32](../../../../../app/tests/test_habilitaciones.py#L32-L43) | 1 |
+| [UT-113](#ut-113) | [test_habilitaciones.py#L85](../../../../../app/tests/test_habilitaciones.py#L85-L88) | 1 |
+| [UT-114](#ut-114) | [test_habilitaciones.py#L46](../../../../../app/tests/test_habilitaciones.py#L46-L54) | 1 |
+| [UT-115](#ut-115) | [test_habilitaciones.py#L62](../../../../../app/tests/test_habilitaciones.py#L62-L68) | 1 |
+| [UT-116](#ut-116) | [test_hu010.py#L256](../../../../../app/tests/test_hu010.py#L256-L264) | 1 |
+| [UT-117](#ut-117) | [test_hu010.py#L195](../../../../../app/tests/test_hu010.py#L195-L200) | 1 |
+| [UT-118](#ut-118) | [test_hu010.py#L243](../../../../../app/tests/test_hu010.py#L243-L253) | 1 |
+| [UT-119](#ut-119) | [test_hu010.py#L267](../../../../../app/tests/test_hu010.py#L267-L271) | 1 |
+| [UT-120](#ut-120) | [test_hu010.py#L210](../../../../../app/tests/test_hu010.py#L210-L211) | 5 |
+| [UT-121](#ut-121) | [test_hu010_personal.py#L23](../../../../../app/tests/test_hu010_personal.py#L23-L33) | 3 |
+| [UT-122](#ut-122) | [test_hu010_personal.py#L36](../../../../../app/tests/test_hu010_personal.py#L36-L41) | 1 |
+| [UT-123](#ut-123) | [test_requisitos_analizados.py#L103](../../../../../app/tests/test_requisitos_analizados.py#L103-L111) | 1 |
+| [UT-124](#ut-124) | [test_requisitos_analizados.py#L128](../../../../../app/tests/test_requisitos_analizados.py#L128-L139) | 1 |
+| [UT-125](#ut-125) | [test_requisitos_analizados.py#L184](../../../../../app/tests/test_requisitos_analizados.py#L184-L190) | 1 |
+| [UT-126](#ut-126) | [test_requisitos_analizados.py#L153](../../../../../app/tests/test_requisitos_analizados.py#L153-L163) | 1 |
+| [UT-127](#ut-127) | [test_requisitos_analizados.py#L142](../../../../../app/tests/test_requisitos_analizados.py#L142-L150) | 1 |
+| [UT-128](#ut-128) | [test_requisitos_analizados.py#L166](../../../../../app/tests/test_requisitos_analizados.py#L166-L181) | 1 |
+| [UT-129](#ut-129) | [test_requisitos_analizados.py#L114](../../../../../app/tests/test_requisitos_analizados.py#L114-L119) | 1 |
+| [UT-130](#ut-130) | [test_requisitos_analizados.py#L201](../../../../../app/tests/test_requisitos_analizados.py#L201-L203) | 1 |
+| [UT-131](#ut-131) | [test_requisitos_analizados.py#L122](../../../../../app/tests/test_requisitos_analizados.py#L122-L125) | 1 |
+| [UT-132](#ut-132) | [test_requisitos_analizados.py#L193](../../../../../app/tests/test_requisitos_analizados.py#L193-L198) | 1 |
+| [UT-133](#ut-133) | [test_servicios_unitarios.py#L54](../pruebas/test_servicios_unitarios.py#L54-L60) | 6 |
+
+<a name="ut-087"></a>
 
 ### UT-087 Preparation question answers without needing database
 
@@ -104,6 +100,22 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 4 casos aprobados.
 
+**Contexto en la aplicación o en los datos.**
+
+Orientación general del asistente.
+
+![UT-087 · Orientación general del asistente](capturas/ut-087-web-01.webp)
+
+Asistente de postulación abierto.
+
+![UT-087 · Asistente de postulación abierto](capturas/ut-087-web-02.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-087 · Extracto del resultado de pytest](capturas/ut-087-resultado-pytest.webp)
+
+<a name="ut-088"></a>
+
 ### UT-088 Response content cannot introduce active html
 
 **Código.** [test_assistant_presentation.py#L75](../../../../../app/tests/test_assistant_presentation.py#L75-L79)
@@ -114,6 +126,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Solo se generan elementos de formato permitidos, sin atributos activos. El contenido original queda como texto.
 
 **Resultado.** 6 casos aprobados.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-088 · Extracto del resultado de pytest](capturas/ut-088-resultado-pytest.webp)
+
+<a name="ut-089"></a>
 
 ### UT-089 Response formats headings emphasis lists and paragraphs
 
@@ -126,6 +144,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-089 · Extracto del resultado de pytest](capturas/ut-089-resultado-pytest.webp)
+
+<a name="ut-090"></a>
+
 ### UT-090 Basta con una de las alternativas que dan las bases
 
 **Código.** [test_capacitaciones.py#L115](../../../../../app/tests/test_capacitaciones.py#L115-L130)
@@ -136,6 +160,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Basta una alternativa afín con horas suficientes. Los temas ajenos quedan por revisar, y los textos extensos se abrevian en el aviso.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-090 · Extracto del resultado de pytest](capturas/ut-090-resultado-pytest.webp)
+
+<a name="ut-091"></a>
 
 ### UT-091 El analisis guarda tema y horas solo si estan escritos
 
@@ -148,6 +178,18 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto en la aplicación o en los datos.**
+
+Tema y horas del certificado.
+
+![UT-091 · Tema y horas del certificado](capturas/ut-091-web-01.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-091 · Extracto del resultado de pytest](capturas/ut-091-resultado-pytest.webp)
+
+<a name="ut-092"></a>
+
 ### UT-092 Las horas de certificados del mismo tema se suman
 
 **Código.** [test_capacitaciones.py#L52](../../../../../app/tests/test_capacitaciones.py#L52-L55)
@@ -158,6 +200,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se suman 140 horas y el requisito pasa.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-092 · Extracto del resultado de pytest](capturas/ut-092-resultado-pytest.webp)
+
+<a name="ut-093"></a>
 
 ### UT-093 Otro tema queda por revisar con ambos textos
 
@@ -170,6 +218,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-093 · Extracto del resultado de pytest](capturas/ut-093-resultado-pytest.webp)
+
+<a name="ut-094"></a>
+
 ### UT-094 Si no alcanzan las horas dice cuantas tiene
 
 **Código.** [test_capacitaciones.py#L58](../../../../../app/tests/test_capacitaciones.py#L58-L60)
@@ -180,6 +234,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Queda pendiente y se informa que hay 80 de las 120 horas.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-094 · Extracto del resultado de pytest](capturas/ut-094-resultado-pytest.webp)
+
+<a name="ut-095"></a>
 
 ### UT-095 El registro del rnp y la categoria se contrastan con el perfil
 
@@ -192,6 +252,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-095 · Extracto del resultado de pytest](capturas/ut-095-resultado-pytest.webp)
+
+<a name="ut-096"></a>
+
 ### UT-096 La consultoria de obras pide el registro de consultor
 
 **Código.** [test_categorias_servicios_obras.py#L299](../../../../../app/tests/test_categorias_servicios_obras.py#L299-L303)
@@ -202,6 +268,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se reconoce consultoría de obras y se solicita RNP de consultor de obras.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-096 · Extracto del resultado de pytest](capturas/ut-096-resultado-pytest.webp)
+
+<a name="ut-097"></a>
 
 ### UT-097 Sin valor publicado servicios y obras no se estiman con precios de bienes
 
@@ -214,6 +286,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-097 · Extracto del resultado de pytest](capturas/ut-097-resultado-pytest.webp)
+
+<a name="ut-098"></a>
+
 ### UT-098 Con monto publicado la garantia se calcula sin preguntar
 
 **Código.** [test_elegibilidad_sin_pedir_datos.py#L35](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L35-L38)
@@ -224,6 +302,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** La garantía pasa y resulta S/ 80 000 sin pedir un importe adicional.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-098 · Extracto del resultado de pytest](capturas/ut-098-resultado-pytest.webp)
+
+<a name="ut-099"></a>
 
 ### UT-099 El monto no publicado no cambia el color
 
@@ -236,6 +320,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-099 · Extracto del resultado de pytest](capturas/ut-099-resultado-pytest.webp)
+
+<a name="ut-100"></a>
+
 ### UT-100 El regimen se deduce de las bases
 
 **Código.** [test_elegibilidad_sin_pedir_datos.py#L58](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L58-L63)
@@ -246,6 +336,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** El régimen anterior deja pendientes esos controles. En el otro caso no aparece el aviso de régimen.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-100 · Extracto del resultado de pytest](capturas/ut-100-resultado-pytest.webp)
+
+<a name="ut-101"></a>
 
 ### UT-101 El rnp sale de los registros de mi empresa
 
@@ -258,6 +354,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-101 · Extracto del resultado de pytest](capturas/ut-101-resultado-pytest.webp)
+
+<a name="ut-102"></a>
+
 ### UT-102 Mype sale de mi empresa
 
 **Código.** [test_elegibilidad_sin_pedir_datos.py#L41](../../../../../app/tests/test_elegibilidad_sin_pedir_datos.py#L41-L46)
@@ -268,6 +370,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Solo se permite la retención en el perfil MYPE y se informa el motivo.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-102 · Extracto del resultado de pytest](capturas/ut-102-resultado-pytest.webp)
+
+<a name="ut-103"></a>
 
 ### UT-103 Con un solo objeto vale el total
 
@@ -280,6 +388,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-103 · Extracto del resultado de pytest](capturas/ut-103-resultado-pytest.webp)
+
+<a name="ut-104"></a>
+
 ### UT-104 Con varios objetos el total no basta para dar verde
 
 **Código.** [test_empresa_frente_a_convocatorias.py#L137](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L137-L140)
@@ -290,6 +404,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Queda pendiente. Se explica que el total mezcla objetos y se solicita la cifra de obras.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-104 · Extracto del resultado de pytest](capturas/ut-104-resultado-pytest.webp)
+
+<a name="ut-105"></a>
 
 ### UT-105 El monto de cada objeto decide
 
@@ -302,6 +422,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-105 · Extracto del resultado de pytest](capturas/ut-105-resultado-pytest.webp)
+
+<a name="ut-106"></a>
+
 ### UT-106 En consorcio solo suma lo facturado en ese objeto
 
 **Código.** [test_empresa_frente_a_convocatorias.py#L236](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L236-L250)
@@ -312,6 +438,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** El socio de bienes no cubre el faltante. Con el otro se muestra una posible suma de S/ 1 000 000 y se pide confirmar el monto de obras.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-106 · Extracto del resultado de pytest](capturas/ut-106-resultado-pytest.webp)
+
+<a name="ut-107"></a>
 
 ### UT-107 Si declaro los otros objetos este es lo que queda del total
 
@@ -324,6 +456,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-107 · Extracto del resultado de pytest](capturas/ut-107-resultado-pytest.webp)
+
+<a name="ut-108"></a>
+
 ### UT-108 Si las bases no admiten consorcio no cuenta
 
 **Código.** [test_empresa_frente_a_convocatorias.py#L75](../../../../../app/tests/test_empresa_frente_a_convocatorias.py#L75-L78)
@@ -334,6 +472,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** La facturación queda incumplida porque los aportes del consorcio no cuentan para ese caso.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-108 · Extracto del resultado de pytest](capturas/ut-108-resultado-pytest.webp)
+
+<a name="ut-109"></a>
 
 ### UT-109 Una mype se compara con el monto para mype
 
@@ -346,6 +490,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-109 · Extracto del resultado de pytest](capturas/ut-109-resultado-pytest.webp)
+
+<a name="ut-110"></a>
+
 ### UT-110 Own amount is preserved alongside process reference
 
 **Código.** [test_experience_query_codes.py#L15](../../../../../app/tests/test_experience_query_codes.py#L15-L16)
@@ -356,6 +506,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** El valor devuelto es S/ 250 000.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-110 · Extracto del resultado de pytest](capturas/ut-110-resultado-pytest.webp)
+
+<a name="ut-111"></a>
 
 ### UT-111 Process reference is not declared experience
 
@@ -368,6 +524,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 3 casos aprobados.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-111 · Extracto del resultado de pytest](capturas/ut-111-resultado-pytest.webp)
+
+<a name="ut-112"></a>
+
 ### UT-112 Las formas de escribirlas en las bases caen en su grupo
 
 **Código.** [test_habilitaciones.py#L32](../../../../../app/tests/test_habilitaciones.py#L32-L43)
@@ -378,6 +540,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se agrupan las habilitaciones por tipo. La declaración no genera habilitación y el título profesional se diferencia del registro sanitario.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-112 · Extracto del resultado de pytest](capturas/ut-112-resultado-pytest.webp)
+
+<a name="ut-113"></a>
 
 ### UT-113 Para el contrato se avisa
 
@@ -390,6 +558,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-113 · Extracto del resultado de pytest](capturas/ut-113-resultado-pytest.webp)
+
+<a name="ut-114"></a>
+
 ### UT-114 Se reconoce por lo que la empresa dijo aunque el archivo se llame cualquier cosa
 
 **Código.** [test_habilitaciones.py#L46](../../../../../app/tests/test_habilitaciones.py#L46-L54)
@@ -400,6 +574,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** El vigente cumple aun con nombre genérico. Los otros casos explican la vigencia o el documento faltante.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-114 · Extracto del resultado de pytest](capturas/ut-114-resultado-pytest.webp)
+
+<a name="ut-115"></a>
 
 ### UT-115 Si piden dos habilitaciones falta la que no tiene
 
@@ -412,6 +592,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-115 · Extracto del resultado de pytest](capturas/ut-115-resultado-pytest.webp)
+
+<a name="ut-116"></a>
+
 ### UT-116 Accessory and advance guarantees are separate and configurable
 
 **Código.** [test_hu010.py#L256](../../../../../app/tests/test_hu010.py#L256-L264)
@@ -422,6 +608,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se distinguen garantía principal, accesoria y adelanto. La tasa alternativa modifica la principal y el accesorio sin monto queda explicado.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-116 · Extracto del resultado de pytest](capturas/ut-116-resultado-pytest.webp)
+
+<a name="ut-117"></a>
 
 ### UT-117 Amount estimate uses quantity exact code unit and median
 
@@ -434,6 +626,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-117 · Extracto del resultado de pytest](capturas/ut-117-resultado-pytest.webp)
+
+<a name="ut-118"></a>
+
 ### UT-118 Guarantees exemption boundary and mype retention
 
 **Código.** [test_hu010.py#L243](../../../../../app/tests/test_hu010.py#L243-L253)
@@ -444,6 +642,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se verifica exoneración en el límite y su fin al superarlo. Para S/ 500 000, la condición MYPE habilita retención sin reducir la garantía.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-118 · Extracto del resultado de pytest](capturas/ut-118-resultado-pytest.webp)
+
+<a name="ut-119"></a>
 
 ### UT-119 Guarantees wait only for another regime or another year
 
@@ -456,6 +660,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-119 · Extracto del resultado de pytest](capturas/ut-119-resultado-pytest.webp)
+
+<a name="ut-120"></a>
+
 ### UT-120 Missing or incompatible estimate input does not invent amount
 
 **Código.** [test_hu010.py#L210](../../../../../app/tests/test_hu010.py#L210-L211)
@@ -466,6 +676,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Las cinco variantes dejan el monto ausente.
 
 **Resultado.** 5 casos aprobados.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-120 · Extracto del resultado de pytest](capturas/ut-120-resultado-pytest.webp)
+
+<a name="ut-121"></a>
 
 ### UT-121 Referencia a reglamento tecnico no inventa documentos de personal
 
@@ -478,6 +694,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 3 casos aprobados.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-121 · Extracto del resultado de pytest](capturas/ut-121-resultado-pytest.webp)
+
+<a name="ut-122"></a>
+
 ### UT-122 Reglamento tecnico no oculta un requisito real de personal
 
 **Código.** [test_hu010_personal.py#L36](../../../../../app/tests/test_hu010_personal.py#L36-L41)
@@ -488,6 +710,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** La exigencia real de documentos y cantidad de personal permanece visible.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-122 · Extracto del resultado de pytest](capturas/ut-122-resultado-pytest.webp)
+
+<a name="ut-123"></a>
 
 ### UT-123 Con los requisitos analizados la ficha no sale toda amarilla
 
@@ -500,6 +728,26 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto en la aplicación o en los datos.**
+
+Semáforo de la cuenta de prueba.
+
+![UT-123 · Semáforo de la cuenta de prueba](capturas/ut-123-web-01.webp)
+
+Elegibilidad - Sección de perfil y requisitos en la ficha web.
+
+![UT-123 · Elegibilidad - Sección de perfil y requisitos en la ficha web](capturas/ut-123-web-02.webp)
+
+Explicación de los requisitos.
+
+![UT-123 · Explicación de los requisitos](capturas/ut-123-web-03.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-123 · Extracto del resultado de pytest](capturas/ut-123-resultado-pytest.webp)
+
+<a name="ut-124"></a>
+
 ### UT-124 Experiencia en veces el valor estimado
 
 **Código.** [test_requisitos_analizados.py#L128](../../../../../app/tests/test_requisitos_analizados.py#L128-L139)
@@ -510,6 +758,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Con S/ 1 000 000 se exige S/ 2 000 000. Con valor reservado, el requisito queda informativo.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-124 · Extracto del resultado de pytest](capturas/ut-124-resultado-pytest.webp)
+
+<a name="ut-125"></a>
 
 ### UT-125 La respuesta de la empresa manda sobre lo calculado
 
@@ -522,6 +776,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-125 · Extracto del resultado de pytest](capturas/ut-125-resultado-pytest.webp)
+
+<a name="ut-126"></a>
+
 ### UT-126 Personal que falta y personal que se pide para el contrato
 
 **Código.** [test_requisitos_analizados.py#L153](../../../../../app/tests/test_requisitos_analizados.py#L153-L163)
@@ -532,6 +792,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** La primera evaluación informa los años que faltan. La segunda indica que se revisa en la firma del contrato.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-126 · Extracto del resultado de pytest](capturas/ut-126-resultado-pytest.webp)
+
+<a name="ut-127"></a>
 
 ### UT-127 Requisito en dolares se compara con el tipo de cambio de referencia
 
@@ -544,6 +810,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-127 · Extracto del resultado de pytest](capturas/ut-127-resultado-pytest.webp)
+
+<a name="ut-128"></a>
+
 ### UT-128 Rnp y habilitaciones se comparan con mi empresa y mis documentos
 
 **Código.** [test_requisitos_analizados.py#L166](../../../../../app/tests/test_requisitos_analizados.py#L166-L181)
@@ -554,6 +826,18 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Con los sustentos se aprueban ambos requisitos. Sin ellos se indica dónde registrar o adjuntar los datos, sin repetir el control RNP.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto en la aplicación o en los datos.**
+
+Documentos por tipo y vigencia.
+
+![UT-128 · Documentos por tipo y vigencia](capturas/ut-128-web-01.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-128 · Extracto del resultado de pytest](capturas/ut-128-resultado-pytest.webp)
+
+<a name="ut-129"></a>
 
 ### UT-129 Si no alcanza la experiencia dice cuanto falta y que un socio puede sumar
 
@@ -566,6 +850,18 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto en la aplicación o en los datos.**
+
+Motivo de la facturación insuficiente.
+
+![UT-129 · Motivo de la facturación insuficiente](capturas/ut-129-web-01.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-129 · Extracto del resultado de pytest](capturas/ut-129-resultado-pytest.webp)
+
+<a name="ut-130"></a>
+
 ### UT-130 Sin analisis se mantiene la lectura anterior
 
 **Código.** [test_requisitos_analizados.py#L201](../../../../../app/tests/test_requisitos_analizados.py#L201-L203)
@@ -576,6 +872,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se mantiene el requisito anterior con su identificador y sin añadirle un dato inexistente.
 
 **Resultado.** 1 caso aprobado.
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-130 · Extracto del resultado de pytest](capturas/ut-130-resultado-pytest.webp)
+
+<a name="ut-131"></a>
 
 ### UT-131 Sin consorcio la experiencia que no alcanza es rojo
 
@@ -588,6 +890,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-131 · Extracto del resultado de pytest](capturas/ut-131-resultado-pytest.webp)
+
+<a name="ut-132"></a>
+
 ### UT-132 Sin monto sugiere preguntarlo en consultas mientras haya plazo
 
 **Código.** [test_requisitos_analizados.py#L193](../../../../../app/tests/test_requisitos_analizados.py#L193-L198)
@@ -599,6 +907,12 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 
 **Resultado.** 1 caso aprobado.
 
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-132 · Extracto del resultado de pytest](capturas/ut-132-resultado-pytest.webp)
+
+<a name="ut-133"></a>
+
 ### UT-133 Datos del asistente conservan el perfil de entrada
 
 **Código.** [test_servicios_unitarios.py#L54](../pruebas/test_servicios_unitarios.py#L54-L60)
@@ -609,3 +923,25 @@ Abrir el asistente, enviar la consulta con el código de la convocatoria y leer 
 3. **Comprobación.** Se recupera el campo esperado, se conserva el nombre y el perfil de entrada queda intacto.
 
 **Resultado.** 6 casos aprobados.
+
+**Contexto en la aplicación o en los datos.**
+
+#### Consulta al asistente por la convocatoria 1271726
+
+**Fecha de la evidencia.** 4 de diciembre de 2026.
+
+Abrir el asistente, enviar la consulta con el código de la convocatoria y leer el resumen antes de abrir «Ver detalle». La respuesta identifica una convocatoria que requiere atención y recomienda revisar el rubro y el personal clave.
+
+![Consulta al asistente por la convocatoria 1271726](capturas/respuesta-del-asistente.webp)
+
+Elegibilidad - Asistente - Consulta de la convocatoria 1271726.
+
+![UT-133 · Elegibilidad - Asistente - Consulta de la convocatoria 1271726](capturas/ut-133-web-01.webp)
+
+Evaluación de la convocatoria 1271726.
+
+![UT-133 · Evaluación de la convocatoria 1271726](capturas/ut-133-web-02.webp)
+
+**Resultado en el registro de pytest del 16/12/2026.**
+
+![UT-133 · Extracto del resultado de pytest](capturas/ut-133-resultado-pytest.webp)
