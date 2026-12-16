@@ -2,6 +2,13 @@
 
 **Responsable.** Arturo José Díaz Pretell, grupo 16, Taller Integrador I, UPAO.
 
+## Entrega del 16 de diciembre de 2026
+
+- [Plan de pruebas unitarias](plan-de-pruebas.md).
+- [Guía HTML con resultados de las 177 fichas](guia.html).
+- [Salida de la revisión `5f8c57f`](salida-2026-12-16.txt).
+- [Reporte JUnit de la revisión `5f8c57f`](resultado-2026-12-16.xml).
+
 ## Descripción del caso de prueba
 
 Se comprueban funciones y reglas del código de LicitaFácil con entradas fijas. El entorno de prueba usa archivos versionados, objetos de prueba y respuestas simuladas. La revisión registra la salida de cada caso, incluidas las variantes de entrada y las subpruebas. Cada módulo se puede ejecutar de forma independiente.

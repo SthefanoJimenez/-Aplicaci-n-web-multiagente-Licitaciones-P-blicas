@@ -1,0 +1,288 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pruebas unitarias de LicitaFácil</title>
+<style>body{color:#152639;background:#f7f9fc;font:1rem/1.55 system-ui;max-width:66rem;margin:auto;padding:2rem 1rem}h1,h2{line-height:1.2}details,figure{background:white;padding:.65rem 1rem;border:1px solid #dce4ed;margin:.7rem 0;border-radius:.5rem}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{display:block;height:auto;max-width:100%;margin:auto}figcaption{padding-top:.5rem}input{font:inherit;padding:.5rem;width:min(100%,36rem)}</style>
+<h1>Pruebas unitarias de LicitaFácil</h1><p>Grupo 16, Taller Integrador I, UPAO.</p><p>El 16 de diciembre de 2026, sobre la revisión 5f8c57f, la ejecución verificó 281 variantes de las 177 funciones del plan y 35 subpruebas. También aprobó dos pruebas complementarias de lectura paralela. La salida conjunta registró 283 casos aprobados, 35 subpruebas aprobadas y 14,23 s con Python 3.12.16 y pytest 9.1.1.</p>
+<p><a href="plan-de-pruebas.md">Plan de pruebas</a> · <a href="resultado-2026-12-16.xml">Reporte JUnit</a></p>
+<h2>Capturas de los recorridos publicadas en el repositorio</h2><figure><img alt="Selección de bien en Mercado" src="01_mercado/capturas/seleccion-cubso.webp"><figcaption>Selección de bien en Mercado.</figcaption></figure><figure><img alt="Listado de convocatorias" src="02_convocatorias/capturas/listado-de-convocatorias.webp"><figcaption>Listado de convocatorias.</figcaption></figure><figure><img alt="Edición de vigencia en Cuenta y empresa" src="03_cuenta_empresa/capturas/editar-vigencia-rnp.png"><figcaption>Edición de vigencia en Cuenta y empresa.</figcaption></figure><figure><img alt="Respuesta del asistente" src="04_elegibilidad_asistente/capturas/respuesta-del-asistente.webp"><figcaption>Respuesta del asistente.</figcaption></figure><figure><img alt="Cronograma consultado en el SEACE" src="05_actualizacion_convocatorias/capturas/cronograma-fuente-seace.png"><figcaption>Cronograma consultado en el SEACE.</figcaption></figure><h2>Resultados por ficha</h2>
+<label for="filtro">Buscar por código o prueba</label><br><input id="filtro" type="search"><div id="fichas"><details id="UT-030"><summary>UT-030 Filtros desconocidos 1 de 177 · 1 caso</summary><pre>app/tests/test_panorama.py::test_clean_filters_ignores_unknown_values   PASSED</pre></details>
+<details id="UT-031"><summary>UT-031 Coherencia de los conteos de adjudicaciones 2 de 177 · 1 caso</summary><pre>app/tests/test_panorama.py::test_detail_has_same_rows_as_analysis_table   PASSED</pre></details>
+<details id="UT-032"><summary>UT-032 Coherencia de la ficha de un bien 3 de 177 · 1 caso</summary><pre>app/tests/test_panorama.py::test_good_detail_is_consistent   PASSED</pre></details>
+<details id="UT-033"><summary>UT-033 Identificación de mercados con compras grandes 4 de 177 · 1 caso</summary><pre>app/tests/test_panorama.py::test_large_purchase_markets_are_flagged   PASSED</pre></details>
+<details id="UT-034"><summary>UT-034 Protección del nombre de personas naturales 5 de 177 · 1 caso</summary><pre>app/tests/test_panorama.py::test_natural_persons_are_not_named   PASSED</pre></details>
+<details id="UT-035"><summary>UT-035 El total del panorama coincide con los filtros 6 de 177 · 1 caso</summary><pre>app/tests/test_panorama.py::test_overview_totals_match_filters   PASSED</pre></details>
+<details id="UT-039"><summary>UT-039 Grafico mensual conserva el pico y el mes seleccionado 7 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_grafico_mensual_conserva_el_pico_y_el_mes_seleccionado   PASSED</pre></details>
+<details id="UT-001"><summary>UT-001 Sugerencias locales según el perfil 8 de 177 · 1 caso</summary><pre>app/tests/test_company_product.py::test_local_profile_search_rejects_empty_generic_and_no_overlap   PASSED</pre></details>
+<details id="UT-002"><summary>UT-002 Candidatos válidos del catálogo 9 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_all_candidates_exist_in_catalog   PASSED</pre></details>
+<details id="UT-003"><summary>UT-003 Error al elegir candidatos 10 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_if_choosing_fails_the_error_is_raised   PASSED</pre></details>
+<details id="UT-004"><summary>UT-004 Conservar la descripción si falla la reformulación 11 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_if_rephrasing_fails_continues_with_original_description   PASSED</pre></details>
+<details id="UT-005"><summary>UT-005 Búsqueda con expresiones coloquiales 12 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_preselection_recovers_colloquial_descriptions_thanks_to_rephrasing   PASSED</pre></details>
+<details id="UT-006"><summary>UT-006 Rechazo de descripciones vacías 13 de 177 · 3 casos</summary><pre>app/tests/test_hu001.py::test_rejects_empty_descriptions[]   PASSED
+app/tests/test_hu001.py::test_rejects_empty_descriptions[   ]   PASSED
+app/tests/test_hu001.py::test_rejects_empty_descriptions[None]   PASSED</pre></details>
+<details id="UT-007"><summary>UT-007 Rechazo de descripciones demasiado largas 14 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_rejects_too_long_descriptions   PASSED</pre></details>
+<details id="UT-008"><summary>UT-008 Hasta tres candidatos válidos y ordenados 15 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_returns_up_to_three_candidates_in_order_with_code_name_and_unit   PASSED</pre></details>
+<details id="UT-009"><summary>UT-009 Descarte de códigos inexistentes o duplicados 16 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_validates_and_discards_nonexistent_and_repeated_codes   PASSED</pre></details>
+<details id="UT-010"><summary>UT-010 Búsqueda sin candidatos válidos 17 de 177 · 1 caso</summary><pre>app/tests/test_hu001.py::test_without_valid_candidates_returns_no_evidence   PASSED</pre></details>
+<details id="UT-036"><summary>UT-036 Comportamiento ante una clave inválida 18 de 177 · 1 caso</summary><pre>app/tests/test_rn002.py::test_invalid_key_does_not_use_fallback   PASSED</pre></details>
+<details id="UT-037"><summary>UT-037 Reintento y código de error sin modelo alternativo 19 de 177 · 1 caso</summary><pre>app/tests/test_rn002.py::test_retries_and_reports_the_code_without_fallback   PASSED</pre></details>
+<details id="UT-038"><summary>UT-038 Modelo alternativo cuando falla el principal 20 de 177 · 1 caso</summary><pre>app/tests/test_rn002.py::test_uses_fallback_model_when_primary_is_unavailable   PASSED</pre></details>
+<details id="UT-011"><summary>UT-011 Cálculo de percentiles del rango de precios 21 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_computes_p25_median_and_p75_with_linear_interpolation   PASSED</pre></details>
+<details id="UT-012"><summary>UT-012 Formato de moneda y unidad 22 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_currency_and_unit_formats   PASSED</pre></details>
+<details id="UT-013"><summary>UT-013 Filtro por código y unidad de compra 23 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_filters_by_code_and_unit   PASSED</pre></details>
+<details id="UT-014"><summary>UT-014 Historial insuficiente 24 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_good_below_minimum_has_insufficient_evidence   PASSED</pre></details>
+<details id="UT-015"><summary>UT-015 Bien sin adjudicaciones 25 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_good_without_awards_has_no_range   PASSED</pre></details>
+<details id="UT-016"><summary>UT-016 Unidad, cantidad y periodo del historial 26 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_reports_unit_number_of_awards_and_period   PASSED</pre></details>
+<details id="UT-017"><summary>UT-017 Resultado estable con la misma entrada 27 de 177 · 1 caso</summary><pre>app/tests/test_hu002.py::test_same_result_on_repeated_calls   PASSED</pre></details>
+<details id="UT-018"><summary>UT-018 Adjudicaciones de entidades de La Libertad 28 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_awards_from_la_libertad_entities   PASSED</pre></details>
+<details id="UT-019"><summary>UT-019 Bien sin datos de postores 29 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_good_without_bidder_data   PASSED</pre></details>
+<details id="UT-020"><summary>UT-020 Indicadores con una muestra calculada a mano 30 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_hand_built_case_gives_expected_indicators   PASSED</pre></details>
+<details id="UT-021"><summary>UT-021 Mediana de postores con datos disponibles 31 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_median_bidders_per_process_excluding_missing_data   PASSED</pre></details>
+<details id="UT-022"><summary>UT-022 Competencia de un bien inexistente 32 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_nonexistent_good_has_no_competition   PASSED</pre></details>
+<details id="UT-023"><summary>UT-023 Formato de números y porcentajes 33 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_number_and_percent_formats   PASSED</pre></details>
+<details id="UT-024"><summary>UT-024 Porcentaje de procesos con un solo postor 34 de 177 · 1 caso</summary><pre>app/tests/test_hu003.py::test_percentage_of_single_bidder_processes   PASSED</pre></details>
+<details id="UT-026"><summary>UT-026 Costos aceptados con formatos habituales 35 de 177 · 6 casos</summary><pre>app/tests/test_hu005_hu006.py::test_parse_cost_accepts_common_formats[30.5-30.5]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_accepts_common_formats[30,50-30.5]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_accepts_common_formats[12,503-12.503]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_accepts_common_formats[1,234.50-1234.5]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_accepts_common_formats[S/ 28.10-28.1]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_accepts_common_formats[ 7 -7.0]   PASSED</pre></details>
+<details id="UT-027"><summary>UT-027 Rechazo de costos inválidos 36 de 177 · 7 casos</summary><pre>app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[   ]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[abc]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[0]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[-5]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[1e12]   PASSED
+app/tests/test_hu005_hu006.py::test_parse_cost_rejects_invalid_values[12..5]   PASSED</pre></details>
+<details id="UT-028"><summary>UT-028 Veredicto según la tabla SP-002 37 de 177 · 1 caso</summary><pre>app/tests/test_hu005_hu006.py::test_verdict_follows_sp002_table   PASSED</pre></details>
+<details id="UT-029"><summary>UT-029 Confianza y marca del veredicto 38 de 177 · 1 caso</summary><pre>app/tests/test_hu005_hu006.py::test_verdict_includes_confidence_and_marker   PASSED</pre></details>
+<details id="UT-025"><summary>UT-025 Explicación del veredicto y de su confianza 39 de 177 · 1 caso</summary><pre>app/tests/test_hu005_hu006.py::test_explanation_mentions_verdict_cases_and_confidence   PASSED</pre></details>
+<details id="UT-085"><summary>UT-085 Politica de contrasena del registro 40 de 177 · 3 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[limite-valido]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[sin-simbolo]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_politica_de_contrasena_del_registro[confirmacion-distinta]   PASSED</pre></details>
+<details id="UT-062"><summary>UT-062 Transporte HTTPS para el correo de recuperación 41 de 177 · 1 caso</summary><pre>app/tests/test_password_recovery.py::test_https_email_transport_for_render_free   PASSED</pre></details>
+<details id="UT-063"><summary>UT-063 Transporte HTTPS sin clave de correo 42 de 177 · 1 caso</summary><pre>app/tests/test_password_recovery.py::test_https_transport_requires_key_and_does_not_fall_back_to_smtp   PASSED</pre></details>
+<details id="UT-064"><summary>UT-064 Conexión SMTP segura y enlace de recuperación 43 de 177 · 1 caso</summary><pre>app/tests/test_password_recovery.py::test_smtp_tls_and_fixed_fragment_link   PASSED</pre></details>
+<details id="UT-061"><summary>UT-061 Ruc incompleto se rechaza sin llamar al proveedor 44 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_ruc_incompleto_se_rechaza_sin_llamar_al_proveedor   PASSED</pre></details>
+<details id="UT-080"><summary>UT-080 Ruc valida el formato del perfil 45 de 177 · 6 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[once-cifras]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[diez-cifras]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[doce-cifras]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[espacio]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[digitos-unicode]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_ruc_valida_el_formato_del_perfil[entero]   PASSED</pre></details>
+<details id="UT-058"><summary>UT-058 Consulta envia bearer y devuelve los campos del perfil 46 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_consulta_envia_bearer_y_devuelve_los_campos_del_perfil   PASSED</pre></details>
+<details id="UT-059"><summary>UT-059 Error del proveedor se convierte en un mensaje para el perfil 47 de 177 · 4 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[sin-registro]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[no-encontrado]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[cuota]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_error_del_proveedor_se_convierte_en_un_mensaje_para_el_perfil[credencial-rechazada]   PASSED</pre></details>
+<details id="UT-060"><summary>UT-060 Respuesta con otro ruc se descarta 48 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_miapi_ruc_unitario.py::test_respuesta_con_otro_ruc_se_descarta   PASSED</pre></details>
+<details id="UT-074"><summary>UT-074 Rechazo de años fraccionarios, negativos o con letras 49 de 177 · 1 caso</summary><pre>app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_rejects_fractions_negative_values_and_letters   PASSED</pre></details>
+<details id="UT-075"><summary>UT-075 Años de experiencia entre 0 y 200 50 de 177 · 1 caso</summary><pre>app/tests/test_profile_fields.py::ProfileRulesTest::test_experience_uses_an_inclusive_integer_range   PASSED
+pytest registró 35 subpruebas aprobadas en la selección consolidada.</pre></details>
+<details id="UT-076"><summary>UT-076 Rubros válidos con nombres y códigos 51 de 177 · 1 caso</summary><pre>app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_accepts_names_codes_and_mixed_comma_lists   PASSED</pre></details>
+<details id="UT-077"><summary>UT-077 Rechazo de rubros con algún elemento inválido 52 de 177 · 1 caso</summary><pre>app/tests/test_profile_fields.py::ProfileRulesTest::test_rubros_rejects_invalid_list_items_even_with_a_valid_neighbor   PASSED</pre></details>
+<details id="UT-084"><summary>UT-084 Fecha de vencimiento anterior al inicio es invalida 53 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_fecha_de_vencimiento_anterior_al_inicio_es_invalida   PASSED</pre></details>
+<details id="UT-086"><summary>UT-086 Vigencia del documento incluye el ultimo dia 54 de 177 · 4 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[antes-del-inicio]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[inicio]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[dia-del-vencimiento]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_validaciones_empresa_unitarias.py::test_vigencia_del_documento_incluye_el_ultimo_dia[despues-del-vencimiento]   PASSED</pre></details>
+<details id="UT-065"><summary>UT-065 El validador cuenta paginas aunque setrlimit falle como en macos 55 de 177 · 1 caso</summary><pre>app/tests/test_pdf_validation_plataformas.py::test_el_validador_cuenta_paginas_aunque_setrlimit_falle_como_en_macos   PASSED</pre></details>
+<details id="UT-066"><summary>UT-066 El validador cuenta paginas sin resource como en windows 56 de 177 · 1 caso</summary><pre>app/tests/test_pdf_validation_plataformas.py::test_el_validador_cuenta_paginas_sin_resource_como_en_windows   PASSED</pre></details>
+<details id="UT-067"><summary>UT-067 En linux limita memoria y cpu 57 de 177 · 1 caso</summary><pre>app/tests/test_pdf_validation_plataformas.py::test_en_linux_limita_memoria_y_cpu   PASSED</pre></details>
+<details id="UT-068"><summary>UT-068 En macos no limita la memoria y si el cpu 58 de 177 · 1 caso</summary><pre>app/tests/test_pdf_validation_plataformas.py::test_en_macos_no_limita_la_memoria_y_si_el_cpu   PASSED</pre></details>
+<details id="UT-069"><summary>UT-069 Si el sistema rechaza un limite se aplican los demas 59 de 177 · 1 caso</summary><pre>app/tests/test_pdf_validation_plataformas.py::test_si_el_sistema_rechaza_un_limite_se_aplican_los_demas   PASSED</pre></details>
+<details id="UT-078"><summary>UT-078 Experiencia de empresa valida y normaliza monto 60 de 177 · 2 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1234,50-expected0]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_de_empresa_valida_y_normaliza_monto[1,234.50-None]   PASSED</pre></details>
+<details id="UT-081"><summary>UT-081 La busqueda por palabras clave 61 de 177 · 1 caso</summary><pre>app/tests/test_taller_s14.py::test_la_busqueda_por_palabras_clave   PASSED</pre></details>
+<details id="UT-082"><summary>UT-082 La experiencia elige las convocatorias parecidas 62 de 177 · 10 casos</summary><pre>app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Suscripci\xf3n de una licencia de gestor de contenido y sus extensiones para 180 usuarios por 12 meses-None]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n e implementaci\xf3n de un sistema inform\xe1tico de gesti\xf3n de recetas e insumos-None]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Licencia de software Autodesk AutoCAD-None]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Servicio de mantenimiento de veh\xedculos-None]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de mobiliario para instituciones educativas-None]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Servicio de atenci\xf3n al ciudadano en plataforma presencial-None]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de paneles solares y sistemas fotovoltaicos-experiencia]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Contrataci\xf3n del servicio de call center-experiencia]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de servidores tipo rack-experiencia]   PASSED
+app/tests/test_taller_s14.py::test_la_experiencia_elige_las_convocatorias_parecidas[Adquisici\xf3n de c\xe1maras de videovigilancia para la municipalidad-palabra clave]   PASSED</pre></details>
+<details id="UT-083"><summary>UT-083 Solo suman los contratos parecidos y del mismo objeto 63 de 177 · 1 caso</summary><pre>app/tests/test_taller_s14.py::test_solo_suman_los_contratos_parecidos_y_del_mismo_objeto   PASSED</pre></details>
+<details id="UT-079"><summary>UT-079 Experiencia del personal se convierte a meses 64 de 177 · 3 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[0-24]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[11-35]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_experiencia_del_personal_se_convierte_a_meses[12-None]   PASSED</pre></details>
+<details id="UT-071"><summary>UT-071 Sin sustento el cargo queda por sustentar 65 de 177 · 1 caso</summary><pre>app/tests/test_personal_fichas.py::test_sin_sustento_el_cargo_queda_por_sustentar   PASSED</pre></details>
+<details id="UT-070"><summary>UT-070 Con curriculum y constancia vigente el cargo queda sustentado 66 de 177 · 1 caso</summary><pre>app/tests/test_personal_fichas.py::test_con_curriculum_y_constancia_vigente_el_cargo_queda_sustentado   PASSED</pre></details>
+<details id="UT-072"><summary>UT-072 Un documento que no coincide se avisa 67 de 177 · 1 caso</summary><pre>app/tests/test_personal_fichas.py::test_un_documento_que_no_coincide_se_avisa   PASSED</pre></details>
+<details id="UT-073"><summary>UT-073 Una constancia vencida se pide vigente 68 de 177 · 1 caso</summary><pre>app/tests/test_personal_fichas.py::test_una_constancia_vencida_se_pide_vigente   PASSED</pre></details>
+<details id="UT-052"><summary>UT-052 Caso de aceptacion 30 30 y 50 mil cubren una base de 100 mil 69 de 177 · 1 caso</summary><pre>app/tests/test_hu012_consorcio.py::test_caso_de_aceptacion_30_30_y_50_mil_cubren_una_base_de_100_mil   PASSED</pre></details>
+<details id="UT-053"><summary>UT-053 Montos de las bases en distintos formatos 70 de 177 · 6 casos</summary><pre>app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[150,000.00-150000.00]   PASSED
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[150 000,00-150000.00]   PASSED
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[150.000-150000]   PASSED
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[1,250,000-1250000]   PASSED
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[98500-98500]   PASSED
+app/tests/test_hu012_consorcio.py::test_montos_de_las_bases_en_distintos_formatos[75,5-75.5]   PASSED</pre></details>
+<details id="UT-054"><summary>UT-054 Sin requisitos no hay evaluacion y cuando la empresa sola cumple se indica 71 de 177 · 1 caso</summary><pre>app/tests/test_hu012_consorcio.py::test_sin_requisitos_no_hay_evaluacion_y_cuando_la_empresa_sola_cumple_se_indica   PASSED</pre></details>
+<details id="UT-055"><summary>UT-055 Suma ventas facturado y personal pero toma el mayor de los anios 72 de 177 · 1 caso</summary><pre>app/tests/test_hu012_consorcio.py::test_suma_ventas_facturado_y_personal_pero_toma_el_mayor_de_los_anios   PASSED</pre></details>
+<details id="UT-056"><summary>UT-056 Una integrante sin perfil no se suma y se avisa 73 de 177 · 1 caso</summary><pre>app/tests/test_hu012_consorcio.py::test_una_integrante_sin_perfil_no_se_suma_y_se_avisa   PASSED</pre></details>
+<details id="UT-057"><summary>UT-057 Valida los requisitos escritos por el usuario 74 de 177 · 1 caso</summary><pre>app/tests/test_hu012_consorcio.py::test_valida_los_requisitos_escritos_por_el_usuario   PASSED</pre></details>
+<details id="UT-041"><summary>UT-041 Procedimientos postulables 75 de 177 · 18 casos</summary><pre>app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contrataci\xf3n Directa-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[CONTRATACION DIRECTA-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Comparaci\xf3n de Precios-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Subasta Inversa Electr\xf3nica-True]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica Abreviada-True]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[None-True]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Convenio-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Reg\xedmen Especial-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contrataci\xf3n Internacional-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n para Contrato Marco-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Simplificada-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Simplificada-Homologaci\xf3n-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Selectiva-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Adjudicaci\xf3n Abreviada-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Contratos Estandarizados-False]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica Abreviada Homologaci\xf3n-True]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Concurso P\xfablico Abreviado-True]   PASSED
+app/tests/test_entrevista_ajustes.py::test_procedimientos_postulables[Licitaci\xf3n P\xfablica-True]   PASSED</pre></details>
+<details id="UT-051"><summary>UT-051 Alcance deduplica el rubro y filtra por categoria 76 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_alcance_deduplica_el_rubro_y_filtra_por_categoria   PASSED</pre></details>
+<details id="UT-043"><summary>UT-043 Nombre de rubro sin copiar la descripción del ítem 77 de 177 · 1 caso</summary><pre>app/tests/test_hu012.py::test_catalog_name_never_uses_the_item_description   PASSED</pre></details>
+<details id="UT-044"><summary>UT-044 Etapa con los documentos reales de la api 78 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_etapa_con_los_documentos_reales_de_la_api   PASSED</pre></details>
+<details id="UT-045"><summary>UT-045 Etapa segun los documentos publicados 79 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_etapa_segun_los_documentos_publicados   PASSED</pre></details>
+<details id="UT-046"><summary>UT-046 Fechas validas en varios formatos 80 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_fechas_validas_en_varios_formatos   PASSED</pre></details>
+<details id="UT-047"><summary>UT-047 Las bases reales remiten al seace y no se inventan fechas 81 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_las_bases_reales_remiten_al_seace_y_no_se_inventan_fechas   PASSED</pre></details>
+<details id="UT-048"><summary>UT-048 Lee las fechas del cronograma con su pagina 82 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_lee_las_fechas_del_cronograma_con_su_pagina   PASSED</pre></details>
+<details id="UT-049"><summary>UT-049 Pasos de la etapa 83 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_pasos_de_la_etapa   PASSED</pre></details>
+<details id="UT-050"><summary>UT-050 Sin seccion del cronograma o sin texto 84 de 177 · 1 caso</summary><pre>app/tests/test_hu018_etapa_cronograma.py::test_sin_seccion_del_cronograma_o_sin_texto   PASSED</pre></details>
+<details id="UT-040"><summary>UT-040 Fechas de calendario y hora local 85 de 177 · 9 casos</summary><pre>app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value0-26 nov 2026]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value1-27 nov 2026]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value2-31 dic 2025]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value3-26 nov 2026]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value4-27 nov 2026]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[value5-27 nov 2026]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[2026-11-27-27 nov 2026]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[None-\u2014]   PASSED
+app/tests/test_dates_lima.py::test_calendar_dates_and_instants[inv\xe1lido-\u2014]   PASSED</pre></details>
+<details id="UT-042"><summary>UT-042 Identificación del formato real de las bases 86 de 177 · 1 caso</summary><pre>app/tests/test_hu007.py::test_detects_the_real_format_from_the_first_bytes   PASSED</pre></details>
+<details id="UT-123"><summary>UT-123 Con los requisitos analizados la ficha no sale toda amarilla 87 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_con_los_requisitos_analizados_la_ficha_no_sale_toda_amarilla   PASSED</pre></details>
+<details id="UT-101"><summary>UT-101 El rnp sale de los registros de mi empresa 88 de 177 · 1 caso</summary><pre>app/tests/test_elegibilidad_sin_pedir_datos.py::test_el_rnp_sale_de_los_registros_de_mi_empresa   PASSED</pre></details>
+<details id="UT-102"><summary>UT-102 Mype sale de mi empresa 89 de 177 · 1 caso</summary><pre>app/tests/test_elegibilidad_sin_pedir_datos.py::test_mype_sale_de_mi_empresa   PASSED</pre></details>
+<details id="UT-095"><summary>UT-095 El registro del rnp y la categoria se contrastan con el perfil 90 de 177 · 1 caso</summary><pre>app/tests/test_categorias_servicios_obras.py::test_el_registro_del_rnp_y_la_categoria_se_contrastan_con_el_perfil   PASSED</pre></details>
+<details id="UT-096"><summary>UT-096 La consultoria de obras pide el registro de consultor 91 de 177 · 1 caso</summary><pre>app/tests/test_categorias_servicios_obras.py::test_la_consultoria_de_obras_pide_el_registro_de_consultor   PASSED</pre></details>
+<details id="UT-128"><summary>UT-128 Rnp y habilitaciones se comparan con mi empresa y mis documentos 92 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_rnp_y_habilitaciones_se_comparan_con_mi_empresa_y_mis_documentos   PASSED</pre></details>
+<details id="UT-112"><summary>UT-112 Las formas de escribirlas en las bases caen en su grupo 93 de 177 · 1 caso</summary><pre>app/tests/test_habilitaciones.py::test_las_formas_de_escribirlas_en_las_bases_caen_en_su_grupo   PASSED</pre></details>
+<details id="UT-113"><summary>UT-113 Para el contrato se avisa 94 de 177 · 1 caso</summary><pre>app/tests/test_habilitaciones.py::test_para_el_contrato_se_avisa   PASSED</pre></details>
+<details id="UT-114"><summary>UT-114 Se reconoce por lo que la empresa dijo aunque el archivo se llame cualquier cosa 95 de 177 · 1 caso</summary><pre>app/tests/test_habilitaciones.py::test_se_reconoce_por_lo_que_la_empresa_dijo_aunque_el_archivo_se_llame_cualquier_cosa   PASSED</pre></details>
+<details id="UT-115"><summary>UT-115 Si piden dos habilitaciones falta la que no tiene 96 de 177 · 1 caso</summary><pre>app/tests/test_habilitaciones.py::test_si_piden_dos_habilitaciones_falta_la_que_no_tiene   PASSED</pre></details>
+<details id="UT-097"><summary>UT-097 Sin valor publicado servicios y obras no se estiman con precios de bienes 97 de 177 · 1 caso</summary><pre>app/tests/test_categorias_servicios_obras.py::test_sin_valor_publicado_servicios_y_obras_no_se_estiman_con_precios_de_bienes   PASSED</pre></details>
+<details id="UT-098"><summary>UT-098 Con monto publicado la garantia se calcula sin preguntar 98 de 177 · 1 caso</summary><pre>app/tests/test_elegibilidad_sin_pedir_datos.py::test_con_monto_publicado_la_garantia_se_calcula_sin_preguntar   PASSED</pre></details>
+<details id="UT-099"><summary>UT-099 El monto no publicado no cambia el color 99 de 177 · 1 caso</summary><pre>app/tests/test_elegibilidad_sin_pedir_datos.py::test_el_monto_no_publicado_no_cambia_el_color   PASSED</pre></details>
+<details id="UT-100"><summary>UT-100 El regimen se deduce de las bases 100 de 177 · 1 caso</summary><pre>app/tests/test_elegibilidad_sin_pedir_datos.py::test_el_regimen_se_deduce_de_las_bases   PASSED</pre></details>
+<details id="UT-116"><summary>UT-116 Garantías de adelantos y prestaciones accesorias 101 de 177 · 1 caso</summary><pre>app/tests/test_hu010.py::test_accessory_and_advance_guarantees_are_separate_and_configurable   PASSED</pre></details>
+<details id="UT-117"><summary>UT-117 Estimación con cantidad, código, unidad y mediana 102 de 177 · 1 caso</summary><pre>app/tests/test_hu010.py::test_amount_estimate_uses_quantity_exact_code_unit_and_median   PASSED</pre></details>
+<details id="UT-118"><summary>UT-118 Límite de exención y retención para MYPE 103 de 177 · 1 caso</summary><pre>app/tests/test_hu010.py::test_guarantees_exemption_boundary_and_mype_retention   PASSED</pre></details>
+<details id="UT-119"><summary>UT-119 Garantía pendiente por régimen o año distinto 104 de 177 · 1 caso</summary><pre>app/tests/test_hu010.py::test_guarantees_wait_only_for_another_regime_or_another_year   PASSED</pre></details>
+<details id="UT-120"><summary>UT-120 Estimación con información faltante o incompatible 105 de 177 · 5 casos</summary><pre>app/tests/test_hu010.py::test_missing_or_incompatible_estimate_input_does_not_invent_amount[item0]   PASSED
+app/tests/test_hu010.py::test_missing_or_incompatible_estimate_input_does_not_invent_amount[item1]   PASSED
+app/tests/test_hu010.py::test_missing_or_incompatible_estimate_input_does_not_invent_amount[item2]   PASSED
+app/tests/test_hu010.py::test_missing_or_incompatible_estimate_input_does_not_invent_amount[item3]   PASSED
+app/tests/test_hu010.py::test_missing_or_incompatible_estimate_input_does_not_invent_amount[item4]   PASSED</pre></details>
+<details id="UT-124"><summary>UT-124 Experiencia en veces el valor estimado 106 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_experiencia_en_veces_el_valor_estimado   PASSED</pre></details>
+<details id="UT-127"><summary>UT-127 Requisito en dolares se compara con el tipo de cambio de referencia 107 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_requisito_en_dolares_se_compara_con_el_tipo_de_cambio_de_referencia   PASSED</pre></details>
+<details id="UT-132"><summary>UT-132 Sin monto sugiere preguntarlo en consultas mientras haya plazo 108 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_sin_monto_sugiere_preguntarlo_en_consultas_mientras_haya_plazo   PASSED</pre></details>
+<details id="UT-103"><summary>UT-103 Con un solo objeto vale el total 109 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_con_un_solo_objeto_vale_el_total   PASSED</pre></details>
+<details id="UT-104"><summary>UT-104 Con varios objetos el total no basta para dar verde 110 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_con_varios_objetos_el_total_no_basta_para_dar_verde   PASSED</pre></details>
+<details id="UT-105"><summary>UT-105 El monto de cada objeto decide 111 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_el_monto_de_cada_objeto_decide   PASSED</pre></details>
+<details id="UT-106"><summary>UT-106 En consorcio solo suma lo facturado en ese objeto 112 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_en_consorcio_solo_suma_lo_facturado_en_ese_objeto   PASSED</pre></details>
+<details id="UT-107"><summary>UT-107 Si declaro los otros objetos este es lo que queda del total 113 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_si_declaro_los_otros_objetos_este_es_lo_que_queda_del_total   PASSED</pre></details>
+<details id="UT-108"><summary>UT-108 Si las bases no admiten consorcio no cuenta 114 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_si_las_bases_no_admiten_consorcio_no_cuenta   PASSED</pre></details>
+<details id="UT-109"><summary>UT-109 Una mype se compara con el monto para mype 115 de 177 · 1 caso</summary><pre>app/tests/test_empresa_frente_a_convocatorias.py::test_una_mype_se_compara_con_el_monto_para_mype   PASSED</pre></details>
+<details id="UT-125"><summary>UT-125 La respuesta de la empresa manda sobre lo calculado 116 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_la_respuesta_de_la_empresa_manda_sobre_lo_calculado   PASSED</pre></details>
+<details id="UT-129"><summary>UT-129 Si no alcanza la experiencia dice cuanto falta y que un socio puede sumar 117 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_si_no_alcanza_la_experiencia_dice_cuanto_falta_y_que_un_socio_puede_sumar   PASSED</pre></details>
+<details id="UT-130"><summary>UT-130 Sin analisis se mantiene la lectura anterior 118 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_sin_analisis_se_mantiene_la_lectura_anterior   PASSED</pre></details>
+<details id="UT-131"><summary>UT-131 Sin consorcio la experiencia que no alcanza es rojo 119 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_sin_consorcio_la_experiencia_que_no_alcanza_es_rojo   PASSED</pre></details>
+<details id="UT-090"><summary>UT-090 Basta con una de las alternativas que dan las bases 120 de 177 · 1 caso</summary><pre>app/tests/test_capacitaciones.py::test_basta_con_una_de_las_alternativas_que_dan_las_bases   PASSED</pre></details>
+<details id="UT-091"><summary>UT-091 El analisis guarda tema y horas solo si estan escritos 121 de 177 · 1 caso</summary><pre>app/tests/test_capacitaciones.py::test_el_analisis_guarda_tema_y_horas_solo_si_estan_escritos   PASSED</pre></details>
+<details id="UT-092"><summary>UT-092 Las horas de certificados del mismo tema se suman 122 de 177 · 1 caso</summary><pre>app/tests/test_capacitaciones.py::test_las_horas_de_certificados_del_mismo_tema_se_suman   PASSED</pre></details>
+<details id="UT-093"><summary>UT-093 Otro tema queda por revisar con ambos textos 123 de 177 · 1 caso</summary><pre>app/tests/test_capacitaciones.py::test_otro_tema_queda_por_revisar_con_ambos_textos   PASSED</pre></details>
+<details id="UT-094"><summary>UT-094 Si no alcanzan las horas dice cuantas tiene 124 de 177 · 1 caso</summary><pre>app/tests/test_capacitaciones.py::test_si_no_alcanzan_las_horas_dice_cuantas_tiene   PASSED</pre></details>
+<details id="UT-121"><summary>UT-121 Referencia a reglamento tecnico no inventa documentos de personal 125 de 177 · 3 casos</summary><pre>app/tests/test_hu010_personal.py::test_referencia_a_reglamento_tecnico_no_inventa_documentos_de_personal[Reglamento T\xe9cnico]   PASSED
+app/tests/test_hu010_personal.py::test_referencia_a_reglamento_tecnico_no_inventa_documentos_de_personal[Reglamentos T\xe9cnicos]   PASSED
+app/tests/test_hu010_personal.py::test_referencia_a_reglamento_tecnico_no_inventa_documentos_de_personal[Reglamento\nT\xe9cnico]   PASSED</pre></details>
+<details id="UT-122"><summary>UT-122 Reglamento tecnico no oculta un requisito real de personal 126 de 177 · 1 caso</summary><pre>app/tests/test_hu010_personal.py::test_reglamento_tecnico_no_oculta_un_requisito_real_de_personal   PASSED</pre></details>
+<details id="UT-126"><summary>UT-126 Personal que falta y personal que se pide para el contrato 127 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_personal_que_falta_y_personal_que_se_pide_para_el_contrato   PASSED</pre></details>
+<details id="UT-087"><summary>UT-087 Preguntas de preparación sin consultar la base 128 de 177 · 4 casos</summary><pre>app/tests/test_assistant_presentation.py::test_preparation_question_answers_without_needing_database[\xbfQu\xe9 informaci\xf3n debo tener lista para evaluar una convocatoria?]   PASSED
+app/tests/test_assistant_presentation.py::test_preparation_question_answers_without_needing_database[Que informacion necesito para postular?]   PASSED
+app/tests/test_assistant_presentation.py::test_preparation_question_answers_without_needing_database[\xbfQu\xe9 documentos necesito preparar?]   PASSED
+app/tests/test_assistant_presentation.py::test_preparation_question_answers_without_needing_database[\xbfQu\xe9 datos debo tener antes de revisar las bases?]   PASSED</pre></details>
+<details id="UT-088"><summary>UT-088 El formato de respuesta conserva contenido seguro 129 de 177 · 6 casos</summary><pre>app/tests/test_assistant_presentation.py::test_response_content_cannot_introduce_active_html[&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;]   PASSED
+app/tests/test_assistant_presentation.py::test_response_content_cannot_introduce_active_html[&lt;img src=x onerror=&quot;alert(1)&quot;&gt;]   PASSED
+app/tests/test_assistant_presentation.py::test_response_content_cannot_introduce_active_html[**&lt;svg onload=&quot;alert(1)&quot;&gt;**]   PASSED
+app/tests/test_assistant_presentation.py::test_response_content_cannot_introduce_active_html[`&lt;iframe src=&quot;javascript:alert(1)&quot;&gt;&lt;/iframe&gt;`]   PASSED
+app/tests/test_assistant_presentation.py::test_response_content_cannot_introduce_active_html[[abrir](javascript:alert(1))]   PASSED
+app/tests/test_assistant_presentation.py::test_response_content_cannot_introduce_active_html[&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;]   PASSED</pre></details>
+<details id="UT-089"><summary>UT-089 Formato de encabezados, énfasis, listas y párrafos 130 de 177 · 1 caso</summary><pre>app/tests/test_assistant_presentation.py::test_response_formats_headings_emphasis_lists_and_paragraphs   PASSED</pre></details>
+<details id="UT-110"><summary>UT-110 Conservar el monto junto al código del proceso 131 de 177 · 1 caso</summary><pre>app/tests/test_experience_query_codes.py::test_own_amount_is_preserved_alongside_process_reference   PASSED</pre></details>
+<details id="UT-111"><summary>UT-111 Distinguir la referencia del proceso de la experiencia declarada 132 de 177 · 3 casos</summary><pre>app/tests/test_experience_query_codes.py::test_process_reference_is_not_declared_experience[\xbfQu\xe9 experiencia exige la convocatoria 9100103?]   PASSED
+app/tests/test_experience_query_codes.py::test_process_reference_is_not_declared_experience[Qu\xe9 facturaci\xf3n exige el proceso 9100101]   PASSED
+app/tests/test_experience_query_codes.py::test_process_reference_is_not_declared_experience[Experiencia del c\xf3digo 9100102]   PASSED</pre></details>
+<details id="UT-133"><summary>UT-133 Datos del asistente conservan el perfil de entrada 133 de 177 · 6 casos</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-rnp]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[rnp-vigente]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[sin-ventas]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[con-ventas]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[rubro]   PASSED
+docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_datos_del_asistente_conservan_el_perfil_de_entrada[monto-declarado]   PASSED</pre></details>
+<details id="UT-160"><summary>UT-160 Prioridad del origen de la ingesta 134 de 177 · 1 caso</summary><pre>app/tests/test_motor_ingesta.py::test_origin_comes_from_the_scheduled_task_then_github_then_local   PASSED</pre></details>
+<details id="UT-137"><summary>UT-137 Lectura de ZIP, GZIP y JSONL 135 de 177 · 1 caso</summary><pre>app/tests/test_en007.py::test_reads_zip_gzip_and_jsonl   PASSED</pre></details>
+<details id="UT-134"><summary>UT-134 Categoria de la fuente 136 de 177 · 7 casos</summary><pre>app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[goods-bienes]   PASSED
+app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[services-servicios]   PASSED
+app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[works-obras]   PASSED
+app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[consultingServices-servicios]   PASSED
+app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[Obras-obras]   PASSED
+app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[None-None]   PASSED
+app/tests/test_categorias_servicios_obras.py::test_categoria_de_la_fuente[otra cosa-None]   PASSED</pre></details>
+<details id="UT-135"><summary>UT-135 Unión de versiones del mismo proceso 137 de 177 · 1 caso</summary><pre>app/tests/test_en007.py::test_merges_releases_of_the_same_process_keeping_the_latest   PASSED</pre></details>
+<details id="UT-136"><summary>UT-136 Vigencia, rubros y prioridad de las bases 138 de 177 · 1 caso</summary><pre>app/tests/test_en007.py::test_open_rule_rubro_and_bases_priority   PASSED</pre></details>
+<details id="UT-138"><summary>UT-138 Normalización de códigos de rubro 139 de 177 · 1 caso</summary><pre>app/tests/test_en011.py::test_rubro_codes_are_normalized_and_invalid_ones_rejected   PASSED</pre></details>
+<details id="UT-177"><summary>UT-177 Prioridad de lectura respeta la actividad y la categoria 140 de 177 · 1 caso</summary><pre>docs/evidencias/Diaz_Arturo/unitarias/pruebas/test_servicios_unitarios.py::test_prioridad_de_lectura_respeta_la_actividad_y_la_categoria   PASSED</pre></details>
+<details id="UT-145"><summary>UT-145 Lectura de un PDF dentro de un ZIP 141 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_opens_pdfs_inside_a_zip   PASSED</pre></details>
+<details id="UT-147"><summary>UT-147 Se prefiere pdftotext y una pagina vacia queda con pypdf 142 de 177 · 1 caso</summary><pre>app/tests/test_extraccion_texto_pdf.py::test_se_prefiere_pdftotext_y_una_pagina_vacia_queda_con_pypdf   PASSED</pre></details>
+<details id="UT-148"><summary>UT-148 Si pdftotext da otro numero de paginas se usa pypdf 143 de 177 · 1 caso</summary><pre>app/tests/test_extraccion_texto_pdf.py::test_si_pdftotext_da_otro_numero_de_paginas_se_usa_pypdf   PASSED</pre></details>
+<details id="UT-149"><summary>UT-149 Si pdftotext falla se usa pypdf 144 de 177 · 1 caso</summary><pre>app/tests/test_extraccion_texto_pdf.py::test_si_pdftotext_falla_se_usa_pypdf   PASSED</pre></details>
+<details id="UT-150"><summary>UT-150 Sin poppler se usa pypdf 145 de 177 · 1 caso</summary><pre>app/tests/test_extraccion_texto_pdf.py::test_sin_poppler_se_usa_pypdf   PASSED</pre></details>
+<details id="UT-157"><summary>UT-157 Tildes de un word antiguo 146 de 177 · 1 caso</summary><pre>app/tests/test_lectura_por_demanda.py::test_tildes_de_un_word_antiguo   PASSED</pre></details>
+<details id="UT-158"><summary>UT-158 Tildes mezcladas se corrigen solo en las palabras danadas 147 de 177 · 1 caso</summary><pre>app/tests/test_lectura_por_demanda.py::test_tildes_mezcladas_se_corrigen_solo_en_las_palabras_danadas   PASSED</pre></details>
+<details id="UT-161"><summary>UT-161 Cuando se usa gemini 148 de 177 · 4 casos</summary><pre>app/tests/test_ocr_gemini.py::test_cuando_se_usa_gemini[auto-clave-True]   PASSED
+app/tests/test_ocr_gemini.py::test_cuando_se_usa_gemini[auto-None-False]   PASSED
+app/tests/test_ocr_gemini.py::test_cuando_se_usa_gemini[gemini-None-True]   PASSED
+app/tests/test_ocr_gemini.py::test_cuando_se_usa_gemini[tesseract-clave-False]   PASSED</pre></details>
+<details id="UT-162"><summary>UT-162 Envia las paginas escaneadas en grupos y suma los tokens 149 de 177 · 1 caso</summary><pre>app/tests/test_ocr_gemini.py::test_envia_las_paginas_escaneadas_en_grupos_y_suma_los_tokens   PASSED</pre></details>
+<details id="UT-163"><summary>UT-163 Que errores son de cuota agotada 150 de 177 · 1 caso</summary><pre>app/tests/test_ocr_gemini.py::test_que_errores_son_de_cuota_agotada   PASSED</pre></details>
+<details id="UT-164"><summary>UT-164 Separa la respuesta por pagina 151 de 177 · 1 caso</summary><pre>app/tests/test_ocr_gemini.py::test_separa_la_respuesta_por_pagina   PASSED</pre></details>
+<details id="UT-141"><summary>UT-141 Reconocimiento de títulos de sección y descarte de menciones 152 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_finds_the_heading_section_and_skips_mentions_and_index_lines   PASSED</pre></details>
+<details id="UT-142"><summary>UT-142 Habilitaciones en subastas inversas 153 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_habilitaciones_heading_of_reverse_auctions   PASSED</pre></details>
+<details id="UT-143"><summary>UT-143 Reconocimiento del prefijo Propuesta de 154 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_heading_with_propuesta_de_prefix_is_recognized   PASSED</pre></details>
+<details id="UT-144"><summary>UT-144 Reconocimiento de numeración con coma en OCR 155 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_ocr_numbering_with_comma_is_recognized   PASSED</pre></details>
+<details id="UT-146"><summary>UT-146 Conservar la página de cada parte del PDF 156 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_pdf_section_keeps_the_page_of_each_part   PASSED</pre></details>
+<details id="UT-154"><summary>UT-154 Anexo dentro de la seccion no la corta 157 de 177 · 1 caso</summary><pre>app/tests/test_lectura_por_demanda.py::test_anexo_dentro_de_la_seccion_no_la_corta   PASSED</pre></details>
+<details id="UT-155"><summary>UT-155 Las menciones en un parrafo siguen sin ser titulo 158 de 177 · 3 casos</summary><pre>app/tests/test_lectura_por_demanda.py::test_las_menciones_en_un_parrafo_siguen_sin_ser_titulo[b. Revisi\xf3n de los requisitos de calificaci\xf3n: los evaluadores verifican]   PASSED
+app/tests/test_lectura_por_demanda.py::test_las_menciones_en_un_parrafo_siguen_sin_ser_titulo[de los requisitos de calificaci\xf3n que se detallan en el cap\xedtulo]   PASSED
+app/tests/test_lectura_por_demanda.py::test_las_menciones_en_un_parrafo_siguen_sin_ser_titulo[Documentos para acreditar los requisitos de calificaci\xf3n]   PASSED</pre></details>
+<details id="UT-156"><summary>UT-156 Seccion breve que termina en el capitulo siguiente se usa 159 de 177 · 1 caso</summary><pre>app/tests/test_lectura_por_demanda.py::test_seccion_breve_que_termina_en_el_capitulo_siguiente_se_usa   PASSED</pre></details>
+<details id="UT-159"><summary>UT-159 Titulos reales se reconocen 160 de 177 · 5 casos</summary><pre>app/tests/test_lectura_por_demanda.py::test_titulos_reales_se_reconocen[3.4.1 REQUISITO DE CALIFICACI\xd3N ADICIONAL]   PASSED
+app/tests/test_lectura_por_demanda.py::test_titulos_reales_se_reconocen[EREQUISITOS DE CALIFICACI\xd3N]   PASSED
+app/tests/test_lectura_por_demanda.py::test_titulos_reales_se_reconocen[ye Las REQUISITOS DE CALIFICACI\xd3N OBLIGATORIOS]   PASSED
+app/tests/test_lectura_por_demanda.py::test_titulos_reales_se_reconocen[A 3.5.2 REQUISITOS DE CALIFICACI\xd3N ADICIONAL]   PASSED
+app/tests/test_lectura_por_demanda.py::test_titulos_reales_se_reconocen[3.6 REQUISITOS DE CALIFICACI\xd3N]   PASSED</pre></details>
+<details id="UT-165"><summary>UT-165 Última página con requisitos reales 161 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_a_last_page_with_real_requirements_is_kept   PASSED</pre></details>
+<details id="UT-166"><summary>UT-166 Marcar títulos y retirar encabezados repetidos 162 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_headings_are_marked_and_page_footers_and_repeated_headers_removed   PASSED</pre></details>
+<details id="UT-167"><summary>UT-167 Unir fragmentos sin repetir texto 163 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_merging_the_stored_chunks_gives_back_the_section_without_repeating_text   PASSED</pre></details>
+<details id="UT-168"><summary>UT-168 Separar el texto de distintas páginas 164 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_no_chunk_adds_text_from_two_pages   PASSED</pre></details>
+<details id="UT-169"><summary>UT-169 Detección de texto repetido entre fragmentos 165 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_overlap_finds_the_repeated_text_between_two_chunks   PASSED</pre></details>
+<details id="UT-170"><summary>UT-170 Retirar encabezados aunque el OCR los lea distinto 166 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_page_headers_read_differently_by_ocr_are_still_removed   PASSED</pre></details>
+<details id="UT-171"><summary>UT-171 Títulos de Word y números sueltos de página 167 de 177 · 1 caso</summary><pre>app/tests/test_requisitos.py::test_word_titles_without_letters_and_loose_page_numbers   PASSED</pre></details>
+<details id="UT-139"><summary>UT-139 Solapamiento y página de los fragmentos 168 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_chunks_overlap_and_carry_their_page   PASSED</pre></details>
+<details id="UT-140"><summary>UT-140 Motivos de descarte de líneas 169 de 177 · 1 caso</summary><pre>app/tests/test_en012.py::test_explain_says_why_each_line_was_discarded   PASSED</pre></details>
+<details id="UT-172"><summary>UT-172 Descarta tipos desconocidos y respuestas raras 170 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_descarta_tipos_desconocidos_y_respuestas_raras   PASSED</pre></details>
+<details id="UT-173"><summary>UT-173 El texto que se envia lleva las paginas y las otras partes 171 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_el_texto_que_se_envia_lleva_las_paginas_y_las_otras_partes   PASSED</pre></details>
+<details id="UT-174"><summary>UT-174 Lee los montos con separadores de miles 172 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_lee_los_montos_con_separadores_de_miles   PASSED</pre></details>
+<details id="UT-175"><summary>UT-175 Se guardan solo los numeros que estan escritos en las bases 173 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_se_guardan_solo_los_numeros_que_estan_escritos_en_las_bases   PASSED</pre></details>
+<details id="UT-176"><summary>UT-176 Toma de las bases la cuantia el consorcio y el personal clave 174 de 177 · 1 caso</summary><pre>app/tests/test_requisitos_analizados.py::test_toma_de_las_bases_la_cuantia_el_consorcio_y_el_personal_clave   PASSED</pre></details>
+<details id="UT-152"><summary>UT-152 El tope inicial se puede fijar en el env 175 de 177 · 1 caso</summary><pre>app/tests/test_lectura_paralela.py::test_el_tope_inicial_se_puede_fijar_en_el_env   PASSED</pre></details>
+<details id="UT-153"><summary>UT-153 El tope por minuto se respeta entre todos los hilos 176 de 177 · 1 caso</summary><pre>app/tests/test_lectura_paralela.py::test_el_tope_por_minuto_se_respeta_entre_todos_los_hilos   PASSED</pre></details>
+<details id="UT-151"><summary>UT-151 Con un 429 el tope baja a lo que gemini acepto y luego sube 177 de 177 · 1 caso</summary><pre>app/tests/test_lectura_paralela.py::test_con_un_429_el_tope_baja_a_lo_que_gemini_acepto_y_luego_sube   PASSED</pre></details></div>
+<script>const filtro=document.getElementById('filtro');filtro.addEventListener('input',()=>{const q=filtro.value.trim().toLowerCase();for(const ficha of document.querySelectorAll('#fichas details'))ficha.hidden=!ficha.textContent.toLowerCase().includes(q)})</script></html>
