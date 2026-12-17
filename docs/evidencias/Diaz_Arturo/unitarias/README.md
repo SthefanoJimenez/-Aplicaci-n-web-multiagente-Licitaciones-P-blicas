@@ -6,7 +6,7 @@
 
 - [Plan de pruebas unitarias](plan-de-pruebas.md).
 - [Galería de evidencias por módulo](galeria-de-evidencias.md). Incluye 248 capturas de la web, del recorrido de prueba y de PowerShell, con acceso al resultado de las 177 fichas.
-- [Capturas de ejecución y de la web por módulo](plan-de-pruebas.md#capturas-de-ejecución-y-de-la-web-por-módulo).
+- [Evidencias visuales por módulo](plan-de-pruebas.md#evidencias-visuales-por-módulo).
 - [Guía HTML con resultados de las 177 fichas](guia.html).
 - [Salida de la revisión `5f8c57f`](salida-2026-12-16.txt).
 - [Reporte JUnit de la revisión `5f8c57f`](resultado-2026-12-16.xml).
@@ -40,12 +40,13 @@ $pythonPruebas = ".\.venv\Scripts\python.exe"
 $env:PYTHON_DOTENV_DISABLED = '1'
 ```
 
-3. Pegue las dos líneas siguientes en PowerShell para ejecutar los cinco módulos. El prefijo `@` indica que pytest debe leer la lista de casos desde el archivo. Para ejecutar un solo módulo, use el archivo de selección indicado en su README. El ejecutor prepara bases SQLite temporales y deja en blanco las credenciales de servicios externos.
+3. Ejecute los cinco módulos con el [script único de la entrega](../../../../scripts/probar_unitarias.py). Incluye las 177 fichas del plan y las dos pruebas complementarias de lectura paralela. El ejecutor prepara bases SQLite temporales y deja en blanco las credenciales de servicios externos.
 
 ```powershell
-$seleccion = '@docs/evidencias/Diaz_Arturo/unitarias/seleccion.txt'
-& $pythonPruebas scripts/probar_cambios_local.py $seleccion -vv --color=no --junitxml=resultado-unitarias.xml
+& $pythonPruebas scripts/probar_unitarias.py --junitxml=resultado-unitarias.xml
 ```
+
+Después de instalar las dependencias, puede usar `python scripts/probar_unitarias.py` desde un entorno activo. Para ejecutar un solo módulo, use el archivo de selección indicado en su README con `scripts/probar_cambios_local.py`.
 
 4. Para reproducir solo una prueba, copie su selector. El siguiente ejemplo evalúa si el filtro La Libertad conserva los conteos del panorama.
 
