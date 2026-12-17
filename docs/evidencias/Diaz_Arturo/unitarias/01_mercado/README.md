@@ -162,6 +162,10 @@ UT-001 - Contexto - Sugerencias locales según el perfil - Auto.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La selección muestra los candidatos del catálogo con su código CUBSO, nombre y unidad.
+
+![UT-002 · Pantalla del recorrido asociado](capturas/ut-008-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-002 - Resultado - Candidatos válidos del catálogo.
@@ -219,6 +223,10 @@ UT-004 - Resultado - Conservar la descripción si falla la reformulación.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario permite describir el bien y consultar los candidatos del catálogo.
+
+![UT-005 · Pantalla del recorrido asociado](capturas/ut-008-web-01.webp)
+
 **Ejecución en PowerShell.**
 
 UT-005 - Resultado - Búsqueda con expresiones coloquiales.
@@ -237,6 +245,10 @@ UT-005 - Resultado - Búsqueda con expresiones coloquiales.
 3. **Comprobación.** Las tres variantes provocan InvalidDescription.
 
 **Resultado.** 3 casos aprobados.
+
+**Contexto visual en la web.** El formulario permite describir el bien y consultar los candidatos del catálogo.
+
+![UT-006 · Pantalla del recorrido asociado](capturas/ut-008-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -273,6 +285,10 @@ UT-006 - Resultado - Rechazo de descripciones vacías - 3.
 3. **Comprobación.** Se produce InvalidDescription por exceder el límite.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario permite describir el bien y consultar los candidatos del catálogo.
+
+![UT-007 · Pantalla del recorrido asociado](capturas/ut-008-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -326,6 +342,10 @@ UT-008 - Resultado - Hasta tres candidatos válidos y ordenados.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La selección muestra los candidatos del catálogo con su código CUBSO, nombre y unidad.
+
+![UT-009 · Pantalla del recorrido asociado](capturas/ut-008-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-009 - Resultado - Descarte de códigos inexistentes o duplicados.
@@ -344,6 +364,10 @@ UT-009 - Resultado - Descarte de códigos inexistentes o duplicados.
 3. **Comprobación.** El orquestador devuelve el estado NO_EVIDENCE.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario permite describir el bien y consultar los candidatos del catálogo.
+
+![UT-010 · Pantalla del recorrido asociado](capturas/ut-008-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -388,6 +412,10 @@ UT-011 - Resultado - Cálculo de percentiles del rango de precios.
 3. **Comprobación.** Se respetan separadores y decimales. Las unidades se muestran como galón, m³ y kilogramo.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha identifica la unidad de compra y muestra las estadísticas del bien seleccionado.
+
+![UT-012 · Pantalla del recorrido asociado](capturas/ut-013-web-02.webp)
 
 **Ejecución en PowerShell.**
 
@@ -475,6 +503,10 @@ UT-015 - Resultado - Bien sin adjudicaciones.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha identifica la unidad de compra y muestra las estadísticas del bien seleccionado.
+
+![UT-016 · Pantalla del recorrido asociado](capturas/ut-013-web-02.webp)
+
 **Ejecución en PowerShell.**
 
 UT-016 - Resultado - Unidad, cantidad y periodo del historial.
@@ -493,6 +525,10 @@ UT-016 - Resultado - Unidad, cantidad y periodo del historial.
 3. **Comprobación.** Los dos resultados son idénticos.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha muestra el rango de precios y el resumen del número de postores.
+
+![UT-017 · Pantalla del recorrido asociado](capturas/ut-011-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -513,6 +549,10 @@ UT-017 - Resultado - Resultado estable con la misma entrada.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El mapa y el listado permiten consultar los lugares de entrega, incluida La Libertad.
+
+![UT-018 · Pantalla del recorrido asociado](capturas/ut-035-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-018 - Resultado - Adjudicaciones de entidades de La Libertad.
@@ -531,6 +571,10 @@ UT-018 - Resultado - Adjudicaciones de entidades de La Libertad.
 3. **Comprobación.** Hay adjudicaciones y cero registros con postores. La mediana y el porcentaje de postor único quedan ausentes.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha muestra el rango de precios y el resumen del número de postores.
+
+![UT-019 · Pantalla del recorrido asociado](capturas/ut-011-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -551,6 +595,10 @@ UT-019 - Resultado - Bien sin datos de postores.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha muestra el rango de precios y el resumen del número de postores.
+
+![UT-020 · Pantalla del recorrido asociado](capturas/ut-011-web-01.webp)
+
 **Ejecución en PowerShell.**
 
 UT-020 - Resultado - Indicadores con una muestra calculada a mano.
@@ -569,6 +617,10 @@ UT-020 - Resultado - Indicadores con una muestra calculada a mano.
 3. **Comprobación.** Coinciden el conteo de registros con postores y su mediana.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha muestra el rango de precios y el resumen del número de postores.
+
+![UT-021 · Pantalla del recorrido asociado](capturas/ut-011-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -589,6 +641,10 @@ UT-021 - Resultado - Mediana de postores con datos disponibles.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha muestra el rango de precios y el resumen del número de postores.
+
+![UT-022 · Pantalla del recorrido asociado](capturas/ut-011-web-01.webp)
+
 **Ejecución en PowerShell.**
 
 UT-022 - Resultado - Competencia de un bien inexistente.
@@ -608,6 +664,10 @@ UT-022 - Resultado - Competencia de un bien inexistente.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha identifica la unidad de compra y muestra las estadísticas del bien seleccionado.
+
+![UT-023 · Pantalla del recorrido asociado](capturas/ut-013-web-02.webp)
+
 **Ejecución en PowerShell.**
 
 UT-023 - Resultado - Formato de números y porcentajes.
@@ -626,6 +686,10 @@ UT-023 - Resultado - Formato de números y porcentajes.
 3. **Comprobación.** El número y el porcentaje de postor único se ajustan al cálculo independiente.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha muestra el rango de precios y el resumen del número de postores.
+
+![UT-024 · Pantalla del recorrido asociado](capturas/ut-011-web-01.webp)
 
 **Ejecución en PowerShell.**
 
@@ -737,6 +801,10 @@ UT-026 - Resultado - Costos aceptados con formatos habituales-6.
 
 **Resultado.** 7 casos aprobados.
 
+**Contexto visual en la web.** Este es el campo donde el usuario declara el costo por unidad antes de pedir el veredicto.
+
+![UT-027 · Pantalla del recorrido asociado](capturas/ut-026-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-027 - Resultado - Rechazo de costos inválidos.
@@ -838,6 +906,10 @@ UT-028 - Resultado - Veredicto según la tabla SP-002.
 3. **Comprobación.** La confianza corresponde a la muestra. El marcador es central en la mediana, inferior por costo bajo y superior por costo alto.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La pantalla del veredicto muestra el resultado, su confianza y la explicación.
+
+![UT-029 · Pantalla del recorrido asociado](capturas/ut-025-web-01.webp)
 
 **Ejecución en PowerShell.**
 
