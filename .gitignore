@@ -33,4 +33,4 @@ app/instance/
 # Evita registrar otra copia del mismo repositorio como submódulo accidental.
 /-Aplicaci-n-web-multiagente-Licitaciones-P-blicas/
 
-metricas_y_pruebas/scripts/carga/cuentas.csv
+metricas_y_pruebas/scripts/pruebas/06_carga_railway/cuentas.csv

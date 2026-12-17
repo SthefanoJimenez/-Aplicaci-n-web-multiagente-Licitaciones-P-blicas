@@ -205,7 +205,7 @@ pytest
 - las métricas del proyecto, OE1 a OE5, comparadas con el estado del arte;
 - las pruebas del sistema: requisitos no funcionales, carga con Locust, seguridad con pip-audit y Bandit, y la prueba end-to-end con Selenium.
 
-Cada script guarda sus resultados en `metricas_y_pruebas/resultados/<script>/`. Las instrucciones están en `metricas_y_pruebas/README.md`.
+Cada script guarda sus resultados en `metricas_y_pruebas/resultados/<metricas o pruebas>/<carpeta>/`. Las instrucciones están en `metricas_y_pruebas/README.md`.
 
 **Prueba con Gemini real.** Desde `app/`, con la clave en `.env`:
 ```bash

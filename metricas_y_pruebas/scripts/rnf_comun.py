@@ -6,7 +6,7 @@ pruebas de Flask, sin navegador, sin internet y sin tocar producción:
   - convocatorias en otro SQLite temporal con datos de ejemplo;
   - Gemini, el SEACE y la API del OECE reemplazados cuando la verificación lo necesita.
 
-Cada verificación se registra con lo esperado, lo obtenido y si cumple. Salidas en resultados/<script>/:
+Cada verificación se registra con lo esperado, lo obtenido y si cumple. Salidas en resultados/<grupo>/<prueba>/:
 verificaciones.csv (una fila por verificación), resumen.csv y metadatos.json.
 """
 import io  # noqa: F401  (lo usan los scripts como rc.io)

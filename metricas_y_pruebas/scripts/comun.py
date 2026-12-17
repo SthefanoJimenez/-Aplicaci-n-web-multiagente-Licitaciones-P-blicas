@@ -1,11 +1,12 @@
 """Funciones comunes de los scripts de metricas_y_pruebas/scripts/.
 
-Regla de la carpeta: lo que produce scripts/<nombre>.py se guarda en resultados/<nombre>/.
-Cada script guarda además resultados/<nombre>/metadatos.json con la fecha, el commit, el equipo, las
+Regla de la carpeta: lo que produce scripts/<grupo>/<prueba>/<script>.py se guarda en
+resultados/<grupo>/<prueba>/, con <grupo> = metricas o pruebas.
+Cada script guarda además resultados/<grupo>/<prueba>/metadatos.json con la fecha, el commit, el equipo, las
 versiones de las librerías que pueden cambiar un resultado y el SHA-256 de los datos de entrada, para que
 cada cifra del informe técnico se pueda rastrear hasta la corrida que la produjo.
 
-Uso, desde la raíz del repositorio:  python metricas_y_pruebas/scripts/<nombre>.py
+Uso, desde la raíz del repositorio:  python metricas_y_pruebas/scripts/<grupo>/<prueba>/<script>.py
 """
 import datetime
 import hashlib
@@ -23,6 +24,8 @@ REPO = METRICAS.parent
 APP = REPO / "app"
 ANALISIS = REPO / "analisis"
 PROCESADOS = ANALISIS / "datos" / "procesados"
+# Ruta del script en ejecución, tomada al importar: varios scripts cambian luego de carpeta (os.chdir)
+SCRIPT = Path(sys.argv[0]).resolve()
 
 # analisis/reglas.py: tabla de reglas del SP-002 (umbrales de evidencia y niveles de confianza)
 if str(ANALISIS) not in sys.path:
@@ -34,8 +37,16 @@ def nombre_script():
 
 
 def carpeta(nombre=None):
-    """resultados/<nombre del script>/, creada si no existe."""
-    ruta = RESULTADOS / (nombre or nombre_script())
+    """resultados/<grupo>/<prueba>/: la misma ruta que tiene el script dentro de scripts/. Se crea si no existe."""
+    if nombre:
+        ruta = RESULTADOS / nombre
+    else:
+        script = SCRIPT
+        try:
+            relativa_script = script.parent.relative_to(SCRIPTS)
+        except ValueError:
+            relativa_script = Path(script.stem)
+        ruta = RESULTADOS / (relativa_script if str(relativa_script) != "." else script.stem)
     ruta.mkdir(parents=True, exist_ok=True)
     return ruta
 
@@ -98,9 +109,9 @@ def versiones():
 
 
 def guardar_metadatos(entradas, extra=None):
-    """resultados/<script>/metadatos.json. entradas: rutas de los archivos de datos usados."""
+    """resultados/<grupo>/<prueba>/metadatos.json. entradas: rutas de los archivos de datos usados."""
     datos = {
-        "script": f"metricas_y_pruebas/scripts/{nombre_script()}.py",
+        "script": relativa(SCRIPT),
         "fecha": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
         "commit": commit(),
         "equipo": {"sistema": f"{platform.system()} {platform.release()}", "procesador": platform.processor() or platform.machine(),
