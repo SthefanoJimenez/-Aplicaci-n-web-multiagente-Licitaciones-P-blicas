@@ -65,6 +65,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 9 casos aprobados.
 
+**Contexto visual en la web.** El listado nacional muestra fechas de publicación en las convocatorias visibles.
+
+![UT-040 · Pantalla del recorrido asociado](capturas/ut-041-web-02.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-040 · Extracto del resultado de pytest](capturas/ut-040-resultado-pytest.webp)
@@ -194,6 +198,10 @@ Convocatorias - Ficha web del proceso 1270767 de SEDAPAL.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha presenta la etapa, el cronograma y la referencia a la fuente de las fechas.
+
+![UT-045 · Pantalla del recorrido asociado](capturas/ut-048-web-02.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-045 · Extracto del resultado de pytest](capturas/ut-045-resultado-pytest.webp)
@@ -211,6 +219,10 @@ Convocatorias - Ficha web del proceso 1270767 de SEDAPAL.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha presenta la etapa, el cronograma y la referencia a la fuente de las fechas.
+
+![UT-046 · Pantalla del recorrido asociado](capturas/ut-048-web-02.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-046 · Extracto del resultado de pytest](capturas/ut-046-resultado-pytest.webp)
@@ -227,6 +239,10 @@ Convocatorias - Ficha web del proceso 1270767 de SEDAPAL.
 3. **Comprobación.** Se marca remite_seace y el PDF informa la página 2 sin inventar fechas. El DOCX se identifica con su nombre.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha presenta la etapa, el cronograma y la referencia a la fuente de las fechas.
+
+![UT-047 · Pantalla del recorrido asociado](capturas/ut-048-web-02.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -272,6 +288,10 @@ Etapa y cronograma.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha presenta la etapa, el cronograma y la referencia a la fuente de las fechas.
+
+![UT-049 · Pantalla del recorrido asociado](capturas/ut-048-web-02.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-049 · Extracto del resultado de pytest](capturas/ut-049-resultado-pytest.webp)
@@ -288,6 +308,10 @@ Etapa y cronograma.
 3. **Comprobación.** Se distingue el PDF ilegible de los archivos sin cronograma. Ninguna mención aislada produce eventos.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La ficha presenta la etapa, el cronograma y la referencia a la fuente de las fechas.
+
+![UT-050 · Pantalla del recorrido asociado](capturas/ut-048-web-02.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
