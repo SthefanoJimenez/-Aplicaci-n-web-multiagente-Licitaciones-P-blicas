@@ -97,6 +97,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 7 casos aprobados.
 
+**Contexto visual en la web.** El listado de convocatorias muestra la fecha de actualización y la fuente OECE.
+
+![UT-134 · Pantalla del recorrido asociado](capturas/ut-160-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-134 · Extracto del resultado de pytest](capturas/ut-134-resultado-pytest.webp)
@@ -113,6 +117,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 3. **Comprobación.** Queda una sola convocatoria con el título de la publicación más reciente.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El listado de convocatorias muestra la fecha de actualización y la fuente OECE.
+
+![UT-135 · Pantalla del recorrido asociado](capturas/ut-160-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -131,6 +139,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El listado de convocatorias muestra la fecha de actualización y la fuente OECE.
+
+![UT-136 · Pantalla del recorrido asociado](capturas/ut-160-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-136 · Extracto del resultado de pytest](capturas/ut-136-resultado-pytest.webp)
@@ -147,6 +159,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 3. **Comprobación.** Los válidos entregan una, una y dos publicaciones, respectivamente. El dañado provoca SourceError.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El listado de convocatorias muestra la fecha de actualización y la fuente OECE.
+
+![UT-137 · Pantalla del recorrido asociado](capturas/ut-160-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -165,6 +181,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El listado de convocatorias muestra la fecha de actualización y la fuente OECE.
+
+![UT-138 · Pantalla del recorrido asociado](capturas/ut-160-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-138 · Extracto del resultado de pytest](capturas/ut-138-resultado-pytest.webp)
@@ -181,6 +201,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 3. **Comprobación.** Se respetan el tamaño máximo y las páginas de origen. Se conservan nombres y montos al unir las piezas.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-139 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -199,6 +223,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-140 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-140 · Extracto del resultado de pytest](capturas/ut-140-resultado-pytest.webp)
@@ -215,6 +243,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 3. **Comprobación.** Se extrae la sección real con el monto de facturación, sin copiar el índice. El Word queda sin número de página.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-141 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -233,6 +265,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-142 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-142 · Extracto del resultado de pytest](capturas/ut-142-resultado-pytest.webp)
@@ -249,6 +285,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 3. **Comprobación.** El encabezado se reconoce y aparece el monto facturado acumulado.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-143 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -267,6 +307,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-144 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-144 · Extracto del resultado de pytest](capturas/ut-144-resultado-pytest.webp)
@@ -283,6 +327,10 @@ Extracto del registro de pytest del 16 de diciembre de 2026.
 3. **Comprobación.** Se extrae la sección desde bases integradas.pdf.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-145 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -443,6 +491,10 @@ Requisitos extraídos con páginas.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-154 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-154 · Extracto del resultado de pytest](capturas/ut-154-resultado-pytest.webp)
@@ -460,6 +512,10 @@ Requisitos extraídos con páginas.
 
 **Resultado.** 3 casos aprobados.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-155 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-155 · Extracto del resultado de pytest](capturas/ut-155-resultado-pytest.webp)
@@ -476,6 +532,10 @@ Requisitos extraídos con páginas.
 3. **Comprobación.** Se admite la breve con cierre, se prioriza la extensa si existe y sin cierre la breve queda clasificada como corta.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-156 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -527,6 +587,10 @@ Requisitos extraídos con páginas.
 3. **Comprobación.** Las cinco se reconocen como secciones de calificación.
 
 **Resultado.** 5 casos aprobados.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-159 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -652,6 +716,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-165 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-165 · Extracto del resultado de pytest](capturas/ut-165-resultado-pytest.webp)
@@ -668,6 +736,10 @@ Cómo preparamos los datos.
 3. **Comprobación.** Se eliminan encabezados y pies, y se preservan los títulos y textos de requisitos.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-166 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -686,6 +758,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-167 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-167 · Extracto del resultado de pytest](capturas/ut-167-resultado-pytest.webp)
@@ -702,6 +778,10 @@ Cómo preparamos los datos.
 3. **Comprobación.** La primera y última línea nuevas pertenecen a la página asignada al fragmento.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-168 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -720,6 +800,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-169 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-169 · Extracto del resultado de pytest](capturas/ut-169-resultado-pytest.webp)
@@ -737,6 +821,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-170 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-170 · Extracto del resultado de pytest](capturas/ut-170-resultado-pytest.webp)
@@ -753,6 +841,10 @@ Cómo preparamos los datos.
 3. **Comprobación.** Se mantienen títulos, importe y texto, y se retira el número aislado.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-171 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -788,6 +880,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-173 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-173 · Extracto del resultado de pytest](capturas/ut-173-resultado-pytest.webp)
@@ -804,6 +900,10 @@ Cómo preparamos los datos.
 3. **Comprobación.** Se conservan S/ 1 250 000, diez años y el estado reservado. También se detecta el decimal 320 960,50.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-174 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -822,6 +922,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-175 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-175 · Extracto del resultado de pytest](capturas/ut-175-resultado-pytest.webp)
@@ -839,6 +943,10 @@ Cómo preparamos los datos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** Los requisitos extraídos se muestran en la ficha con la referencia a las páginas de las bases.
+
+![UT-176 · Pantalla del recorrido asociado](capturas/ut-146-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-176 · Extracto del resultado de pytest](capturas/ut-176-resultado-pytest.webp)
@@ -855,6 +963,10 @@ Cómo preparamos los datos.
 3. **Comprobación.** Solo se prioriza el servicio de cámaras, aunque su rubro difiera. Se excluyen el transporte y la convocatoria de bienes.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El listado de convocatorias muestra la fecha de actualización y la fuente OECE.
+
+![UT-177 · Pantalla del recorrido asociado](capturas/ut-160-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
