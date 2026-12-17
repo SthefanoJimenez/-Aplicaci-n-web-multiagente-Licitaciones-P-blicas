@@ -127,6 +127,10 @@ Empresa sola frente al consorcio.
 
 **Resultado.** 6 casos aprobados.
 
+**Contexto visual en la web.** La evaluación del consorcio compara los requisitos, los aportes de las empresas y el resultado.
+
+![UT-053 · Pantalla del recorrido asociado](capturas/ut-052-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-053 · Extracto del resultado de pytest](capturas/ut-053-resultado-pytest.webp)
@@ -194,6 +198,10 @@ Consorcio de prueba creado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación del consorcio compara los requisitos, los aportes de las empresas y el resultado.
+
+![UT-056 · Pantalla del recorrido asociado](capturas/ut-052-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-056 · Extracto del resultado de pytest](capturas/ut-056-resultado-pytest.webp)
@@ -211,6 +219,10 @@ Consorcio de prueba creado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación del consorcio compara los requisitos, los aportes de las empresas y el resultado.
+
+![UT-057 · Pantalla del recorrido asociado](capturas/ut-052-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-057 · Extracto del resultado de pytest](capturas/ut-057-resultado-pytest.webp)
@@ -227,6 +239,10 @@ Consorcio de prueba creado.
 3. **Comprobación.** La consulta usa la cabecera de autorización y devuelve RUC, razón social limpia, estado y condición.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-058 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -246,6 +262,10 @@ UT-058 - Resultado - Consulta envia bearer y devuelve los campos del perfil.
 3. **Comprobación.** Se informa el mensaje correspondiente y se devuelven los estados locales 404, 404, 429 y 503.
 
 **Resultado.** 4 casos aprobados.
+
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-059 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -287,6 +307,10 @@ UT-059 - Resultado - Error del proveedor se convierte en un mensaje para el perf
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-060 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-060 - Resultado - Respuesta con otro ruc se descarta.
@@ -305,6 +329,10 @@ UT-060 - Resultado - Respuesta con otro ruc se descarta.
 3. **Comprobación.** La entrada se rechaza con estado 400 sin abrir la conexión.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-061 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -384,6 +412,10 @@ UT-064 - Resultado - Conexión SMTP segura y enlace de recuperación.
 
 Pytest omite esta variante en Windows por la dependencia del módulo `resource`.
 
+**Contexto visual en la web.** El formulario Documentos de mi empresa muestra el campo donde se adjunta un PDF y se declaran sus fechas.
+
+![UT-065 · Pantalla del recorrido asociado](capturas/ut-086-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-065 - Resultado - El validador cuenta paginas aunque setrlimit falle como en macos.
@@ -402,6 +434,10 @@ UT-065 - Resultado - El validador cuenta paginas aunque setrlimit falle como en 
 3. **Comprobación.** El proceso termina correctamente e informa tres páginas.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario Documentos de mi empresa muestra el campo donde se adjunta un PDF y se declaran sus fechas.
+
+![UT-066 · Pantalla del recorrido asociado](capturas/ut-086-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -422,6 +458,10 @@ UT-066 - Resultado - El validador cuenta paginas sin resource como en windows.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario Documentos de mi empresa muestra el campo donde se adjunta un PDF y se declaran sus fechas.
+
+![UT-067 · Pantalla del recorrido asociado](capturas/ut-086-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-067 - Resultado - En linux limita memoria y cpu.
@@ -441,6 +481,10 @@ UT-067 - Resultado - En linux limita memoria y cpu.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario Documentos de mi empresa muestra el campo donde se adjunta un PDF y se declaran sus fechas.
+
+![UT-068 · Pantalla del recorrido asociado](capturas/ut-086-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-068 - Resultado - En macos no limita la memoria y si el cpu.
@@ -459,6 +503,10 @@ UT-068 - Resultado - En macos no limita la memoria y si el cpu.
 3. **Comprobación.** En la primera se aplica CPU. Cuando ambos se rechazan, la lista de límites aplicados queda vacía.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario Documentos de mi empresa muestra el campo donde se adjunta un PDF y se declaran sus fechas.
+
+![UT-069 · Pantalla del recorrido asociado](capturas/ut-086-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -529,6 +577,10 @@ Profesional de prueba registrado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha de Personal clave muestra dónde se registra la experiencia del profesional y se adjunta el sustento.
+
+![UT-072 · Pantalla del recorrido asociado](capturas/ut-070-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-072 · Extracto del resultado de pytest](capturas/ut-072-resultado-pytest.webp)
@@ -546,6 +598,10 @@ Profesional de prueba registrado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La ficha de Personal clave muestra dónde se registra la experiencia del profesional y se adjunta el sustento.
+
+![UT-073 · Pantalla del recorrido asociado](capturas/ut-070-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-073 · Extracto del resultado de pytest](capturas/ut-073-resultado-pytest.webp)
@@ -562,6 +618,10 @@ Profesional de prueba registrado.
 3. **Comprobación.** Cada valor produce un error.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-074 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -582,6 +642,10 @@ UT-074 - Resultado - Rechazo de años fraccionarios, negativos o con letras.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-075 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-075 - Resultado - Años de experiencia entre 0 y 200.
@@ -601,6 +665,10 @@ UT-075 - Resultado - Años de experiencia entre 0 y 200.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-076 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-076 - Resultado - Rubros válidos con nombres y códigos.
@@ -619,6 +687,10 @@ UT-076 - Resultado - Rubros válidos con nombres y códigos.
 3. **Comprobación.** Cada lista produce un error.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-077 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -684,6 +756,10 @@ UT-078 - Resultado - Experiencia de empresa valida y normaliza monto-2.
 3. **Comprobación.** Se obtienen 24 y 35 meses para los dos primeros. El valor 12 genera un error de experiencia.
 
 **Resultado.** 3 casos aprobados.
+
+**Contexto visual en la web.** La ficha de Personal clave muestra dónde se registra la experiencia del profesional y se adjunta el sustento.
+
+![UT-079 · Pantalla del recorrido asociado](capturas/ut-070-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -764,6 +840,10 @@ UT-080 - Resultado - Ruc valida el formato del perfil-6.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario Mi empresa muestra dónde se ingresa el RUC y se declaran los años de experiencia y los rubros.
+
+![UT-081 · Pantalla del recorrido asociado](capturas/ut-080-web-03.webp)
+
 **Ejecución en PowerShell.**
 
 UT-081 - Resultado - La busqueda por palabras clave.
@@ -782,6 +862,10 @@ UT-081 - Resultado - La busqueda por palabras clave.
 3. **Comprobación.** Se distingue coincidencia por experiencia, por palabra clave y ausencia de coincidencia.
 
 **Resultado.** 10 casos aprobados.
+
+**Contexto visual en la web.** El formulario de experiencia y el contrato registrado muestran el objeto, la descripción y el monto.
+
+![UT-082 · Pantalla del recorrido asociado](capturas/ut-078-web-03.webp)
 
 **Ejecución en PowerShell.**
 
@@ -846,6 +930,10 @@ UT-082 - Resultado - La experiencia elige las convocatorias parecidas-10.
 3. **Comprobación.** Los contratos de servicios afines suman S/ 150 000 y la consulta por bienes devuelve cero.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario de experiencia y el contrato registrado muestran el objeto, la descripción y el monto.
+
+![UT-083 · Pantalla del recorrido asociado](capturas/ut-078-web-03.webp)
 
 **Ejecución en PowerShell.**
 
