@@ -122,6 +122,10 @@ UT-001 - Perfil vacío pide descripción del bien.
 
 ![UT-001 · UT-001 - Perfil vacío pide descripción del bien](capturas/ut-001-web-03.webp)
 
+Formulario de registro de la cuenta de prueba «Vacio», antes de completar el perfil. Se cubrieron los campos de acceso en la captura.
+
+![UT-001 · Registro de la cuenta de prueba con los campos de acceso cubiertos](capturas/ut-001-registro-cuenta-vacia.webp)
+
 <details>
 <summary>Ver 3 capturas más de contexto</summary>
 
