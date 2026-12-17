@@ -41,83 +41,15 @@ La [salida de la nueva ejecución](salida-2026-12-16.txt) y el [reporte JUnit](r
 
 [Galería de evidencias por módulo](galeria-de-evidencias.md). Incluye 248 capturas de la web, del recorrido de prueba y de PowerShell, con acceso al resultado de las 177 fichas.
 
-## Capturas de ejecución y de la web por módulo
+## Evidencias visuales por módulo
 
-Las imágenes de pytest reproducen líneas del registro de ejecución consolidado. Las capturas de la web oficial muestran los recorridos asociados a los módulos.
+El README de cada módulo incorpora las pantallas de la web debajo de las fichas asociadas. El resultado de cada caso se conserva junto a su captura de PowerShell o su extracto de pytest.
 
-### Mercado
-
-![Extracto real de pytest para Mercado](01_mercado/pytest-01-mercado.png)
-
-![Captura de PowerShell del módulo Mercado. El resumen de esta ejecución en Windows muestra 52 pruebas aprobadas.](01_mercado/terminal-01-mercado.webp)
-
-Captura de PowerShell del módulo Mercado. El resumen de esta ejecución en Windows muestra 52 pruebas aprobadas.
-
-![Panorama con sus filtros, totales y opción de descargar el CSV](01_mercado/web-01-panorama.webp)
-
-Panorama con sus filtros, totales y opción de descargar el CSV.
-
-### Convocatorias
-
-![Extracto real de pytest para Convocatorias](02_convocatorias/pytest-02-convocatorias.png)
-
-![Listado de convocatorias vigentes filtrado por el rubro 3011](02_convocatorias/web-02-filtro-rubro-3011.webp)
-
-Listado de convocatorias vigentes filtrado por el rubro 3011.
-
-### Cuenta y empresa
-
-![Extracto real de pytest para Cuenta y empresa](03_cuenta_empresa/pytest-03-cuenta-empresa.png)
-
-![Captura de PowerShell del módulo Cuenta y empresa. El resumen de esta ejecución en Windows muestra 64 aprobadas, 1 omitida y 35 subpruebas aprobadas.](03_cuenta_empresa/terminal-03-cuenta-empresa.webp)
-
-Captura de PowerShell del módulo Cuenta y empresa. El resumen de esta ejecución en Windows muestra 64 aprobadas, 1 omitida y 35 subpruebas aprobadas.
-
-![Profesional ficticio registrado y formulario para adjuntar su sustento](03_cuenta_empresa/web-03-personal-clave.webp)
-
-Profesional ficticio registrado y formulario para adjuntar su sustento.
-
-![Comparación de experiencia y personal para una empresa de prueba y su consorcio en la convocatoria 1271726](03_cuenta_empresa/web-03-consorcio.webp)
-
-Comparación de experiencia y personal para una empresa de prueba y su consorcio en la convocatoria 1271726.
-
-### Elegibilidad y asistente
-
-![Extracto real de pytest para Elegibilidad y asistente](04_elegibilidad_asistente/pytest-04-elegibilidad-asistente.png)
-
-![Respuesta del asistente al evaluar la convocatoria 1271726](04_elegibilidad_asistente/web-04-asistente.webp)
-
-Respuesta del asistente al evaluar la convocatoria 1271726.
-
-### Actualización de convocatorias
-
-![Extracto real de pytest para Actualización de convocatorias](05_actualizacion_convocatorias/pytest-05-actualizacion-convocatorias.png)
-
-![Requisitos que la ficha muestra como extraídos de las bases, con referencia a las páginas 55 a 59](05_actualizacion_convocatorias/web-05-requisitos-bases.webp)
-
-Requisitos que la ficha muestra como extraídos de las bases, con referencia a las páginas 55 a 59.
-
-## Capturas de recorridos anteriores
-
-![Selección de bien en Mercado](01_mercado/capturas/seleccion-cubso.webp)
-
-Selección de bien en Mercado.
-
-![Listado de convocatorias](02_convocatorias/capturas/listado-de-convocatorias.webp)
-
-Listado de convocatorias.
-
-![Edición de vigencia en Cuenta y empresa](03_cuenta_empresa/capturas/editar-vigencia-rnp.png)
-
-Edición de vigencia en Cuenta y empresa.
-
-![Respuesta del asistente](04_elegibilidad_asistente/capturas/respuesta-del-asistente.webp)
-
-Respuesta del asistente.
-
-![Cronograma consultado en el SEACE](05_actualizacion_convocatorias/capturas/cronograma-fuente-seace.png)
-
-Cronograma consultado en el SEACE.
+- [Mercado](01_mercado/README.md#fichas-por-función-de-prueba)
+- [Convocatorias](02_convocatorias/README.md#fichas-por-función-de-prueba)
+- [Cuenta y empresa](03_cuenta_empresa/README.md#fichas-por-función-de-prueba)
+- [Elegibilidad y asistente](04_elegibilidad_asistente/README.md#fichas-por-función-de-prueba)
+- [Actualización de convocatorias](05_actualizacion_convocatorias/README.md#fichas-por-función-de-prueba)
 
 ## Incidencia de descarga
 
