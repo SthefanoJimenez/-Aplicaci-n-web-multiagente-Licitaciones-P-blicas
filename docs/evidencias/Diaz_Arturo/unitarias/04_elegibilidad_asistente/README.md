@@ -144,6 +144,10 @@ Asistente de postulación abierto.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El asistente presenta al usuario su respuesta organizada y el acceso al detalle de la evaluación.
+
+![UT-089 · Pantalla del recorrido asociado](capturas/ut-133-web-02.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-089 · Extracto del resultado de pytest](capturas/ut-089-resultado-pytest.webp)
@@ -160,6 +164,10 @@ Asistente de postulación abierto.
 3. **Comprobación.** Basta una alternativa afín con horas suficientes. Los temas ajenos quedan por revisar, y los textos extensos se abrevian en el aviso.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario del certificado permite declarar el tema y las horas de capacitación.
+
+![UT-090 · Pantalla del recorrido asociado](capturas/ut-091-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -201,6 +209,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario del certificado permite declarar el tema y las horas de capacitación.
+
+![UT-092 · Pantalla del recorrido asociado](capturas/ut-091-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-092 · Extracto del resultado de pytest](capturas/ut-092-resultado-pytest.webp)
@@ -217,6 +229,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Queda pendiente, con el texto del certificado y una indicación de revisar si sirve.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El formulario del certificado permite declarar el tema y las horas de capacitación.
+
+![UT-093 · Pantalla del recorrido asociado](capturas/ut-091-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -235,6 +251,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El formulario del certificado permite declarar el tema y las horas de capacitación.
+
+![UT-094 · Pantalla del recorrido asociado](capturas/ut-091-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-094 · Extracto del resultado de pytest](capturas/ut-094-resultado-pytest.webp)
@@ -251,6 +271,10 @@ Tema y horas del certificado.
 3. **Comprobación.** El primero queda amarillo y señala la categoría y el RNP requeridos. El segundo deja de mostrar esos controles.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación muestra los documentos, el RNP y su vigencia en el detalle de elegibilidad.
+
+![UT-095 · Pantalla del recorrido asociado](capturas/ut-128-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -269,6 +293,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación muestra los documentos, el RNP y su vigencia en el detalle de elegibilidad.
+
+![UT-096 · Pantalla del recorrido asociado](capturas/ut-128-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-096 · Extracto del resultado de pytest](capturas/ut-096-resultado-pytest.webp)
@@ -285,6 +313,10 @@ Tema y horas del certificado.
 3. **Comprobación.** El monto queda ausente y se explica que el historial de bienes no aporta precios de obras.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-097 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -303,6 +335,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-098 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-098 · Extracto del resultado de pytest](capturas/ut-098-resultado-pytest.webp)
@@ -319,6 +355,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Ambos controles son informativos. La garantía indica 10 % del contrato y estos controles no bloquean el resultado.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-099 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -337,6 +377,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-100 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-100 · Extracto del resultado de pytest](capturas/ut-100-resultado-pytest.webp)
@@ -353,6 +397,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Con registro se reconoce lo declarado. Sin registro se indica completarlo en Mi empresa.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación muestra los documentos, el RNP y su vigencia en el detalle de elegibilidad.
+
+![UT-101 · Pantalla del recorrido asociado](capturas/ut-128-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -388,6 +436,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-103 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-103 · Extracto del resultado de pytest](capturas/ut-103-resultado-pytest.webp)
@@ -404,6 +456,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Queda pendiente. Se explica que el total mezcla objetos y se solicita la cifra de obras.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-104 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -422,6 +478,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-105 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-105 · Extracto del resultado de pytest](capturas/ut-105-resultado-pytest.webp)
@@ -438,6 +498,10 @@ Tema y horas del certificado.
 3. **Comprobación.** El socio de bienes no cubre el faltante. Con el otro se muestra una posible suma de S/ 1 000 000 y se pide confirmar el monto de obras.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-106 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -456,6 +520,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-107 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-107 · Extracto del resultado de pytest](capturas/ut-107-resultado-pytest.webp)
@@ -472,6 +540,10 @@ Tema y horas del certificado.
 3. **Comprobación.** La facturación queda incumplida porque los aportes del consorcio no cuentan para ese caso.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-108 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -490,6 +562,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-109 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-109 · Extracto del resultado de pytest](capturas/ut-109-resultado-pytest.webp)
@@ -506,6 +582,10 @@ Tema y horas del certificado.
 3. **Comprobación.** El valor devuelto es S/ 250 000.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-110 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -524,6 +604,10 @@ Tema y horas del certificado.
 
 **Resultado.** 3 casos aprobados.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-111 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-111 · Extracto del resultado de pytest](capturas/ut-111-resultado-pytest.webp)
@@ -540,6 +624,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Se agrupan las habilitaciones por tipo. La declaración no genera habilitación y el título profesional se diferencia del registro sanitario.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación muestra los documentos, el RNP y su vigencia en el detalle de elegibilidad.
+
+![UT-112 · Pantalla del recorrido asociado](capturas/ut-128-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -575,6 +663,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación muestra los documentos, el RNP y su vigencia en el detalle de elegibilidad.
+
+![UT-114 · Pantalla del recorrido asociado](capturas/ut-128-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-114 · Extracto del resultado de pytest](capturas/ut-114-resultado-pytest.webp)
@@ -591,6 +683,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Con uno se reconoce el documento presente y se pide el otro. Con ambos, el requisito pasa.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación muestra los documentos, el RNP y su vigencia en el detalle de elegibilidad.
+
+![UT-115 · Pantalla del recorrido asociado](capturas/ut-128-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -609,6 +705,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-116 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-116 · Extracto del resultado de pytest](capturas/ut-116-resultado-pytest.webp)
@@ -625,6 +725,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Se calculan S/ 75 y S/ 90, respectivamente, a partir de la mediana.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-117 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -643,6 +747,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-118 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-118 · Extracto del resultado de pytest](capturas/ut-118-resultado-pytest.webp)
@@ -660,6 +768,10 @@ Tema y horas del certificado.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-119 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-119 · Extracto del resultado de pytest](capturas/ut-119-resultado-pytest.webp)
@@ -676,6 +788,10 @@ Tema y horas del certificado.
 3. **Comprobación.** Las cinco variantes dejan el monto ausente.
 
 **Resultado.** 5 casos aprobados.
+
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-120 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -759,6 +875,10 @@ Explicación de los requisitos.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-124 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-124 · Extracto del resultado de pytest](capturas/ut-124-resultado-pytest.webp)
@@ -775,6 +895,10 @@ Explicación de los requisitos.
 3. **Comprobación.** La respuesta negativa produce rojo. Con declaración propia, el requisito pasa.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-125 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -809,6 +933,10 @@ Explicación de los requisitos.
 3. **Comprobación.** Se compara con S/ 1 091 264 y se informa que la facturación es insuficiente, con el tipo de cambio aplicado.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-127 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
@@ -890,6 +1018,10 @@ Motivo de la facturación insuficiente.
 
 **Resultado.** 1 caso aprobado.
 
+**Contexto visual en la web.** La evaluación explica cuándo la experiencia resulta insuficiente y muestra si un socio puede aportar.
+
+![UT-131 · Pantalla del recorrido asociado](capturas/ut-129-web-01.webp)
+
 **Resultado en el registro de pytest del 16/12/2026.**
 
 ![UT-131 · Extracto del resultado de pytest](capturas/ut-131-resultado-pytest.webp)
@@ -906,6 +1038,10 @@ Motivo de la facturación insuficiente.
 3. **Comprobación.** La sugerencia de consultar el monto aparece con plazo abierto y se omite cuando vence.
 
 **Resultado.** 1 caso aprobado.
+
+**Contexto visual en la web.** El detalle muestra el monto de la convocatoria y la explicación de las garantías aplicables.
+
+![UT-132 · Pantalla del recorrido asociado](capturas/ut-123-web-03.webp)
 
 **Resultado en el registro de pytest del 16/12/2026.**
 
